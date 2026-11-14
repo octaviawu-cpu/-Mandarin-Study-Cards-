@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>華語學習卡 Mandarin Study Cards</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b8322a">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="華語學習卡">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<script src="lib/hanzi-writer.min.js"></script>
+<script src="lib/pinyin-pro.js"></script>
+<style>
+:root{
+  --bg:#f6f3ee; --card:#fffdf9; --ink:#1f1d1a; --muted:#6f6a62; --line:#e6dfd4;
+  --accent:#b8322a; --accent-soft:#f6e3df; --ok:#2f7d4f;
+  --t1:#d6336c; --t2:#2f9e44; --t3:#1c7ed6; --t4:#7048e8; --t5:#868e96;
+  --zh:'LXGW WenKai TC','Noto Serif SC',serif;
+  --ui:'Noto Sans TC',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.55}
+button,select,textarea,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+@media (max-width:600px){.brand h1{font-size:28px}.card{padding:14px}.box{width:280px;height:280px}}
+.modal{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:env(safe-area-inset-top) 0 0}
+.modal.open{display:flex}
+@media (min-width:640px){.modal{align-items:center}}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:640px){.sheet{border-radius:18px}}
+.sheet h2{margin:0 0 4px;font-size:20px}
+.field{margin-top:14px}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field input[type=text],.field input[type=password],.field input[type=url],.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:15px}
+.radio{display:flex;flex-direction:column;gap:8px}
+.radio label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;font-weight:400}
+.radio label.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.radio small{display:block;color:var(--muted);font-size:12.5px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.brand h1{margin:0;font-family:var(--zh);font-size:34px;letter-spacing:.06em}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.status{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#c9c2b6}
+.dot.on{background:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.input-card textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;font-size:18px;font-family:var(--zh),var(--ui);outline:none}
+.input-card textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.mt{margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip .zh{font-family:var(--zh)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:6px 12px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--ink);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;padding:9px 20px}
+.btn.primary:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn.icon{padding:6px 9px}
+.label{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.hint{font-size:13px;color:var(--muted)}
+.notice{background:#fff7e6;border:1px solid #f3dca8;color:#7a5a12;border-radius:10px;padding:10px 14px;font-size:14px}
+.error{background:#fdecea;border-color:#f2c4bf;color:#8a2a22}
+
+#result{margin-top:18px;display:none}
+.sentence{padding:22px 22px 18px}
+.big{font-family:var(--zh);font-size:clamp(40px,6.4vw,78px);line-height:1.15;display:flex;flex-wrap:wrap;gap:2px 4px;margin:6px 0 4px}
+.big ruby{ruby-position:over;cursor:pointer;border-radius:10px;padding:2px 4px;transition:background .15s}
+.big ruby:hover{background:var(--accent-soft)}
+.big ruby.sel{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.big ruby.punct{cursor:default}
+.big ruby.punct:hover{background:none}
+.big rt{font-family:var(--ui);font-size:.27em;font-weight:500;letter-spacing:.02em;padding-bottom:4px}
+.hide-py rt{visibility:hidden}
+.notone .t1,.notone .t2,.notone .t3,.notone .t4,.notone .t5{color:var(--ink)!important}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+.pyline{font-size:20px;margin-top:8px;letter-spacing:.01em}
+.en{font-size:20px;margin-top:6px;color:#3a3631}
+.en .lit{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.toolbar .sp{flex:1}
+.range{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.range input{width:90px;accent-color:var(--accent)}
+.legend{display:inline-flex;gap:8px;font-size:12px;color:var(--muted)}
+.legend b{font-weight:600}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;margin-top:18px;align-items:start}
+@media (max-width:920px){.grid{grid-template-columns:1fr}}
+.words h3,.stroke h3,.notes h3{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.wlist{display:flex;flex-direction:column;gap:10px}
+.word{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.word .zh{font-family:var(--zh);font-size:36px;line-height:1.1;display:flex;gap:2px}
+.word .zh span{cursor:pointer;border-radius:6px;padding:0 2px}
+.word .zh span:hover{background:var(--accent-soft)}
+.word .py{font-size:16px;font-weight:500}
+.word .gl{font-size:14.5px;color:#3a3631}
+.word .pos{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted);margin-left:6px;vertical-align:2px}
+.word .nt{font-size:13px;color:var(--muted);margin-top:2px}
+
+.stroke{position:sticky;top:14px}
+.stage{display:flex;justify-content:center}
+.box{position:relative;width:300px;height:300px;background:#fff;border:2px solid #d8b9b4;border-radius:6px}
+.box svg.guide{position:absolute;inset:0;pointer-events:none}
+#writer{position:absolute;inset:0}
+.cinfo{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:10px 0 2px}
+.cinfo .c{font-family:var(--zh);font-size:30px}
+.cinfo .p{font-size:20px;font-weight:500}
+.cinfo .n{font-size:13px;color:var(--muted)}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.ctrls .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quizmsg{text-align:center;font-size:13.5px;min-height:20px;margin-top:6px;color:var(--muted)}
+.quizmsg.good{color:var(--ok);font-weight:500}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;justify-content:center}
+.steps svg{width:44px;height:44px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.nodata{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);font-size:14px}
+
+.notes{margin-top:18px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:4px 0}
+.ex{margin-top:10px;padding:10px 14px;border-left:3px solid var(--accent);background:#fff;border-radius:0 10px 10px 0}
+.ex .zh{font-family:var(--zh);font-size:24px}
+.ex .py{font-size:15px}
+.ex .e{font-size:14px;color:var(--muted)}
+
+.loading{display:none;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-top:12px}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.hist{margin-top:10px}
+footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>華語學習卡</h1>
+      <p>Mandarin Study Cards · 輸入中文或英文，學字形、拼音、意思、筆順與發音</p>
+    </div>
+    <div class="row">
+      <div class="status"><span class="dot" id="aiDot"></span><span id="aiText">離線模式</span></div>
+      <button class="btn sm" id="openSettings" title="設定">⚙️ 設定</button>
+    </div>
+  </header>
+
+  <section class="card input-card">
+    <label class="sr" for="inp">輸入文字</label>
+    <textarea id="inp" maxlength="200" placeholder="輸入中文或英文字詞、句子或對話，例如：謝謝你！ / Where is the MRT station?"></textarea>
+    <div class="row between mt">
+      <div class="chips" id="examples"></div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="字體">
+          <button id="scTrad" class="on" data-s="trad">繁體</button>
+          <button id="scSimp" data-s="simp">简体</button>
+        </div>
+        <button class="btn primary" id="go">生成學習卡 ↵</button>
+      </div>
+    </div>
+    <div class="loading" id="loading"><span class="spin"></span><span id="loadingText">分析中…</span></div>
+    <div id="msg" class="mt" style="display:none"></div>
+    <div class="hist row" id="histRow" style="display:none"><span class="hint">最近：</span><div class="chips" id="hist"></div></div>
+  </section>
+
+  <section id="result">
+    <div class="card sentence">
+      <div class="label">中文 Chinese · 點任一字看筆順</div>
+      <div class="big" id="big"></div>
+      <div class="pyline" id="pyline"></div>
+      <div class="en" id="en"></div>
+      <div class="toolbar">
+        <button class="btn" id="playAll">🔊 朗讀 Listen</button>
+        <button class="btn" id="playSlow">🐢 慢速 Slow</button>
+        <button class="btn icon" id="stopAll" title="停止">■</button>
+        <label class="range">語速 <input type="range" id="rate" min="0.5" max="1.2" step="0.1" value="0.9"><span id="rateV">0.9</span></label>
+        <select id="voice" class="btn sm" title="語音"></select>
+        <span class="sp"></span>
+        <button class="btn sm" id="tPy">拼音 ✓</button>
+        <button class="btn sm" id="tTone">聲調色彩 ✓</button>
+      </div>
+      <div class="row mt legend" id="legend">
+        <b>聲調</b><span class="t1">ˉ 一聲</span><span class="t2">ˊ 二聲</span><span class="t3">ˇ 三聲</span><span class="t4">ˋ 四聲</span><span class="t5">· 輕聲</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card words">
+        <h3>📘 詞彙 Vocabulary</h3>
+        <div class="wlist" id="wlist"></div>
+      </div>
+      <div class="card stroke">
+        <h3>✍️ 筆順 Stroke Order</h3>
+        <div class="stage">
+          <div class="box">
+            <svg class="guide" viewBox="0 0 300 300">
+              <g stroke="#e8c9c4" stroke-width="1" stroke-dasharray="5 5">
+                <line x1="0" y1="0" x2="300" y2="300"/><line x1="300" y1="0" x2="0" y2="300"/>
+                <line x1="150" y1="0" x2="150" y2="300"/><line x1="0" y1="150" x2="300" y2="150"/>
+              </g>
+            </svg>
+            <div id="writer"></div>
+            <div class="nodata" id="nodata" style="display:none"></div>
+          </div>
+        </div>
+        <div class="cinfo"><span class="c" id="cC"></span><span class="p" id="cP"></span><span class="n" id="cN"></span></div>
+        <div class="ctrls">
+          <button class="btn sm" id="sAnim">▶ 播放筆順</button>
+          <button class="btn sm" id="sLoop">🔁 循環</button>
+          <button class="btn sm" id="sQuiz">✏️ 描寫練習</button>
+          <button class="btn sm" id="sOutline">輪廓 ✓</button>
+          <button class="btn sm" id="sSay">🔊</button>
+        </div>
+        <div class="row mt" style="justify-content:center"><label class="range">筆順速度 <input type="range" id="sSpeed" min="0.3" max="2" step="0.1" value="1"></label></div>
+        <div class="quizmsg" id="quizMsg"></div>
+        <div class="label" style="text-align:center;margin-top:8px">筆順分解 Stroke by stroke</div>
+        <div class="steps" id="steps"></div>
+        <div class="nav"><button class="btn sm" id="prevC">← 上一字</button><span class="hint" id="pos"></span><button class="btn sm" id="nextC">下一字 →</button></div>
+      </div>
+    </div>
+
+    <div class="card notes" id="notesCard" style="display:none">
+      <h3>💡 學習重點 Notes</h3>
+      <ul id="notes"></ul>
+      <div id="example"></div>
+    </div>
+  </section>
+
+  <footer>筆順資料：Hanzi Writer / Make Me a Hanzi（Arphic Public License）· 離線拼音：pinyin-pro · 語音使用手機／瀏覽器內建中文語音</footer>
+</div>
+
+<div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="sheet">
+    <div class="row between"><h2 id="setTitle">⚙️ 設定</h2><button class="btn sm" id="closeSettings">完成</button></div>
+    <p class="hint" style="margin:0">拼音、筆順、發音不需連網。英翻中與英文說明需要連接 AI。</p>
+
+    <div class="field">
+      <label>AI 翻譯與英文說明</label>
+      <div class="radio" id="modeRadio">
+        <label data-m="off"><input type="radio" name="mode" value="off"><span>關閉（純離線）<small>只能輸入中文；拼音由內建字典產生</small></span></label>
+        <label data-m="key"><input type="radio" name="mode" value="key"><span>使用我的 Anthropic API 金鑰<small>金鑰只存在這支手機，直接連到 Anthropic；依用量付費</small></span></label>
+        <label data-m="proxy"><input type="radio" name="mode" value="proxy"><span>使用老師／學校提供的伺服器<small>輸入伺服器網址與通行碼即可，不需金鑰</small></span></label>
+      </div>
+    </div>
+    <div class="field" id="fKey" style="display:none">
+      <label for="apiKey">API 金鑰</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
+      <div class="field" style="margin-top:10px">
+        <label for="model">模型</label>
+        <select id="model">
+          <option value="claude-haiku-5-5">Claude Haiku（快速、便宜，建議）</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet（較精準、較貴）</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" id="fProxy" style="display:none">
+      <label for="proxyUrl">伺服器網址</label>
+      <input type="url" id="proxyUrl" placeholder="https://hanzi-proxy.xxx.workers.dev">
+      <div class="field" style="margin-top:10px">
+        <label for="proxyCode">通行碼</label>
+        <input type="password" id="proxyCode" placeholder="由老師提供" autocomplete="off">
+      </div>
+    </div>
+    <div class="row mt"><button class="btn" id="testAi">測試連線</button><span class="hint" id="testMsg"></span></div>
+
+    <div class="field" style="border-top:1px dashed var(--line);padding-top:14px">
+      <label>離線筆順資料</label>
+      <p class="hint" style="margin:0 0 8px">查過的字會自動存在手機。也可以一次下載全部約 9,500 字（約 30 MB，建議連 Wi-Fi）。</p>
+      <button class="btn" id="dlAll">⬇︎ 下載全部筆順資料</button>
+      <div class="prog" id="dlProg"><i></i></div>
+      <div class="hint" id="dlMsg"></div>
+    </div>
+    <p class="hint mt">版本 1.0 · <span id="swState"></span></p>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const HAN = /[㐀-鿿豈-﫿\u{20000}-\u{2ffff}]/u;
+const N_BUCKETS = 128;
+
+const state = {
+  script: 'trad', data: null, chars: [], hanIdx: [], sel: -1,
+  writer: null, loop: false, quiz: false, outline: true, showPy: true, tone: true,
+  sample: null, tts: null, voices: []
+};
+
+// ---------- Examples & history ----------
+const EXAMPLES = ['你好！','謝謝你','我想喝珍珠奶茶','Where is the MRT station?','How much is this?','Nice to meet you.','學習'];
+function chip(text, onClick){
+  const b = document.createElement('button'); b.className='chip';
+  const isZh = HAN.test(text); b.innerHTML = isZh ? `<span class="zh">${esc(text)}</span>` : esc(text);
+  b.onclick = onClick; return b;
+}
+EXAMPLES.forEach(t => $('examples').appendChild(chip(t, () => { $('inp').value=t; run(); })));
+function loadHist(){ try{ return JSON.parse(localStorage.getItem('hz_hist')||'[]'); }catch(e){ return []; } }
+function saveHist(t){ try{ const h = loadHist().filter(x=>x!==t); h.unshift(t); localStorage.setItem('hz_hist', JSON.stringify(h.slice(0,8))); }catch(e){} renderHist(); }
+function renderHist(){
+  const h = loadHist(); $('histRow').style.display = h.length? 'flex':'none';
+  const el=$('hist'); el.innerHTML=''; h.forEach(t=>el.appendChild(chip(t,()=>{ $('inp').value=t; run(); })));
+}
+renderHist();
+
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ---------- Script toggle ----------
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  state.script = b.dataset.s;
+  document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on', x===b));
+  pickDefaultVoice();
+});
+
+// ---------- AI settings ----------
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem('hz_'+k); return v===null? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('hz_'+k, v); }catch(e){} }
+};
+const cfg = { mode: LS.get('mode','off'), key: LS.get('key',''), model: LS.get('model','claude-haiku-5-5'), proxy: LS.get('proxy',''), code: LS.get('code','') };
+function aiReady(){ return (cfg.mode==='key' && cfg.key) || (cfg.mode==='proxy' && cfg.proxy); }
+function updateStatus(){
+  const on = !!aiReady();
+  $('aiDot').classList.toggle('on', on);
+  $('aiText').textContent = on ? (cfg.mode==='key' ? 'AI 已啟用（API 金鑰）' : 'AI 已啟用（伺服器）') : '離線模式：中文輸入、拼音與筆順';
+  state.sample = on ? { json: aiJson } : null;
+}
+function syncForm(){
+  document.querySelectorAll('#modeRadio label').forEach(l => { const on = l.dataset.m===cfg.mode; l.classList.toggle('on', on); l.querySelector('input').checked = on; });
+  $('fKey').style.display = cfg.mode==='key' ? 'block':'none';
+  $('fProxy').style.display = cfg.mode==='proxy' ? 'block':'none';
+  $('apiKey').value = cfg.key; $('model').value = cfg.model; $('proxyUrl').value = cfg.proxy; $('proxyCode').value = cfg.code;
+}
+document.querySelectorAll('#modeRadio input').forEach(i => i.onchange = () => { cfg.mode = i.value; LS.set('mode', cfg.mode); syncForm(); updateStatus(); });
+$('apiKey').oninput = e => { cfg.key = e.target.value.trim(); LS.set('key', cfg.key); updateStatus(); };
+$('model').onchange = e => { cfg.model = e.target.value; LS.set('model', cfg.model); };
+$('proxyUrl').oninput = e => { cfg.proxy = e.target.value.trim().replace(/\/+$/,''); LS.set('proxy', cfg.proxy); updateStatus(); };
+$('proxyCode').oninput = e => { cfg.code = e.target.value.trim(); LS.set('code', cfg.code); };
+$('openSettings').onclick = () => { syncForm(); $('testMsg').textContent=''; $('settings').classList.add('open'); };
+$('closeSettings').onclick = () => $('settings').classList.remove('open');
+$('settings').onclick = e => { if (e.target.id==='settings') $('settings').classList.remove('open'); };
+syncForm(); updateStatus();
+
+async function aiText(prompt){
+  let res;
+  const body = { model: cfg.model, max_tokens: 4000, messages: [{ role:'user', content: prompt }] };
+  if (cfg.mode === 'key'){
+    res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{ 'content-type':'application/json', 'x-api-key': cfg.key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
+      body: JSON.stringify(body)
+    });
+  } else if (cfg.mode === 'proxy'){
+    res = await fetch(cfg.proxy, { method:'POST', headers:{ 'content-type':'application/json', 'x-access-code': cfg.code }, body: JSON.stringify({ prompt }) });
+  } else throw { code:'not_granted', message:'AI 未啟用' };
+  let j = null; try{ j = await res.json(); }catch(e){}
+  if (!res.ok){
+    const m = (j && (j.error && (j.error.message || j.error))) || res.statusText;
+    const code = res.status===401||res.status===403 ? 'auth' : res.status===429 ? 'rate_limited' : 'http';
+    throw { code, message: `${res.status} ${typeof m==='string'? m : JSON.stringify(m)}` };
+  }
+  const t = j && Array.isArray(j.content) ? j.content.filter(c=>c.type==='text').map(c=>c.text).join('') : '';
+  if (!t) throw { code:'empty', message:'AI 沒有回傳內容' };
+  return t;
+}
+async function aiJson(prompt){
+  const t = await aiText(prompt);
+  const s = t.replace(/^```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  try{ return JSON.parse(s.slice(a, b+1)); }catch(e){ throw { code:'parse', message:'AI 回傳格式無法解析，請再試一次' }; }
+}
+$('testAi').onclick = async () => {
+  if (!aiReady()){ $('testMsg').textContent = '請先選擇模式並填寫資料'; return; }
+  $('testMsg').textContent = '測試中…';
+  try{ const t = await aiText('Reply with exactly: OK'); $('testMsg').textContent = '✅ 連線成功'; }
+  catch(e){ $('testMsg').textContent = '❌ ' + (e.code==='auth' ? '金鑰或通行碼錯誤' : (e.message||'連線失敗')); }
+};
+
+// ---------- Offline stroke data download ----------
+$('dlAll').onclick = async () => {
+  const btn = $('dlAll'); btn.disabled = true; $('dlProg').style.display='block'; $('dlMsg').textContent='';
+  let done = 0, fail = 0;
+  const queue = Array.from({length:N_BUCKETS}, (_,i)=>i);
+  async function worker(){ while(queue.length){ const i = queue.shift(); try{ const r = await fetch(`data/b${i}.json`); if(!r.ok) throw 0; await r.arrayBuffer(); }catch(e){ fail++; } done++; $('dlProg').firstElementChild.style.width = (done/N_BUCKETS*100)+'%'; } }
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  $('dlMsg').textContent = fail ? `完成，但有 ${fail} 個檔案失敗，請稍後再按一次。` : '✅ 全部筆順資料已存到手機，可離線使用。';
+  btn.disabled = false;
+};
+
+// ---------- Service worker ----------
+if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+  navigator.serviceWorker.register('sw.js').then(()=>{ $('swState').textContent='已可離線使用'; }).catch(()=>{ $('swState').textContent='離線功能未啟用'; });
+}
+
+// ---------- Tone helpers ----------
+const TONE_MARKS = {1:'āēīōūǖĀĒĪŌŪǕ',2:'áéíóúǘÁÉÍÓÚǗ',3:'ǎěǐǒǔǚǍĚǏǑǓǙ',4:'àèìòùǜÀÈÌÒÙǛ'};
+function toneOf(py){
+  if(!py) return 5;
+  for(const t of [1,2,3,4]) for(const ch of TONE_MARKS[t]) if(py.includes(ch)) return t;
+  return 5;
+}
+function pyHtml(py){
+  return String(py||'').split(/(\s+)/).map(w => /^\s+$/.test(w)||!w ? w : splitSyll(w).map(s=>`<span class="t${toneOf(s)}">${esc(s)}</span>`).join('')).join('');
+}
+// split a pinyin word like "xièxie" into syllables (best effort for coloring)
+function splitSyll(w){
+  const out=[]; let m, last=0;
+  const s = w;
+  const re2 = /(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+(ng(?![aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])|n(?![aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])|r(?![aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]))?/gi;
+  while((m = re2.exec(s))){ if(m.index>last) out.push(s.slice(last,m.index)); out.push(m[0]); last = re2.lastIndex; }
+  if(last<s.length) out.push(s.slice(last));
+  return out.length? out : [w];
+}
+
+// ---------- Local fallback (no Claude) ----------
+function localAnalyze(text){
+  const P = window.pinyinPro;
+  const arr = [...text];
+  const chars = [];
+  try{
+    const per = P.pinyin(text,{type:'all'});
+    per.forEach(o=>{ [...o.origin].forEach(c => chars.push({char:c, pinyin: o.isZh? o.pinyin : ''})); });
+  }catch(e){ arr.forEach(c=>chars.push({char:c,pinyin:''})); }
+  let segs=[];
+  try{
+    if (P.segment){ segs = P.segment(text,{format:'AllSegment'}) || []; }
+  }catch(e){ segs=[]; }
+  const words = [];
+  if (segs.length && segs[0] && segs[0].origin!==undefined){
+    segs.forEach(s=>{ if(HAN.test(s.origin)) words.push({word:s.origin, pinyin:s.result, english:'', pos:''}); });
+  } else {
+    chars.filter(c=>HAN.test(c.char)).forEach(c=>words.push({word:c.char,pinyin:c.pinyin,english:'',pos:''}));
+  }
+  return { input_lang:'zh', chinese:text, chars, pinyin: chars.map(c=>c.pinyin).filter(Boolean).join(' '),
+    english:'', segments: words, notes:[], offline:true };
+}
+
+// ---------- Claude analysis ----------
+function buildPrompt(text){
+  const sc = state.script==='trad'
+    ? 'Traditional Chinese characters with Taiwan (臺灣華語) vocabulary and standard Taiwan pronunciation'
+    : 'Simplified Chinese characters with Mainland (普通话) vocabulary and standard Putonghua pronunciation';
+  return `You are a senior teacher of Mandarin Chinese as a foreign language (對外華語教師). A learner typed the text below. Build a study card for it.
+
+Target script: ${sc}.
+
+Rules:
+1. Detect the input language. If it is Chinese, "chinese" must be EXACTLY the input text (do not rewrite, correct or convert it). If it is English or any other language, translate it into natural, spoken Mandarin in the target script (keep dialogue turns on separate lines with "\\n" if the input is a dialogue).
+2. "chars": one entry per character of "chinese", in order, including punctuation and line breaks. "pinyin" is the Hanyu Pinyin syllable with tone marks for that character in THIS context (correct reading of polyphones, e.g. 銀行 háng, 長大 zhǎng). Neutral tone has no mark (e.g. 謝謝 → xiè, xie). Use the dictionary tone, not tone sandhi, except mark 一 and 不 with their spoken (sandhi) tone. Punctuation, spaces and non-Chinese characters get "".
+3. "pinyin": the whole sentence in pinyin, syllables of one word joined (e.g. "Nǐ hǎo! Hěn gāoxìng rènshi nǐ."), with capitalization and punctuation.
+4. "english": a natural English translation. "literal": a short word-by-word gloss (English) if it helps the learner, else "".
+5. "segments": the meaningful words of "chinese" in order (skip punctuation). Each: word, pinyin (joined syllables, tone marks), english (short gloss for this context), pos (n., v., adj., adv., pron., m. (measure word), part., conj., prep., int., phr.), note ("" or one short usage note in English).
+6. "notes": 1–3 short, useful learner notes in English (grammar pattern, tone sandhi to watch, cultural usage, politeness). Keep each under 30 words.
+7. "example": one extra natural example sentence using the key word or pattern: {"zh","pinyin","en"}, in the target script.
+
+Return ONLY JSON, no markdown:
+{"input_lang":"zh|en|other","chinese":"","chars":[{"char":"","pinyin":""}],"pinyin":"","english":"","literal":"","segments":[{"word":"","pinyin":"","english":"","pos":"","note":""}],"notes":[""],"example":{"zh":"","pinyin":"","en":""}}
+
+Learner input:
+<<<
+${text}
+>>>`;
+}
+
+async function run(){
+  const text = $('inp').value.trim();
+  if(!text) { $('inp').focus(); return; }
+  showMsg('');
+  const hasHan = HAN.test(text);
+  let data = null;
+  if (state.sample){
+    setLoading(true, hasHan ? 'AI 正在標注拼音與英文說明…' : 'AI 正在翻譯成中文…');
+    let aiErr = '';
+    try{
+      if (!navigator.onLine) throw { code:'offline', message:'目前沒有網路' };
+      data = await state.sample.json(buildPrompt(text));
+      data = normalize(data, text);
+    }catch(err){
+      const code = err && err.code;
+      aiErr = code==='rate_limited' ? '請求太頻繁，請稍候再試。'
+            : code==='auth' ? 'API 金鑰或通行碼錯誤，請到「設定」檢查。'
+            : code==='offline' ? '目前沒有網路。'
+            : (err && err.message) || '連線失敗';
+      data = null;
+    }
+    setLoading(false);
+    if (!data && !hasHan){ showMsg('無法進行翻譯：' + esc(aiErr), true); return; }
+    if (!data) showMsg('AI 無法使用（' + esc(aiErr) + '），已改用離線字典產生拼音與筆順。');
+  }
+  if (!data){
+    if (!hasHan){ showMsg('英文翻譯需要啟用 AI。請按右上角「⚙️ 設定」連接 AI，或改輸入中文（離線可產生拼音與筆順）。', true); return; }
+    data = localAnalyze(text);
+    if (!state.sample) showMsg('離線模式：已用內建字典產生拼音與筆順；英文說明需在「設定」啟用 AI。');
+  }
+  state.data = data;
+  saveHist(text);
+  render();
+}
+
+function normalize(d, text){
+  if(!d || typeof d!=='object') throw {message:'回傳格式錯誤'};
+  d.chinese = String(d.chinese||'').trim() || text;
+  let chars = Array.isArray(d.chars) ? d.chars.filter(c=>c && typeof c.char==='string') : [];
+  // re-align chars to the actual chinese string
+  const target = [...d.chinese];
+  const aligned = []; let j=0;
+  for (const ch of target){
+    let py='';
+    // look ahead a little to tolerate skipped entries
+    for (let k=j; k<Math.min(chars.length, j+4); k++){
+      if (chars[k].char === ch){ py = chars[k].pinyin||''; j=k+1; break; }
+    }
+    if (!py && HAN.test(ch)){ try{ py = window.pinyinPro.pinyin(ch); }catch(e){} }
+    aligned.push({char:ch, pinyin: HAN.test(ch)? py : ''});
+  }
+  d.chars = aligned;
+  d.segments = Array.isArray(d.segments)? d.segments.filter(s=>s && s.word) : [];
+  d.notes = Array.isArray(d.notes)? d.notes.filter(Boolean) : [];
+  return d;
+}
+
+function setLoading(on, t){ $('loading').style.display = on?'flex':'none'; if(t) $('loadingText').textContent=t; $('go').disabled = on; }
+function showMsg(html, isErr){
+  const m=$('msg'); if(!html){ m.style.display='none'; m.textContent=''; return; }
+  m.className = 'notice mt' + (isErr?' error':''); m.innerHTML = html; m.style.display='block';
+}
+
+// ---------- Render ----------
+function render(){
+  const d = state.data;
+  $('result').style.display='block';
+  // big sentence
+  const big = $('big'); big.innerHTML='';
+  state.chars = d.chars; state.hanIdx = [];
+  d.chars.forEach((c, i) => {
+    if (c.char === '\n'){ const br=document.createElement('div'); br.style.flexBasis='100%'; big.appendChild(br); return; }
+    const r = document.createElement('ruby');
+    const isHan = HAN.test(c.char);
+    r.innerHTML = `${esc(c.char)}<rt class="t${toneOf(c.pinyin)}">${esc(c.pinyin||' ')}</rt>`;
+    if (isHan){ state.hanIdx.push(i); r.dataset.i = i; r.onclick = () => selectChar(i, true); }
+    else r.classList.add('punct');
+    big.appendChild(r);
+  });
+  applyToggles();
+  $('pyline').innerHTML = pyHtml(d.pinyin || '');
+  $('en').innerHTML = d.english ? `${esc(d.english)}${d.literal? `<span class="lit">Literal: ${esc(d.literal)}</span>`:''}` : '<span class="hint">（英文說明需在「設定」啟用 AI）</span>';
+
+  // words
+  const wl = $('wlist'); wl.innerHTML='';
+  d.segments.forEach(s => {
+    const w = document.createElement('div'); w.className='word';
+    const zh = document.createElement('div'); zh.className='zh';
+    [...s.word].forEach(ch => {
+      const sp=document.createElement('span'); sp.textContent=ch;
+      if (HAN.test(ch)) sp.onclick=()=>{ const idx = d.chars.findIndex(c=>c.char===ch); if(idx>=0) selectChar(idx,true); else showChar(ch,''); };
+      zh.appendChild(sp);
+    });
+    const mid = document.createElement('div');
+    mid.innerHTML = `<div class="py">${pyHtml(s.pinyin)}${s.pos?`<span class="pos">${esc(s.pos)}</span>`:''}</div>`+
+      (s.english? `<div class="gl">${esc(s.english)}</div>`:'') + (s.note? `<div class="nt">${esc(s.note)}</div>`:'');
+    const b = document.createElement('button'); b.className='btn icon'; b.title='聽發音'; b.textContent='🔊';
+    b.onclick = () => speak(s.word);
+    w.append(zh, mid, b); wl.appendChild(w);
+  });
+  if (!d.segments.length) wl.innerHTML = '<div class="hint">（無詞彙資料）</div>';
+
+  // notes
+  const notes = d.notes||[]; const ex = d.example && d.example.zh ? d.example : null;
+  $('notesCard').style.display = (notes.length||ex) ? 'block':'none';
+  $('notes').innerHTML = notes.map(n=>`<li>${esc(n)}</li>`).join('');
+  $('example').innerHTML = ex ? `<div class="label" style="margin-top:12px">延伸例句 Example</div><div class="ex"><div class="row between"><div class="zh">${esc(ex.zh)}</div><button class="btn icon" id="exSay">🔊</button></div><div class="py">${pyHtml(ex.pinyin)}</div><div class="e">${esc(ex.en)}</div></div>` : '';
+  if (ex) $('exSay').onclick = () => speak(ex.zh);
+
+  if (state.hanIdx.length) selectChar(state.hanIdx[0], false);
+  else { $('nodata').style.display='flex'; $('nodata').textContent='沒有可顯示筆順的漢字'; }
+  $('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function applyToggles(){
+  $('big').classList.toggle('hide-py', !state.showPy);
+  document.body.classList.toggle('notone', !state.tone);
+  $('tPy').textContent = '拼音 ' + (state.showPy?'✓':'✗');
+  $('tTone').textContent = '聲調色彩 ' + (state.tone?'✓':'✗');
+  $('legend').style.display = state.tone? 'flex':'none';
+}
+$('tPy').onclick = () => { state.showPy=!state.showPy; applyToggles(); };
+$('tTone').onclick = () => { state.tone=!state.tone; applyToggles(); };
+
+// ---------- Stroke order ----------
+const bucketCache = new Map();
+function loadChar(ch){
+  const b = ch.codePointAt(0) % N_BUCKETS;
+  if (!bucketCache.has(b)) bucketCache.set(b, fetch(`data/b${b}.json`).then(r=>{ if(!r.ok) throw new Error('load'); return r.json(); }).catch(e=>{ bucketCache.delete(b); throw e; }));
+  return bucketCache.get(b).then(o => o[ch] || null);
+}
+function charDataLoader(ch, onComplete, onErr){
+  loadChar(ch).then(d => d ? onComplete(d) : onErr(new Error('nodata'))).catch(onErr);
+}
+
+function selectChar(i, scroll){
+  state.sel = i;
+  document.querySelectorAll('#big ruby').forEach(r => r.classList.toggle('sel', Number(r.dataset.i)===i));
+  const c = state.chars[i];
+  showChar(c.char, c.pinyin);
+  const pos = state.hanIdx.indexOf(i);
+  $('pos').textContent = `${pos+1} / ${state.hanIdx.length}`;
+  $('prevC').disabled = pos<=0; $('nextC').disabled = pos>=state.hanIdx.length-1;
+  if (scroll && window.innerWidth<=920) document.querySelector('.stroke').scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('prevC').onclick = () => { const p = state.hanIdx.indexOf(state.sel); if(p>0) selectChar(state.hanIdx[p-1]); };
+$('nextC').onclick = () => { const p = state.hanIdx.indexOf(state.sel); if(p<state.hanIdx.length-1) selectChar(state.hanIdx[p+1]); };
+
+let curChar = '';
+function showChar(ch, py){
+  curChar = ch;
+  stopLoop(); state.quiz=false; $('sQuiz').classList.remove('on'); $('quizMsg').textContent='';
+  $('cC').textContent = ch; $('cP').innerHTML = pyHtml(py||''); $('cN').textContent='';
+  $('writer').innerHTML=''; $('steps').innerHTML=''; $('nodata').style.display='none';
+  const speed = Number($('sSpeed').value);
+  state.writer = HanziWriter.create('writer', ch, {
+    width:300, height:300, padding:18, showOutline: state.outline, showCharacter:false,
+    strokeColor:'#1f1d1a', radicalColor:'#b8322a', outlineColor:'#e9e3da', highlightColor:'#e8590c',
+    drawingColor:'#1f1d1a', drawingWidth:22,
+    strokeAnimationSpeed: speed, delayBetweenStrokes: Math.round(300/speed),
+    charDataLoader, onLoadCharDataSuccess: d => { if(curChar!==ch) return; $('cN').textContent = `${d.strokes.length} 畫 strokes`; renderSteps(d); setTimeout(()=>{ if(curChar===ch && !state.quiz) state.writer.animateCharacter(); }, 250); },
+    onLoadCharDataError: () => { if(curChar!==ch) return; $('nodata').style.display='flex'; $('nodata').textContent = navigator.onLine ? `「${ch}」暫無筆順資料` : `離線中：「${ch}」的筆順尚未存到手機。請連網後到「⚙️ 設定」下載全部筆順資料。`; }
+  });
+}
+function renderSteps(d){
+  const el = $('steps'); el.innerHTML='';
+  const n = d.strokes.length;
+  for (let k=0;k<n;k++){
+    let paths='';
+    for (let s=0;s<=k;s++) paths += `<path d="${d.strokes[s]}" fill="${s===k?'#b8322a':'#3a3631'}"/>`;
+    el.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 1024 1024" title="第${k+1}畫"><g transform="translate(0,900) scale(1,-1)">${paths}</g></svg>`);
+  }
+}
+function stopLoop(){
+  if (state.loop && state.writer){ try{ state.writer.pauseAnimation(); }catch(e){} }
+  state.loop=false; $('sLoop').classList.remove('on');
+}
+$('sAnim').onclick = () => { if(!state.writer) return; stopLoop(); exitQuiz(); state.writer.animateCharacter(); };
+$('sLoop').onclick = () => {
+  if(!state.writer) return;
+  if (state.loop){ stopLoop(); return; }
+  exitQuiz(); state.loop=true; $('sLoop').classList.add('on'); state.writer.loopCharacterAnimation();
+};
+function exitQuiz(){ if(state.quiz){ try{ state.writer.cancelQuiz(); }catch(e){} state.quiz=false; $('sQuiz').classList.remove('on'); $('quizMsg').textContent=''; state.writer.showCharacter(); } }
+$('sQuiz').onclick = () => {
+  if(!state.writer) return;
+  if (state.quiz){ exitQuiz(); return; }
+  stopLoop(); state.quiz=true; $('sQuiz').classList.add('on');
+  $('quizMsg').className='quizmsg'; $('quizMsg').textContent='請依筆順在格子內書寫；錯三次會提示下一筆。';
+  state.writer.hideCharacter();
+  state.writer.quiz({
+    showHintAfterMisses: 3, highlightOnComplete:true,
+    onMistake: s => { $('quizMsg').textContent = `第 ${s.strokeNum+1} 畫再試一次（已錯 ${s.mistakesOnStroke} 次）`; },
+    onCorrectStroke: s => { $('quizMsg').textContent = `很好！還剩 ${s.strokesRemaining} 畫`; },
+    onComplete: s => { $('quizMsg').className='quizmsg good'; $('quizMsg').textContent = `完成！共錯 ${s.totalMistakes} 次 ${s.totalMistakes===0?'🎉 全對！':''}`; state.quiz=false; $('sQuiz').classList.remove('on'); }
+  });
+};
+$('sOutline').onclick = () => {
+  state.outline = !state.outline; $('sOutline').textContent = '輪廓 ' + (state.outline?'✓':'✗');
+  if(state.writer){ state.outline? state.writer.showOutline() : state.writer.hideOutline(); }
+};
+$('sSpeed').oninput = () => { if(state.sel>=0){ const c=state.chars[state.sel]; showChar(c.char,c.pinyin); } };
+$('sSay').onclick = () => { if(curChar) speak(curChar); };
+
+// ---------- Speech ----------
+function populateVoices(){
+  const sel = $('voice'); const prev = sel.value;
+  state.voices = ('speechSynthesis' in window) ? speechSynthesis.getVoices().filter(v => /^(zh|cmn|yue)/i.test(v.lang)) : [];
+  sel.innerHTML='';
+  state.voices.forEach((v,i) => { const o=document.createElement('option'); o.value='w'+i; o.textContent = `${v.lang} · ${v.name.replace(/Microsoft |Google |Online \(Natural\) - /g,'').slice(0,28)}`; sel.appendChild(o); });
+  if (state.tts){ const o=document.createElement('option'); o.value='claude'; o.textContent='Claude 語音'; sel.appendChild(o); }
+  if (!sel.options.length){ const o=document.createElement('option'); o.value=''; o.textContent='無中文語音'; sel.appendChild(o); }
+  if (prev && [...sel.options].some(o=>o.value===prev)) sel.value = prev; else pickDefaultVoice();
+}
+function pickDefaultVoice(){
+  const want = state.script==='trad' ? /zh[-_]TW/i : /zh[-_]CN/i;
+  let idx = state.voices.findIndex(v=>want.test(v.lang) && /natural|online|google/i.test(v.name));
+  if (idx<0) idx = state.voices.findIndex(v=>want.test(v.lang));
+  if (idx<0) idx = state.voices.findIndex(v=>/^zh/i.test(v.lang) && !/HK|yue/i.test(v.lang));
+  const sel=$('voice');
+  if (idx>=0) sel.value='w'+idx; else if (state.tts) sel.value='claude';
+}
+if ('speechSynthesis' in window){ populateVoices(); speechSynthesis.onvoiceschanged = populateVoices; }
+$('rate').oninput = () => $('rateV').textContent = Number($('rate').value).toFixed(1);
+
+function speak(text, rateOverride){
+  text = String(text||'').trim(); if(!text) return;
+  const rate = rateOverride || Number($('rate').value);
+  const v = $('voice').value;
+  stopSpeech();
+  if (v === 'claude' && state.tts){
+    state.tts.speak(text, {rate: Math.max(0.7, Math.min(1.5, rate)), language: state.script==='trad'?'zh-TW':'zh-CN'}).catch(()=>{});
+    return;
+  }
+  if (!('speechSynthesis' in window)) { showMsg('此瀏覽器不支援語音播放。', true); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  const voice = v && v.startsWith('w') ? state.voices[Number(v.slice(1))] : null;
+  if (voice){ u.voice = voice; u.lang = voice.lang; } else u.lang = state.script==='trad' ? 'zh-TW' : 'zh-CN';
+  u.rate = rate;
+  try{ speechSynthesis.speak(u); }catch(e){}
+}
+function stopSpeech(){
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  try{ if(state.tts) state.tts.stop(); }catch(e){}
+}
+$('playAll').onclick = () => state.data && speak(state.data.chinese);
+$('playSlow').onclick = () => state.data && speak(state.data.chinese, 0.6);
+$('stopAll').onclick = stopSpeech;
+
+// ---------- Go ----------
+$('go').onclick = run;
+const coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+$('inp').addEventListener('keydown', e => {
+  if (e.key!=='Enter' || e.isComposing || e.keyCode===229) return;
+  if (e.ctrlKey || e.metaKey || (!coarse && !e.shiftKey)){ e.preventDefault(); run(); }
+});
+})();
+</script>
+</body>
+</html>
