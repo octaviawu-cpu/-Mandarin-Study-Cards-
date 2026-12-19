@@ -1,0 +1,3240 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>職場華語學習卡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #eef2f0;
+        --surface: #ffffff;
+        --surface-2: #e3eae6;
+        --ink: #16211c;
+        --muted: #5b6b63;
+        --line: #d3ddd7;
+        --teal: #0d6e5f;
+        --teal-ink: #ffffff;
+        --amber: #b45309;
+        --shadow: 0 1px 2px rgba(22,33,28,.06), 0 8px 24px -18px rgba(22,33,28,.35);
+        --s1: #0d6e5f; --s2: #1d5fa8; --s3: #7c3a6e; --s4: #b3381e;
+        --s1-bg: #e0f0ea; --s2-bg: #e1ecf7; --s3-bg: #f3e4ef; --s4-bg: #f9e6df;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #1a211d;
+          --surface-2: #242e28;
+          --ink: #e8efea;
+          --muted: #9db0a5;
+          --line: #2e3a33;
+          --teal: #2ea88d;
+          --teal-ink: #0b1512;
+          --amber: #e8a34c;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+          --s1: #45c2a4; --s2: #6aa9e0; --s3: #cf8fc0; --s4: #ef8a6b;
+          --s1-bg: #17332b; --s2-bg: #1a2c3f; --s3-bg: #36222f; --s4-bg: #3a231b;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans TC", "Noto Sans", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 56px; }
+
+      /* ---------- sticky toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .toolbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px 10px; }
+      .toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .lede { min-width: 0; }
+      .lede h1 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: .02em; }
+      .lede p { margin: 1px 0 0; font-size: 13px; color: var(--muted); }
+      .lede .author-credit { margin-top: 2px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+      .lang-switch { display: flex; align-items: center; gap: 8px; flex: none; }
+      .lang-switch .lang-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+      .segmented {
+        display: inline-flex; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 3px; gap: 2px;
+      }
+      .segmented button {
+        appearance: none; border: 0; background: transparent; color: var(--muted);
+        font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .04em;
+        padding: 7px 13px; border-radius: 999px; cursor: pointer; min-height: 38px; min-width: 52px;
+      }
+      .segmented button[aria-pressed="true"] { background: var(--teal); color: var(--teal-ink); }
+      .segmented button:focus-visible, .tab:focus-visible, .speak-btn:focus-visible,
+      .word-part:focus-visible, .search input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .tab {
+        appearance: none; font: inherit; cursor: pointer; text-align: left;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: 7px 13px; min-height: 44px; line-height: 1.3;
+      }
+      .tab .tab-zh { display: block; font-size: 15px; font-weight: 700; }
+      .tab .tab-sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+      .tab[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+      .tab[aria-pressed="true"] .tab-zh { color: var(--teal); }
+      .tab .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+      /* ---------- home: scenario directory ---------- */
+      .directory { margin-top: 22px; }
+      .directory-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+      .directory-head h2 { margin: 0; font-size: 24px; font-weight: 900; }
+      .directory-head .directory-sub { font-size: 15px; color: var(--teal); font-weight: 700; }
+      .directory-hint { margin: 0 0 16px; font-size: 15px; color: var(--muted); font-weight: 500; }
+      .dir-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 640px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+      .dir-card {
+        appearance: none; font: inherit; cursor: pointer; text-align: left;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); padding: 20px;
+        display: flex; flex-direction: column; gap: 5px; min-height: 168px;
+        transition: border-color .15s ease;
+      }
+      .dir-card:hover { border-color: var(--dir); }
+      .dir-card:active { transform: translateY(1px); }
+      .dir-card:focus-visible, .scenario-nav-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .dir-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+      .dir-num { font-size: 13px; font-weight: 900; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: var(--dir-bg); color: var(--dir); }
+      .dir-count { font-size: 13.5px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+      .dir-zh { font-size: 27px; font-weight: 900; line-height: 1.3; }
+      .dir-name { font-size: 16px; font-weight: 700; color: var(--dir); line-height: 1.4; }
+      .dir-desc { font-size: 15px; color: var(--muted); font-weight: 500; line-height: 1.5; }
+      .dir-open { margin-top: auto; padding-top: 12px; font-size: 15px; font-weight: 800; color: var(--dir); }
+      .scenario-desc { margin: -6px 0 16px; font-size: 15.5px; color: var(--muted); font-weight: 500; }
+      .search-scope {
+        margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 13px 16px; box-shadow: var(--shadow);
+      }
+      .search-scope .scope-title { margin: 0; font-size: 19px; font-weight: 900; }
+      .search-scope .scope-sub { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); font-weight: 600; }
+      .scenario-nav { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+      .scenario-nav-btn {
+        appearance: none; font: inherit; cursor: pointer; flex: 1 1 220px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 14px;
+        padding: 13px 16px; min-height: 64px; text-align: left; line-height: 1.35;
+      }
+      .scenario-nav-btn.next { text-align: right; }
+      .scenario-nav-btn .nav-dir { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
+      .scenario-nav-btn .nav-name { display: block; font-size: 18px; font-weight: 900; margin-top: 2px; }
+      .scenario-nav-btn .nav-name-sub { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+      @media (prefers-reduced-motion: reduce) { .dir-card { transition: none; } }
+
+      /* ---------- back / home navigation (list views + stroke panel) ---------- */
+      .nav-row { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px; margin-top: 10px; }
+      .nav-btn {
+        appearance: none; font: inherit; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        flex: 1 1 140px; max-width: 240px; flex-wrap: wrap; gap: 1px 7px;
+        font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center;
+        border-radius: 999px; padding: 8px 10px; min-height: 44px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .nav-btn svg { flex: none; color: var(--teal); }
+      .nav-btn .nav-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+      .nav-btn:active { transform: translateY(1px); }
+      .nav-btn[disabled] { opacity: .45; cursor: default; }
+      .nav-btn[disabled] svg { color: var(--muted); }
+      .nav-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .stroke-panel .nav-row { margin: 0 0 14px; }
+
+      /* ---------- learn my own sentence (Google Translate paste-back) ---------- */
+      .my-sentence {
+        margin-top: 18px; background: var(--surface);
+        border: 1.5px solid var(--teal); border-radius: 18px;
+        box-shadow: var(--shadow); padding: 18px;
+        scroll-margin-top: 230px;
+      }
+      .my-sentence h2 { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.3; }
+      .my-sentence h2 .my-title-sub { font-size: 15px; font-weight: 700; color: var(--teal); }
+      .my-intro { margin: 7px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); font-weight: 500; }
+      .my-label-btns { display: inline-flex; gap: 6px; flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+      .my-label-row { flex-wrap: wrap; }
+      .my-label-row label { min-width: 0; }
+      .my-paste-btn[hidden] { display: none; }
+      /* One big in-page action: auto-translate and make the card. */
+      .speak-btn.my-big-btn {
+        display: flex; width: 100%; justify-content: center; text-align: center;
+        background: var(--teal); border-color: var(--teal); color: var(--teal-ink);
+        font-size: 17.5px; font-weight: 900; line-height: 1.3;
+        padding: 13px 18px; min-height: 58px; border-radius: 14px;
+      }
+      .speak-btn.my-big-btn[disabled] { opacity: .65; cursor: default; }
+      .speak-btn.my-big-btn.busy svg { animation: my-spin 1s linear infinite; }
+      @keyframes my-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .speak-btn.my-big-btn.busy svg { animation: none; } }
+      .my-fallback { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+      .my-fallback summary {
+        cursor: pointer; font-size: 14.5px; font-weight: 700; color: var(--muted);
+        padding: 6px 2px; min-height: 36px;
+      }
+      .my-fallback summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+      .my-fields { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+      @media (min-width: 760px) { .my-fields { grid-template-columns: 1fr 1fr; } }
+      .my-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+      .my-label-row label { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+      .my-label-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
+      .my-paste-btn {
+        appearance: none; font: inherit; cursor: pointer; flex: none;
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 13.5px; font-weight: 700; min-height: 38px;
+        border-radius: 999px; padding: 6px 13px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--teal);
+      }
+      .my-paste-btn:active { background: var(--surface-2); }
+      .my-sentence textarea {
+        width: 100%; font: inherit; font-size: 16.5px; line-height: 1.5; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+        padding: 11px 13px; min-height: 78px; resize: vertical;
+      }
+      .my-sentence textarea::placeholder { color: var(--muted); font-size: 14.5px; }
+      .my-sentence textarea:focus-visible, .my-paste-btn:focus-visible,
+      .my-actions .speak-btn:focus-visible, .my-delete-btn:focus-visible {
+        outline: 2px solid var(--teal); outline-offset: 2px;
+      }
+      .my-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+      .my-actions a.speak-btn { text-decoration: none; }
+      .speak-btn.gt-btn { border-color: var(--teal); color: var(--teal); }
+      .gt-step-link { color: var(--teal); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+      .gt-step-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+      .my-return-hint {
+        margin: 10px 0 0; font-size: 14px; line-height: 1.5; font-weight: 600;
+        background: var(--s1-bg); color: var(--ink); border-radius: 12px; padding: 10px 12px;
+      }
+      .my-offline-note { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--s4); }
+      .my-offline-note[hidden] { display: none; }
+      .my-sentence textarea { scroll-margin-top: 260px; transition: box-shadow .3s ease, border-color .3s ease; }
+      .my-sentence textarea.my-highlight {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 45%, transparent);
+        animation: my-pulse 1.2s ease-in-out 2;
+      }
+      @keyframes my-pulse {
+        0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 45%, transparent); }
+        50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--teal) 22%, transparent); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .my-sentence textarea { transition: none; }
+        .my-sentence textarea.my-highlight { animation: none; }
+      }
+      .my-direction { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+      .my-status { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: var(--teal); min-height: 22px; }
+      .my-status:empty { display: none; }
+      /* The sticky toolbar wraps taller on phones (longer tab labels in
+         some languages), so anchored scrolling needs more clearance. */
+      @media (max-width: 759px) {
+        .my-sentence, .my-list-head { scroll-margin-top: 480px; }
+      }
+      .my-status.error { color: var(--s4); }
+      .my-session-note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+      .my-list { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+      .my-list[hidden] { display: none; }
+      .my-list-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; scroll-margin-top: 230px; }
+      .my-list-head h3 { margin: 0; font-size: 20px; font-weight: 900; }
+      .my-list-head .my-list-sub { font-size: 14.5px; color: var(--muted); font-weight: 600; }
+      .my-delete-btn {
+        appearance: none; font: inherit; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 13px; font-weight: 700; min-height: 36px;
+        border-radius: 999px; padding: 5px 12px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      }
+      .my-delete-btn:active { background: var(--surface-2); color: var(--s4); }
+
+      /* ---------- search + count ---------- */
+      .meta-row { display: flex; align-items: center; gap: 12px; margin: 18px 0 4px; flex-wrap: wrap; }
+      .search { flex: 1 1 240px; position: relative; }
+      .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+      .search input {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 11px 14px 11px 40px; min-height: 46px;
+      }
+      .search input::placeholder { color: var(--muted); }
+      .count { font-size: 14px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+      .count strong { color: var(--ink); font-size: 16px; }
+
+      /* ---------- scenario sections & cards ---------- */
+      .scenario { margin-top: 30px; }
+      .scenario-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .scenario-head .num {
+        font-size: 13px; font-weight: 900; letter-spacing: .08em;
+        padding: 3px 10px; border-radius: 999px;
+      }
+      .scenario-head h2 { margin: 0; font-size: 22px; font-weight: 900; }
+      .scenario-head .scenario-sub { font-size: 15px; color: var(--muted); font-weight: 500; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 18px 18px 16px;
+        display: flex; flex-direction: column; cursor: pointer;
+        transition: border-color .15s ease;
+      }
+      .card:hover { border-color: var(--muted); }
+      .card.playing { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal), var(--shadow); }
+      .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .chip { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: .03em; }
+      .card-no { font-size: 13px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+      .zh { margin: 0; font-size: clamp(27px, 6.4vw, 33px); font-weight: 900; line-height: 1.35; letter-spacing: .015em; }
+      .pinyin { margin: 7px 0 0; font-size: 16.5px; color: var(--muted); font-family: "Noto Sans", "Noto Sans TC", sans-serif; }
+      .trans { margin: 10px 0 0; font-size: 17px; font-weight: 500; line-height: 1.45; }
+      .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
+      .speak-btn {
+        appearance: none; font: inherit; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: 14.5px; font-weight: 700;
+        border-radius: 999px; padding: 9px 16px; min-height: 44px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .speak-btn.primary { background: var(--teal); border-color: var(--teal); color: var(--teal-ink); }
+      .speak-btn:active { transform: translateY(1px); }
+      .card-actions .speak-btn { white-space: nowrap; }
+      .speak-btn.playing { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+      .speak-btn svg { flex: none; }
+
+      /* vocabulary / numbers cards */
+      .card.list-card { cursor: default; }
+      .list-title { margin: 0; font-size: 24px; font-weight: 900; }
+      .list-sub { margin: 3px 0 6px; font-size: 14.5px; color: var(--muted); font-weight: 500; }
+      .word-list { margin: 6px 0 0; padding: 0; list-style: none; }
+      .word-list li { border-top: 1px solid var(--line); }
+      .word-list li:first-child { border-top: 0; }
+      .word-row {
+        display: grid; grid-template-columns: minmax(92px, 40%) 1fr auto;
+        gap: 4px 8px; align-items: stretch;
+      }
+      .word-learn-btn {
+        appearance: none; font: inherit; cursor: pointer; align-self: center;
+        width: 40px; height: 40px; min-height: 40px; border-radius: 999px; padding: 0;
+        border: 1px solid var(--line); background: var(--surface); color: var(--teal);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .word-learn-btn:active { background: var(--surface-2); }
+      .word-learn-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+      /* key-vocabulary chips on sentence cards */
+      .kw-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 13px; }
+      .kw-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+      .kw-chip {
+        appearance: none; font: inherit; cursor: pointer;
+        font-size: 16px; font-weight: 800; line-height: 1.25;
+        border-radius: 999px; padding: 6px 14px; min-height: 38px;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+      }
+      .kw-chip:active { transform: translateY(1px); }
+      .kw-chip:focus-visible, .vocab-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .speak-btn.vocab-btn { border-color: var(--teal); color: var(--teal); }
+      .word-part {
+        appearance: none; font: inherit; text-align: left; cursor: pointer;
+        background: transparent; border: 0; border-radius: 8px;
+        padding: 10px 4px; min-height: 52px; color: var(--ink);
+      }
+      .word-part:active { background: var(--surface-2); }
+      .w-main { display: flex; align-items: center; gap: 6px; }
+      .w-zh { font-size: 21px; font-weight: 800; white-space: nowrap; }
+      .w-py { display: block; font-size: 13.5px; color: var(--muted); font-family: "Noto Sans", sans-serif; }
+      .word-tr-part { display: flex; align-items: center; gap: 7px; }
+      .w-tr { font-size: 15.5px; font-weight: 500; }
+      .w-spk { color: var(--muted); display: inline-flex; flex: none; }
+      .word-part.playing .w-zh, .word-part.playing .w-tr, .word-part.playing .w-spk { color: var(--teal); }
+
+      .empty { text-align: center; color: var(--muted); padding: 56px 16px; font-size: 16px; }
+      .foot { margin-top: 40px; text-align: center; font-size: 13.5px; color: var(--muted); }
+      .foot.author-foot { margin-top: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+      .voice-note {
+        position: fixed; left: 50%; z-index: 40; pointer-events: none;
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px); opacity: 0;
+        max-width: min(92vw, 480px); text-align: center;
+        background: var(--ink); color: var(--bg);
+        font-size: 14.5px; font-weight: 500; line-height: 1.45;
+        padding: 12px 18px; border-radius: 14px; box-shadow: var(--shadow);
+        transition: opacity .25s ease, transform .25s ease;
+      }
+      .voice-note.show { opacity: 1; transform: translate(-50%, 0); }
+      /* tappable characters -> stroke-order practice */
+      .char-btn {
+        appearance: none; font: inherit; color: inherit; background: transparent; border: 0;
+        padding: 0 1px; margin: 0; border-radius: 8px; cursor: pointer; min-height: 0; line-height: inherit;
+        text-decoration: underline dotted color-mix(in srgb, var(--teal) 55%, transparent);
+        text-decoration-thickness: 2px; text-underline-offset: 7px;
+      }
+      .char-btn:hover, .char-btn:active { background: var(--surface-2); }
+      .char-btn:focus-visible, .w-spk-btn:focus-visible, .stroke-close:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .w-zh .char-btn { text-underline-offset: 5px; }
+      .word-zh-part { cursor: pointer; }
+      .w-spk-btn {
+        appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0;
+        color: var(--muted); display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; min-height: 38px; border-radius: 999px; flex: none; padding: 0;
+      }
+      .w-spk-btn:active { background: var(--surface-2); }
+      .w-spk-btn.playing { color: var(--teal); }
+
+      /* ---------- learn-new-vocabulary view ---------- */
+      .vocab-overlay {
+        position: fixed; inset: 0; z-index: 45; display: none;
+        align-items: center; justify-content: center;
+        background: rgba(8, 16, 12, .58); padding: 14px;
+        padding-bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .vocab-overlay.open { display: flex; }
+      .vocab-panel {
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow);
+        width: 100%; max-width: 640px; max-height: calc(100dvh - 28px); overflow-y: auto;
+        padding: 18px 18px 20px;
+      }
+      .vocab-panel .nav-row { margin: 0 0 14px; }
+      .vocab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .vocab-title { margin: 0; font-size: 21px; font-weight: 900; line-height: 1.3; }
+      .vocab-title .vocab-title-sub { font-size: 15px; font-weight: 700; color: var(--teal); }
+      .vocab-context { margin: 4px 0 0; font-size: 15.5px; color: var(--muted); font-weight: 500; }
+      .vocab-context .ctx-zh { color: var(--ink); font-weight: 800; font-size: 17px; }
+      .vocab-lang-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+      .vocab-lang-row .lang-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+      .vocab-entry {
+        border: 1px solid var(--line); border-radius: 16px;
+        padding: 16px 16px 14px; margin-top: 14px;
+      }
+      .vocab-entry.focus { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+      .vocab-word { margin: 0; font-size: clamp(34px, 9vw, 44px); font-weight: 900; line-height: 1.3; letter-spacing: .02em; }
+      .vocab-word .char-btn { text-underline-offset: 9px; }
+      .vocab-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; }
+      .vocab-py { font-size: 17px; color: var(--muted); font-family: "Noto Sans", "Noto Sans TC", sans-serif; }
+      .pos-chip {
+        font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+        background: var(--surface-2); color: var(--muted);
+      }
+      .vocab-trans { margin: 9px 0 0; font-size: 19px; font-weight: 600; line-height: 1.45; }
+      .vocab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+      .vocab-example {
+        margin-top: 14px; padding: 11px 13px; border-radius: 12px;
+        background: var(--surface-2);
+      }
+      .vocab-example .ex-label { font-size: 12.5px; font-weight: 800; letter-spacing: .05em; color: var(--muted); }
+      .vocab-example .ex-zh { margin: 3px 0 0; font-size: 19px; font-weight: 800; line-height: 1.5; }
+      .vocab-example .ex-zh mark {
+        background: color-mix(in srgb, var(--amber) 32%, transparent);
+        color: inherit; border-radius: 4px; padding: 0 2px;
+      }
+      .vocab-example .ex-py { margin: 2px 0 0; font-size: 14px; color: var(--muted); font-family: "Noto Sans", sans-serif; }
+      .vocab-example .ex-tr { margin: 4px 0 0; font-size: 15.5px; font-weight: 500; }
+      .vocab-example .ex-speak { margin-top: 9px; }
+      /* custom-card words with no bundled translation: Google Translate
+         lookup (new tab) plus a paste-back field for the result */
+      .vocab-actions a.speak-btn { text-decoration: none; }
+      .vocab-paste-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+      .vocab-paste-row input {
+        flex: 1 1 210px; min-width: 0; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px 13px; min-height: 46px;
+      }
+      .vocab-paste-row input::placeholder { color: var(--muted); font-size: 14.5px; }
+      .vocab-paste-row input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .vocab-paste-note { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+
+      /* ---------- stroke-order practice modal ---------- */
+      .stroke-overlay {
+        position: fixed; inset: 0; z-index: 50; display: none;
+        align-items: center; justify-content: center;
+        background: rgba(8, 16, 12, .58); padding: 14px;
+        padding-bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .stroke-overlay.open { display: flex; }
+      .stroke-panel {
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow);
+        width: 100%; max-width: 520px; max-height: calc(100dvh - 28px); overflow-y: auto;
+        padding: 18px 18px 20px;
+      }
+      .stroke-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .stroke-title { margin: 0; font-size: 21px; font-weight: 900; line-height: 1.3; }
+      .stroke-title .stroke-title-sub { font-size: 15px; font-weight: 700; color: var(--teal); }
+      .stroke-context { margin: 3px 0 0; font-size: 15px; color: var(--muted); font-weight: 500; }
+      .stroke-context .ctx-zh { color: var(--ink); font-weight: 700; }
+      .stroke-context .ctx-zh .cur { color: var(--teal); }
+      .stroke-close {
+        appearance: none; font: inherit; cursor: pointer; flex: none;
+        width: 44px; height: 44px; min-height: 44px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        display: inline-flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .stroke-modes { display: flex; justify-content: center; margin: 14px 0 12px; }
+      .stroke-modes .segmented button { min-width: 118px; font-size: 15.5px; padding: 9px 14px; }
+      .hw-stage {
+        position: relative; width: min(100%, 380px); aspect-ratio: 1; margin: 0 auto;
+        border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden;
+        background-color: var(--surface);
+        background-image:
+          linear-gradient(to right, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px)),
+          linear-gradient(to bottom, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px)),
+          linear-gradient(to bottom right, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px)),
+          linear-gradient(to bottom left, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px));
+      }
+      #hw-target { width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+      #hw-target svg { display: block; }
+      .hw-fallback {
+        position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+        font-size: 150px; font-weight: 900; color: var(--muted); line-height: 1;
+      }
+      .hw-fallback.show { display: flex; }
+      .stroke-status { margin: 13px 0 0; text-align: center; font-size: 15.5px; font-weight: 600; min-height: 24px; }
+      .stroke-status.done { color: var(--teal); }
+      .stroke-stats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 9px; }
+      .stroke-stats .stat {
+        font-size: 13.5px; font-weight: 700; color: var(--muted);
+        background: var(--surface-2); border-radius: 999px; padding: 4px 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      .stroke-stats .stat strong { color: var(--ink); }
+      .stroke-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+      .stroke-actions .speak-btn[disabled] { opacity: .45; cursor: default; }
+      @media (prefers-reduced-motion: reduce) { .card, .speak-btn, .voice-note { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="toolbar-inner">
+        <div class="toolbar-row">
+          <div class="lede">
+            <h1>職場華語 · 四情境 48 張</h1>
+            <p class="author-credit" id="author-credit">作者：Octaviawu</p>
+            <p id="hint">點卡聽中文，點語言鈕聽說明</p>
+          </div>
+          <div class="lang-switch">
+            <span class="lang-label" id="lang-label">說明語言</span>
+            <div class="segmented" role="group" aria-label="Explanation language / Ngôn ngữ / Bahasa / Wika">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+              <button type="button" data-lang="id" aria-pressed="false">ID</button>
+              <button type="button" data-lang="fil" aria-pressed="false">FIL</button>
+            </div>
+          </div>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="nav-btn" data-nav="back" disabled aria-label="返回上一頁 · Back">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+            <span>返回上一頁</span><span class="nav-sub">Back</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="home" aria-label="返回主畫面 · Home">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            <span>返回主畫面</span><span class="nav-sub">Home</span>
+          </button>
+        </div>
+        <nav class="tabs" id="tabs" aria-label="情境"></nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="my-sentence" id="my-sentence" aria-labelledby="my-title">
+        <h2 id="my-title">學我自己的句子 <span class="my-title-sub" id="my-title-sub">Learn my own sentence</span></h2>
+        <p class="my-intro" id="my-intro"></p>
+        <div class="my-fields">
+          <div>
+            <div class="my-label-row">
+              <label for="my-input">想學的句子（任何語言） <span class="my-label-sub" id="my-input-label"></span></label>
+              <button type="button" class="my-paste-btn" id="my-paste-input">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span id="my-paste-input-text">貼上</span>
+              </button>
+            </div>
+            <textarea id="my-input" rows="3" autocomplete="off"></textarea>
+            <div class="my-actions">
+              <button type="button" class="speak-btn my-big-btn" id="my-auto">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                <span id="my-auto-text">自動翻譯並做成學習卡</span>
+              </button>
+            </div>
+            <p class="my-direction" id="my-direction"></p>
+            <p class="my-offline-note" id="my-offline-note" hidden></p>
+          </div>
+          <div>
+            <div class="my-label-row">
+              <label for="my-translation">翻譯結果（可以修改） <span class="my-label-sub" id="my-trans-label"></span></label>
+              <span class="my-label-btns">
+                <button type="button" class="my-paste-btn" id="my-retranslate" hidden>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                  <span id="my-retranslate-text">重新翻譯</span>
+                </button>
+                <button type="button" class="my-paste-btn" id="my-paste-trans">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                  <span id="my-paste-trans-text">貼上</span>
+                </button>
+              </span>
+            </div>
+            <textarea id="my-translation" rows="3" autocomplete="off"></textarea>
+            <div class="my-actions">
+              <button type="button" class="speak-btn primary" id="my-make">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>做成學習卡</span><span id="my-make-sub"></span>
+              </button>
+              <button type="button" class="speak-btn" id="my-clear"><span>清除</span><span id="my-clear-sub"></span></button>
+            </div>
+            <!-- Status sits right under the make button so the result of
+                 tapping it is always in view, never below the fold. -->
+            <p class="my-status" id="my-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <details class="my-fallback" id="my-fallback">
+          <summary id="my-fallback-summary">自動翻譯失敗時：用 Google 翻譯手動貼回</summary>
+          <div class="my-actions">
+            <a class="speak-btn gt-btn gt-link" id="my-gt-link" href="https://translate.google.com/?sl=auto&amp;tl=zh-TW&amp;op=translate" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+              <span>前往 Google 翻譯 <span id="my-gt-sub"></span> ↗</span>
+            </a>
+          </div>
+          <p class="my-return-hint" id="my-return-hint"></p>
+        </details>
+        <p class="my-session-note" id="my-session-note"></p>
+        <div class="my-list" id="my-list" hidden>
+          <div class="my-list-head" id="my-list-head">
+            <h3>我的句子</h3><span class="my-list-sub" id="my-list-sub"></span>
+          </div>
+          <div class="grid" id="my-cards"></div>
+        </div>
+      </section>
+      <div class="meta-row">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="search" type="search" autocomplete="off" />
+        </div>
+        <div class="count" id="count"></div>
+      </div>
+      <div id="content"></div>
+      <p class="foot" id="foot"></p>
+      <p class="foot author-foot" id="author-foot">作者：Octaviawu</p>
+    </main>
+    <div class="vocab-overlay" id="vocab-overlay">
+      <div class="vocab-panel" role="dialog" aria-modal="true" aria-labelledby="vocab-title">
+        <div class="nav-row">
+          <button type="button" class="nav-btn" data-nav="back" disabled aria-label="返回上一頁 · Back">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+            <span>返回上一頁</span><span class="nav-sub">Back</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="home" aria-label="返回主畫面 · Home">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            <span>返回主畫面</span><span class="nav-sub">Home</span>
+          </button>
+        </div>
+        <div class="vocab-head">
+          <div>
+            <p class="vocab-title" id="vocab-title">學習新詞彙 <span class="vocab-title-sub" id="vocab-title-sub"></span></p>
+            <p class="vocab-context" id="vocab-context"></p>
+          </div>
+          <button type="button" class="stroke-close" id="vocab-close" aria-label="關閉">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </div>
+        <div class="vocab-lang-row">
+          <span class="lang-label" id="vocab-lang-label">說明語言</span>
+          <div class="segmented" role="group" aria-label="Explanation language / Ngôn ngữ / Bahasa / Wika">
+            <button type="button" data-vocab-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-vocab-lang="vi" aria-pressed="false">VI</button>
+            <button type="button" data-vocab-lang="id" aria-pressed="false">ID</button>
+            <button type="button" data-vocab-lang="fil" aria-pressed="false">FIL</button>
+          </div>
+        </div>
+        <div id="vocab-body"></div>
+      </div>
+    </div>
+    <div class="stroke-overlay" id="stroke-overlay">
+      <div class="stroke-panel" role="dialog" aria-modal="true" aria-labelledby="stroke-title">
+        <div class="nav-row">
+          <button type="button" class="nav-btn" data-nav="back" disabled aria-label="返回上一頁 · Back">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+            <span>返回上一頁</span><span class="nav-sub">Back</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="home" aria-label="返回主畫面 · Home">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            <span>返回主畫面</span><span class="nav-sub">Home</span>
+          </button>
+        </div>
+        <div class="stroke-head">
+          <div>
+            <p class="stroke-title" id="stroke-title">筆順練習 <span class="stroke-title-sub" id="stroke-title-sub"></span></p>
+            <p class="stroke-context" id="stroke-context"></p>
+          </div>
+          <button type="button" class="stroke-close" id="stroke-close" aria-label="關閉">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </div>
+        <div class="stroke-modes">
+          <div class="segmented" role="group" aria-label="筆順模式">
+            <button type="button" data-stroke-mode="animate" aria-pressed="true" id="mode-animate"></button>
+            <button type="button" data-stroke-mode="quiz" aria-pressed="false" id="mode-quiz"></button>
+          </div>
+        </div>
+        <div class="hw-stage" id="hw-stage">
+          <div id="hw-target"></div>
+          <div class="hw-fallback" id="hw-fallback" lang="zh-Hant"></div>
+        </div>
+        <p class="stroke-status" id="stroke-status" role="status" aria-live="polite"></p>
+        <div class="stroke-stats">
+          <span class="stat" id="stat-char"></span>
+          <span class="stat" id="stat-strokes"></span>
+          <span class="stat" id="stat-mistakes"></span>
+        </div>
+        <div class="stroke-actions">
+          <button type="button" class="speak-btn" id="stroke-speak"></button>
+          <button type="button" class="speak-btn" id="stroke-restart"></button>
+          <button type="button" class="speak-btn primary" id="stroke-next"></button>
+        </div>
+      </div>
+    </div>
+    <div class="voice-note" id="voice-note" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+
+    <script>
+      "use strict";
+      var UI = {
+        en: { author: "Author", home: "Home", back: "Back", all: "All", listen: "Listen", slow: "Slow", vocab: "Vocabulary", numbers: "Numbers & units",
+              directory: "Scenarios", directoryHint: "Choose a scenario to start learning.", start: "Start learning",
+              searchResults: "Search results", searchAll: "Searching all 48 cards", searchHere: "Searching this scenario only",
+              prevScenario: "Previous scenario", nextScenario: "Next scenario",
+              hint: "Tap a card for Mandarin; tap EN to hear the translation", langLabel: "Explanation",
+              search: "Search Chinese, pinyin, or translation…", cards: "cards",
+              empty: "No cards match your search.",
+              foot: "In vocabulary cards, tap the Chinese word for Mandarin, or its translation to hear English.",
+              stroke: "Stroke order", watch: "Watch", trace: "Trace it", replay: "Replay", retry: "Retry",
+              nextChar: "Next character", close: "Close", mistakes: "Mistakes", strokes: "strokes",
+              charOf: "Character {a} of {b}", traceHint: "Draw each stroke in order with your finger or mouse.",
+              watchHint: "Watch the stroke order, then try tracing it.",
+              hintShown: "Hint: follow the highlighted stroke.",
+              completeMistakes: "Well done! Finished with {n} mistake(s).",
+              loading: "Loading stroke data\u2026",
+              loadFail: "Stroke data couldn't load. Check your connection and try again.",
+              tapChar: "Tap any Chinese character to practice its stroke order.",
+              noVoice: "This device may not have a voice for that language, so the reading may sound off." },
+        vi: { author: "Tác giả", home: "Trang chủ", back: "Quay lại", all: "Tất cả", listen: "Nghe", slow: "Chậm", vocab: "Từ vựng", numbers: "Số & đơn vị",
+              directory: "Các tình huống", directoryHint: "Chọn một tình huống để bắt đầu học.", start: "Bắt đầu học",
+              searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 48 thẻ", searchHere: "Chỉ tìm trong tình huống này",
+              prevScenario: "Tình huống trước", nextScenario: "Tình huống tiếp theo",
+              hint: "Chạm vào thẻ để nghe tiếng Trung; chạm VI để nghe bản dịch", langLabel: "Giải thích",
+              search: "Tìm chữ Hán, pinyin hoặc bản dịch…", cards: "thẻ",
+              empty: "Không có thẻ nào khớp với tìm kiếm.",
+              foot: "Trong thẻ từ vựng, chạm chữ Hán để nghe tiếng Trung, hoặc chạm bản dịch để nghe tiếng Việt.",
+              stroke: "Thứ tự nét", watch: "Xem", trace: "Tập viết", replay: "Xem lại", retry: "Làm lại",
+              nextChar: "Chữ tiếp theo", close: "Đóng", mistakes: "Lỗi", strokes: "nét",
+              charOf: "Chữ {a} / {b}", traceHint: "Vẽ từng nét theo thứ tự bằng ngón tay hoặc chuột.",
+              watchHint: "Xem thứ tự nét, rồi tập viết theo.",
+              hintShown: "Gợi ý: vẽ theo nét được tô sáng.",
+              completeMistakes: "Giỏi lắm! Hoàn thành với {n} lỗi.",
+              loading: "Đang tải dữ liệu nét\u2026",
+              loadFail: "Không tải được dữ liệu nét. Kiểm tra kết nối rồi thử lại.",
+              tapChar: "Chạm vào bất kỳ chữ Hán nào để luyện thứ tự nét.",
+              noVoice: "Thiết bị này có thể không có giọng đọc cho ngôn ngữ đó, nên phát âm có thể không đúng." },
+        id: { author: "Penulis", home: "Beranda", back: "Kembali", all: "Semua", listen: "Dengar", slow: "Lambat", vocab: "Kosakata", numbers: "Angka & satuan",
+              directory: "Skenario", directoryHint: "Pilih skenario untuk mulai belajar.", start: "Mulai belajar",
+              searchResults: "Hasil pencarian", searchAll: "Mencari di semua 48 kartu", searchHere: "Hanya mencari di skenario ini",
+              prevScenario: "Skenario sebelumnya", nextScenario: "Skenario berikutnya",
+              hint: "Ketuk kartu untuk bahasa Mandarin; ketuk ID untuk mendengar terjemahannya", langLabel: "Penjelasan",
+              search: "Cari hanzi, pinyin, atau terjemahan…", cards: "kartu",
+              empty: "Tidak ada kartu yang cocok dengan pencarian.",
+              foot: "Di kartu kosakata, ketuk kata Mandarin untuk mendengarnya, atau ketuk terjemahannya untuk bahasa Indonesia.",
+              stroke: "Urutan goresan", watch: "Lihat", trace: "Latihan menulis", replay: "Putar ulang", retry: "Ulangi",
+              nextChar: "Karakter berikutnya", close: "Tutup", mistakes: "Kesalahan", strokes: "goresan",
+              charOf: "Karakter {a} dari {b}", traceHint: "Gambar setiap goresan sesuai urutan dengan jari atau mouse.",
+              watchHint: "Lihat urutan goresannya, lalu coba menulisnya.",
+              hintShown: "Petunjuk: ikuti goresan yang disorot.",
+              completeMistakes: "Bagus! Selesai dengan {n} kesalahan.",
+              loading: "Memuat data goresan\u2026",
+              loadFail: "Data goresan gagal dimuat. Periksa koneksi lalu coba lagi.",
+              tapChar: "Ketuk karakter Mandarin mana pun untuk melatih urutan goresannya.",
+              noVoice: "Perangkat ini mungkin tidak memiliki suara untuk bahasa tersebut, jadi bacaannya bisa terdengar kurang tepat." },
+        fil: { author: "May-akda", home: "Home", back: "Bumalik", all: "Lahat", listen: "Pakinggan", slow: "Mabagal", vocab: "Bokabularyo", numbers: "Mga numero at yunit",
+              directory: "Mga sitwasyon", directoryHint: "Pumili ng sitwasyon para magsimulang matuto.", start: "Simulang matuto",
+              searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 48 card", searchHere: "Sa sitwasyong ito lang naghahanap",
+              prevScenario: "Nakaraang sitwasyon", nextScenario: "Susunod na sitwasyon",
+              hint: "I-tap ang card para sa Mandarin; i-tap ang FIL para marinig ang salin", langLabel: "Paliwanag",
+              search: "Hanapin ang hanzi, pinyin, o salin…", cards: "card",
+              empty: "Walang card na tumugma sa paghahanap.",
+              foot: "Sa bokabularyo card, i-tap ang salitang Tsino para sa Mandarin, o ang salin nito para marinig ang Filipino.",
+              stroke: "Ayos ng guhit", watch: "Panoorin", trace: "Pagsasanay", replay: "Ulitin", retry: "Subukan ulit",
+              nextChar: "Susunod na karakter", close: "Isara", mistakes: "Pagkakamali", strokes: "guhit",
+              charOf: "Karakter {a} ng {b}", traceHint: "Iguhit ang bawat guhit nang sunod-sunod gamit ang daliri o mouse.",
+              watchHint: "Panoorin ang ayos ng guhit, pagkatapos ay subukang iguhit.",
+              hintShown: "Pahiwatig: sundin ang naka-highlight na guhit.",
+              completeMistakes: "Magaling! Natapos nang may {n} pagkakamali.",
+              loading: "Nilo-load ang datos ng guhit\u2026",
+              loadFail: "Hindi ma-load ang datos ng guhit. Suriin ang koneksyon at subukang muli.",
+              tapChar: "I-tap ang anumang karakter na Tsino para magsanay ng ayos ng guhit.",
+              noVoice: "Maaaring walang boses para sa wikang iyon ang device na ito, kaya maaaring hindi tama ang tunog ng pagbasa." }
+      };
+
+      /* Labels for the learn-new-vocabulary view, per explanation language.
+         pos: part-of-speech names keyed by the codes used in KEY_WORDS. */
+      var VOCAB_UI = {
+        en: { learn: "Learn words", title: "Learn new words", example: "Example",
+              gtLookup: "Look up in Google Translate", auto: "Auto-translate",
+              autoFail: "Auto-translation failed \u2014 paste the translation yourself, or try Google Translate.", pasteLabel: "Paste the translation",
+              pastePh: "Paste the translation here\u2026", save: "Save",
+              pasteNote: "Tap Auto-translate to translate right here, or paste a translation yourself.",
+              pos: { n: "noun", v: "verb", adj: "adjective", adv: "adverb", pron: "pronoun",
+                     mw: "measure word", part: "particle", conj: "conjunction", num: "numeral",
+                     unit: "unit", phrase: "phrase" } },
+        vi: { learn: "Học từ vựng", title: "Học từ mới", example: "Ví dụ",
+              gtLookup: "Tra trong Google Dịch", auto: "Dịch tự động",
+              autoFail: "Dịch tự động thất bại \u2014 hãy tự dán bản dịch hoặc thử Google Dịch.", pasteLabel: "Dán bản dịch",
+              pastePh: "Dán bản dịch vào đây\u2026", save: "Lưu",
+              pasteNote: "Chạm Dịch tự động để dịch ngay tại đây, hoặc tự dán bản dịch vào.",
+              pos: { n: "danh từ", v: "động từ", adj: "tính từ", adv: "trạng từ", pron: "đại từ",
+                     mw: "lượng từ", part: "trợ từ", conj: "liên từ", num: "số từ",
+                     unit: "đơn vị", phrase: "cụm từ" } },
+        id: { learn: "Belajar kosakata", title: "Belajar kata baru", example: "Contoh",
+              gtLookup: "Cari di Google Terjemahan", auto: "Terjemahkan otomatis",
+              autoFail: "Terjemahan otomatis gagal \u2014 tempel sendiri terjemahannya, atau coba Google Terjemahan.", pasteLabel: "Tempel terjemahannya",
+              pastePh: "Tempel terjemahan di sini\u2026", save: "Simpan",
+              pasteNote: "Ketuk Terjemahkan otomatis untuk menerjemahkan di sini, atau tempel sendiri terjemahannya.",
+              pos: { n: "kata benda", v: "kata kerja", adj: "kata sifat", adv: "kata keterangan", pron: "kata ganti",
+                     mw: "kata penggolong", part: "partikel", conj: "kata penghubung", num: "kata bilangan",
+                     unit: "satuan", phrase: "frasa" } },
+        fil: { learn: "Matuto ng salita", title: "Matuto ng bagong salita", example: "Halimbawa",
+              gtLookup: "Hanapin sa Google Translate", auto: "Awtomatikong isalin",
+              autoFail: "Nabigo ang awtomatikong salin \u2014 i-paste mo na lang ang salin, o subukan ang Google Translate.", pasteLabel: "I-paste ang salin",
+              pastePh: "I-paste ang salin dito\u2026", save: "I-save",
+              pasteNote: "I-tap ang Awtomatikong isalin para isalin dito, o mag-paste ng sarili mong salin.",
+              pos: { n: "pangngalan", v: "pandiwa", adj: "pang-uri", adv: "pang-abay", pron: "panghalip",
+                     mw: "panukat", part: "kataga", conj: "pangatnig", num: "pamilang",
+                     unit: "yunit", phrase: "parirala" } }
+      };
+      var POS_ZH = { n: "名詞", v: "動詞", adj: "形容詞", adv: "副詞", pron: "代詞",
+                     mw: "量詞", part: "助詞", conj: "連詞", num: "數詞", unit: "單位", phrase: "短語" };
+
+      /* Card data: zh / pinyin fixed; en / vi / id / fil explanations switch.
+         List cards: words are [zh, pinyin, en, vi, id, fil]. */
+      var SCENARIOS = [
+        {
+          key: "s1", zh: "倉庫收料",
+          name: { en: "Warehouse Receiving", vi: "Nhận hàng tại kho", id: "Penerimaan Barang di Gudang", fil: "Pagtanggap ng Kalakal sa Bodega" },
+          desc: { en: "Unload, count, inspect, and sign for incoming goods.", vi: "Dỡ hàng, đếm số lượng, kiểm tra và ký nhận hàng đến.", id: "Bongkar, hitung, periksa, dan tanda tangani barang yang datang.", fil: "Ibaba, bilangin, suriin, at pirmahan ang dumating na kalakal." },
+          cards: [
+            { zh: "請把貨卸在這裡。", py: "Qǐng bǎ huò xiè zài zhèlǐ.", en: "Please unload the goods here.", vi: "Vui lòng dỡ hàng ở đây.", id: "Tolong bongkar barangnya di sini.", fil: "Pakisuyo, ibaba ang mga kalakal dito." },
+            { zh: "這批貨有幾箱？", py: "Zhè pī huò yǒu jǐ xiāng?", en: "How many boxes in this shipment?", vi: "Lô hàng này có mấy thùng?", id: "Pengiriman ini ada berapa kardus?", fil: "Ilang kahon ang shipment na ito?" },
+            { zh: "數量不對，少了兩箱。", py: "Shùliàng bú duì, shǎole liǎng xiāng.", en: "The quantity is wrong—two boxes short.", vi: "Số lượng không đúng, thiếu hai thùng.", id: "Jumlahnya tidak sesuai, kurang dua kardus.", fil: "Hindi tama ang bilang, kulang ng dalawang kahon." },
+            { zh: "外箱有破損，請拍照。", py: "Wàixiāng yǒu pòsǔn, qǐng pāizhào.", en: "The outer box is damaged; please take a photo.", vi: "Thùng ngoài bị hư, vui lòng chụp ảnh.", id: "Kardus luarnya rusak, tolong difoto.", fil: "May sira ang panlabas na kahon, pakikuhanan ng litrato." },
+            { zh: "請在送貨單上簽名。", py: "Qǐng zài sònghuòdān shàng qiānmíng.", en: "Please sign the delivery note.", vi: "Vui lòng ký vào phiếu giao hàng.", id: "Tolong tanda tangan di surat jalan.", fil: "Pakipirmahan ang delivery note." },
+            { zh: "棧板放 A 區。", py: "Zhànbǎn fàng A qū.", en: "Put the pallet in Area A.", vi: "Để pallet ở khu A.", id: "Letakkan palet di area A.", fil: "Ilagay ang paleta sa Area A." },
+            { zh: "這箱很重，請用堆高機。", py: "Zhè xiāng hěn zhòng, qǐng yòng duīgāojī.", en: "This box is heavy; please use a forklift.", vi: "Thùng này rất nặng, vui lòng dùng xe nâng.", id: "Kardus ini berat, tolong pakai forklift.", fil: "Mabigat ang kahong ito, pakigamit ang forklift." },
+            { zh: "先驗收，再入庫。", py: "Xiān yànshōu, zài rùkù.", en: "Inspect first, then put into storage.", vi: "Kiểm tra trước, rồi mới nhập kho.", id: "Periksa dulu, baru masuk gudang.", fil: "Suriin muna, bago ipasok sa bodega." },
+            { zh: "標籤貼在這一面。", py: "Biāoqiān tiē zài zhè yí miàn.", en: "Stick the label on this side.", vi: "Dán nhãn ở mặt này.", id: "Tempel label di sisi ini.", fil: "Idikit ang label sa gilid na ito." },
+            { zh: "貨到了，請通知我。", py: "Huò dào le, qǐng tōngzhī wǒ.", en: "When the goods arrive, please let me know.", vi: "Khi hàng đến, vui lòng báo cho tôi.", id: "Kalau barangnya sampai, tolong beri tahu saya.", fil: "Kapag dumating ang kalakal, pakisabi sa akin." },
+            { zh: "這批是急件，先處理。", py: "Zhè pī shì jíjiàn, xiān chǔlǐ.", en: "This batch is urgent; handle it first.", vi: "Lô này gấp, xử lý trước nhé.", id: "Batch ini mendesak, tangani dulu.", fil: "Madaliang ito, unahin muna." },
+            { type: "vocab", words: [
+              ["送貨單", "sònghuòdān", "delivery note", "phiếu giao hàng", "surat jalan", "delivery note"],
+              ["進貨", "jìnhuò", "receiving", "nhập hàng", "barang masuk", "pagtanggap ng kalakal"],
+              ["驗收", "yànshōu", "inspection", "nghiệm thu", "pemeriksaan barang", "pagsusuri ng kalakal"],
+              ["棧板", "zhànbǎn", "pallet", "pallet", "palet", "paleta"],
+              ["堆高機", "duīgāojī", "forklift", "xe nâng", "forklift", "forklift"],
+              ["標籤", "biāoqiān", "label", "nhãn", "label", "label"]
+            ] }
+          ]
+        },
+        {
+          key: "s2", zh: "詢問交期",
+          name: { en: "Asking About Delivery Dates", vi: "Hỏi về thời gian giao hàng", id: "Menanyakan Jadwal Pengiriman", fil: "Pagtatanong tungkol sa Petsa ng Paghahatid" },
+          desc: { en: "Ask when goods will arrive, ship, or be delayed.", vi: "Hỏi khi nào hàng đến, xuất hàng hoặc bị chậm.", id: "Tanyakan kapan barang tiba, dikirim, atau terlambat.", fil: "Itanong kung kailan darating, ipapadala, o maaantala ang kalakal." },
+          cards: [
+            { zh: "這批貨什麼時候到？", py: "Zhè pī huò shénme shíhou dào?", en: "When will this shipment arrive?", vi: "Lô hàng này khi nào đến?", id: "Pengiriman ini kapan sampai?", fil: "Kailan darating ang shipment na ito?" },
+            { zh: "交期可以提前嗎？", py: "Jiāoqī kěyǐ tíqián ma?", en: "Can the delivery date be moved earlier?", vi: "Có thể giao hàng sớm hơn không?", id: "Bisakah jadwal pengiriman dimajukan?", fil: "Maaari bang mapaaga ang paghahatid?" },
+            { zh: "這是急件，請優先處理。", py: "Zhè shì jíjiàn, qǐng yōuxiān chǔlǐ.", en: "This is urgent; please prioritize it.", vi: "Đây là hàng gấp, vui lòng ưu tiên xử lý.", id: "Ini mendesak, tolong prioritaskan.", fil: "Madaliang ito, pakiprioritize." },
+            { zh: "會延遲幾天？", py: "Huì yánchí jǐ tiān?", en: "How many days will it be delayed?", vi: "Sẽ chậm mấy ngày?", id: "Akan terlambat berapa hari?", fil: "Ilang araw ang magiging pagkaantala?" },
+            { zh: "請確認出貨日期。", py: "Qǐng quèrèn chūhuò rìqī.", en: "Please confirm the shipping date.", vi: "Vui lòng xác nhận ngày xuất hàng.", id: "Tolong konfirmasi tanggal pengiriman.", fil: "Pakikumpirma ang petsa ng pagpapadala." },
+            { zh: "今天會出貨嗎？", py: "Jīntiān huì chūhuò ma?", en: "Will it ship today?", vi: "Hôm nay có xuất hàng không?", id: "Apakah hari ini dikirim?", fil: "Ipapadala ba ito ngayon?" },
+            { zh: "庫存還有多少？", py: "Kùcún hái yǒu duōshao?", en: "How much stock is left?", vi: "Tồn kho còn bao nhiêu?", id: "Stoknya masih berapa?", fil: "Magkano pa ang natitirang stock?" },
+            { zh: "缺料了，什麼時候補？", py: "Quēliào le, shénme shíhou bǔ?", en: "We're out of material; when will it be restocked?", vi: "Hết nguyên liệu rồi, khi nào bổ sung?", id: "Bahannya habis, kapan diisi lagi?", fil: "Naubusan ng materyales, kailan dadagdagan?" },
+            { zh: "請回覆我交期。", py: "Qǐng huífù wǒ jiāoqī.", en: "Please reply with the delivery date.", vi: "Vui lòng trả lời thời gian giao hàng.", id: "Tolong balas jadwal pengirimannya.", fil: "Pakibalik ang petsa ng paghahatid." },
+            { zh: "如果延遲，請先告訴我。", py: "Rúguǒ yánchí, qǐng xiān gàosù wǒ.", en: "If there's a delay, please tell me in advance.", vi: "Nếu bị chậm, vui lòng báo trước cho tôi.", id: "Kalau terlambat, tolong beri tahu saya dulu.", fil: "Kung maaantala, pakisabi muna sa akin." },
+            { zh: "下週一可以到嗎？", py: "Xià zhōuyī kěyǐ dào ma?", en: "Can it arrive next Monday?", vi: "Thứ Hai tuần sau đến được không?", id: "Bisakah sampai Senin depan?", fil: "Maaari bang dumating sa susunod na Lunes?" },
+            { type: "vocab", words: [
+              ["交期", "jiāoqī", "delivery date", "thời gian giao hàng", "jadwal pengiriman", "petsa ng paghahatid"],
+              ["訂單", "dìngdān", "order", "đơn hàng", "pesanan", "order"],
+              ["出貨", "chūhuò", "shipping", "xuất hàng", "pengiriman", "pagpapadala"],
+              ["延遲", "yánchí", "delay", "chậm trễ", "keterlambatan", "pagkaantala"],
+              ["庫存", "kùcún", "inventory", "tồn kho", "stok", "stock"],
+              ["缺料", "quēliào", "material shortage", "thiếu nguyên liệu", "kekurangan bahan", "kakulangan ng materyales"]
+            ] }
+          ]
+        },
+        {
+          key: "s3", zh: "看懂料號與規格",
+          name: { en: "Part Numbers & Specifications", vi: "Đọc mã hàng và quy cách", id: "Membaca Nomor Barang dan Spesifikasi", fil: "Pagbasa ng Numero ng Bahagi at Espesipikasyon" },
+          desc: { en: "Read part numbers, sizes, materials, and units.", vi: "Đọc mã hàng, kích thước, chất liệu và đơn vị.", id: "Baca nomor barang, ukuran, bahan, dan satuan.", fil: "Basahin ang part number, sukat, materyales, at yunit." },
+          cards: [
+            { zh: "料號是多少？", py: "Liàohào shì duōshao?", en: "What is the part number?", vi: "Mã hàng là gì?", id: "Berapa nomor barangnya?", fil: "Ano ang part number?" },
+            { zh: "規格是 50 公分乘 200 公尺。", py: "Guīgé shì wǔshí gōngfēn chéng èrbǎi gōngchǐ.", en: "The spec is 50 cm by 200 m.", vi: "Quy cách là 50 cm nhân 200 m.", id: "Spesifikasinya 50 cm kali 200 m.", fil: "Ang espesipikasyon ay 50 cm por 200 m." },
+            { zh: "厚度 0.02 毫米。", py: "Hòudù líng diǎn líng èr háomǐ.", en: "Thickness 0.02 mm.", vi: "Độ dày 0,02 mm.", id: "Ketebalan 0,02 mm.", fil: "Kapal na 0.02 mm." },
+            { zh: "顏色是黑色的。", py: "Yánsè shì hēisè de.", en: "The color is black.", vi: "Màu đen.", id: "Warnanya hitam.", fil: "Itim ang kulay." },
+            { zh: "材質是鋁的。", py: "Cáizhì shì lǚ de.", en: "The material is aluminum.", vi: "Chất liệu là nhôm.", id: "Bahannya aluminium.", fil: "Aluminyo ang materyales." },
+            { zh: "一箱有幾捲？", py: "Yì xiāng yǒu jǐ juǎn?", en: "How many rolls in a box?", vi: "Một thùng có mấy cuộn?", id: "Satu kardus ada berapa gulungan?", fil: "Ilang rolyo sa isang kahon?" },
+            { zh: "重量是 2 公斤。", py: "Zhòngliàng shì liǎng gōngjīn.", en: "The weight is 2 kilograms.", vi: "Trọng lượng là 2 kg.", id: "Beratnya 2 kilogram.", fil: "2 kilo ang bigat." },
+            { zh: "尺寸不對，請量一下。", py: "Chǐcùn bú duì, qǐng liáng yíxià.", en: "The size is wrong; please measure it.", vi: "Kích thước không đúng, vui lòng đo lại.", id: "Ukurannya salah, tolong ukur lagi.", fil: "Hindi tama ang sukat, pakisukat ulit." },
+            { zh: "這是新的料號。", py: "Zhè shì xīn de liàohào.", en: "This is a new part number.", vi: "Đây là mã hàng mới.", id: "Ini nomor barang baru.", fil: "Bagong part number ito." },
+            { zh: "請看標籤上的規格。", py: "Qǐng kàn biāoqiān shàng de guīgé.", en: "Please check the spec on the label.", vi: "Vui lòng xem quy cách trên nhãn.", id: "Tolong lihat spesifikasi di label.", fil: "Pakitingnan ang espesipikasyon sa label." },
+            { type: "numbers", words: [
+              ["百", "bǎi", "hundred", "trăm", "ratus", "daan"],
+              ["千", "qiān", "thousand", "nghìn", "ribu", "libo"],
+              ["萬", "wàn", "ten thousand", "mười nghìn", "sepuluh ribu", "sampung libo"],
+              ["點", "diǎn", "decimal point", "dấu phẩy thập phân", "titik desimal", "tuldok (decimal)"],
+              ["公分", "gōngfēn", "cm", "cm", "cm", "cm"],
+              ["公尺", "gōngchǐ", "meter", "mét", "meter", "metro"],
+              ["毫米", "háomǐ", "mm", "mm", "mm", "mm"]
+            ] },
+            { type: "vocab", words: [
+              ["料號", "liàohào", "part number", "mã hàng", "nomor barang", "part number"],
+              ["規格", "guīgé", "specification", "quy cách", "spesifikasi", "espesipikasyon"],
+              ["尺寸", "chǐcùn", "size", "kích thước", "ukuran", "sukat"],
+              ["單位", "dānwèi", "unit", "đơn vị", "satuan", "yunit"],
+              ["捲", "juǎn", "roll", "cuộn", "gulungan", "rolyo"],
+              ["支", "zhī", "piece (long items)", "cây", "batang", "piraso (mahaba)"],
+              ["箱", "xiāng", "box", "thùng", "kardus", "kahon"],
+              ["公斤", "gōngjīn", "kilogram", "kg", "kilogram", "kilo"]
+            ] }
+          ]
+        },
+        {
+          key: "s4", zh: "安全用語",
+          name: { en: "Safety Language", vi: "Ngôn ngữ an toàn", id: "Bahasa Keselamatan Kerja", fil: "Wika para sa Kaligtasan" },
+          desc: { en: "Stay safe: protective gear, warnings, and emergencies.", vi: "An toàn: đồ bảo hộ, cảnh báo và tình huống khẩn cấp.", id: "Tetap aman: alat pelindung, peringatan, dan keadaan darurat.", fil: "Manatiling ligtas: kagamitang pananggalang, babala, at emergency." },
+          cards: [
+            { zh: "請戴安全帽。", py: "Qǐng dài ānquánmào.", en: "Please wear a safety helmet.", vi: "Vui lòng đội mũ bảo hộ.", id: "Tolong pakai helm keselamatan.", fil: "Pakisuot ang safety helmet." },
+            { zh: "小心堆高機。", py: "Xiǎoxīn duīgāojī.", en: "Watch out for forklifts.", vi: "Cẩn thận xe nâng.", id: "Hati-hati forklift.", fil: "Mag-ingat sa forklift." },
+            { zh: "禁止吸菸。", py: "Jìnzhǐ xīyān.", en: "No smoking.", vi: "Cấm hút thuốc.", id: "Dilarang merokok.", fil: "Bawal manigarilyo." },
+            { zh: "受傷了，請叫救護車。", py: "Shòushāng le, qǐng jiào jiùhùchē.", en: "Someone is injured; call an ambulance.", vi: "Có người bị thương, vui lòng gọi xe cấp cứu.", id: "Ada yang terluka, tolong panggil ambulans.", fil: "May nasugatan, pakitawag ang ambulansya." },
+            { zh: "緊急出口在那邊。", py: "Jǐnjí chūkǒu zài nàbiān.", en: "The emergency exit is over there.", vi: "Lối thoát hiểm ở đằng kia.", id: "Pintu darurat di sebelah sana.", fil: "Nandoon ang emergency exit." },
+            { zh: "請戴手套和口罩。", py: "Qǐng dài shǒutào hé kǒuzhào.", en: "Please wear gloves and a mask.", vi: "Vui lòng đeo găng tay và khẩu trang.", id: "Tolong pakai sarung tangan dan masker.", fil: "Pakisuot ang guwantes at mask." },
+            { zh: "地板很滑，小心走。", py: "Dìbǎn hěn huá, xiǎoxīn zǒu.", en: "The floor is slippery; walk carefully.", vi: "Sàn rất trơn, đi cẩn thận.", id: "Lantainya licin, hati-hati berjalan.", fil: "Madulas ang sahig, mag-ingat sa paglakad." },
+            { zh: "不要站在棧板下面。", py: "Búyào zhàn zài zhànbǎn xiàmiàn.", en: "Don't stand under the pallet.", vi: "Đừng đứng dưới pallet.", id: "Jangan berdiri di bawah palet.", fil: "Huwag tumayo sa ilalim ng paleta." },
+            { zh: "發生火災，請用滅火器。", py: "Fāshēng huǒzāi, qǐng yòng mièhuǒqì.", en: "If there's a fire, use a fire extinguisher.", vi: "Nếu có cháy, vui lòng dùng bình chữa cháy.", id: "Kalau ada kebakaran, gunakan alat pemadam api.", fil: "Kung may sunog, gamitin ang fire extinguisher." },
+            { zh: "機器運轉時，不要伸手。", py: "Jīqì yùnzhuǎn shí, búyào shēnshǒu.", en: "Don't reach in while the machine is running.", vi: "Khi máy đang chạy, đừng đưa tay vào.", id: "Saat mesin berjalan, jangan masukkan tangan.", fil: "Huwag ipasok ang kamay habang umaandar ang makina." },
+            { zh: "請穿安全鞋。", py: "Qǐng chuān ānquánxié.", en: "Please wear safety shoes.", vi: "Vui lòng mang giày bảo hộ.", id: "Tolong pakai sepatu keselamatan.", fil: "Pakisuot ang safety shoes." },
+            { type: "vocab", words: [
+              ["安全帽", "ānquánmào", "helmet", "mũ bảo hộ", "helm keselamatan", "safety helmet"],
+              ["手套", "shǒutào", "gloves", "găng tay", "sarung tangan", "guwantes"],
+              ["口罩", "kǒuzhào", "mask", "khẩu trang", "masker", "mask"],
+              ["護目鏡", "hùmùjìng", "goggles", "kính bảo hộ", "kacamata pelindung", "salaming pangkaligtasan"],
+              ["滅火器", "mièhuǒqì", "fire extinguisher", "bình chữa cháy", "alat pemadam api", "fire extinguisher"],
+              ["警示標誌", "jǐngshì biāozhì", "warning sign", "biển cảnh báo", "tanda peringatan", "babalang karatula"]
+            ] }
+          ]
+        }
+      ];
+
+      /* Key vocabulary for every sentence card, keyed by the card's sentence.
+         Each word: [zh, pinyin, part of speech, en, vi, id, fil].
+         Words that already appear on a vocabulary card reuse that card's
+         translation (with the verb sense added where the sentence uses it
+         as a verb). */
+      var KEY_WORDS = {
+        "請把貨卸在這裡。": [
+          ["貨", "huò", "n", "goods", "hàng", "barang", "kalakal"],
+          ["卸", "xiè", "v", "unload", "dỡ", "bongkar", "ibaba"],
+          ["這裡", "zhèlǐ", "pron", "here", "ở đây", "di sini", "dito"]
+        ],
+        "這批貨有幾箱？": [
+          ["批", "pī", "mw", "batch, lot", "lô", "batch", "batch"],
+          ["幾", "jǐ", "pron", "how many", "mấy", "berapa", "ilan"],
+          ["箱", "xiāng", "mw", "box", "thùng", "kardus", "kahon"]
+        ],
+        "數量不對，少了兩箱。": [
+          ["數量", "shùliàng", "n", "quantity", "số lượng", "jumlah", "bilang"],
+          ["不對", "bú duì", "phrase", "incorrect, wrong", "không đúng", "tidak sesuai, salah", "hindi tama"],
+          ["少", "shǎo", "v", "to be short, less", "thiếu", "kurang", "kulang"],
+          ["兩", "liǎng", "num", "two (before a measure word)", "hai", "dua", "dalawa"]
+        ],
+        "外箱有破損，請拍照。": [
+          ["外箱", "wàixiāng", "n", "outer box", "thùng ngoài", "kardus luar", "panlabas na kahon"],
+          ["破損", "pòsǔn", "adj", "damaged", "bị hư", "rusak", "may sira"],
+          ["拍照", "pāizhào", "v", "take a photo", "chụp ảnh", "memfoto", "kumuha ng litrato"]
+        ],
+        "請在送貨單上簽名。": [
+          ["送貨單", "sònghuòdān", "n", "delivery note", "phiếu giao hàng", "surat jalan", "delivery note"],
+          ["簽名", "qiānmíng", "v", "sign (one's name)", "ký tên", "tanda tangan", "pumirma"]
+        ],
+        "棧板放 A 區。": [
+          ["棧板", "zhànbǎn", "n", "pallet", "pallet", "palet", "paleta"],
+          ["放", "fàng", "v", "put, place", "để, đặt", "meletakkan", "ilagay"],
+          ["區", "qū", "n", "area, zone", "khu", "area", "area"]
+        ],
+        "這箱很重，請用堆高機。": [
+          ["重", "zhòng", "adj", "heavy", "nặng", "berat", "mabigat"],
+          ["用", "yòng", "v", "use", "dùng", "memakai, menggunakan", "gamitin"],
+          ["堆高機", "duīgāojī", "n", "forklift", "xe nâng", "forklift", "forklift"]
+        ],
+        "先驗收，再入庫。": [
+          ["先", "xiān", "adv", "first", "trước", "dulu", "muna"],
+          ["驗收", "yànshōu", "v", "inspection; to inspect", "nghiệm thu; kiểm tra", "pemeriksaan barang; memeriksa", "pagsusuri ng kalakal; suriin"],
+          ["入庫", "rùkù", "v", "put into storage", "nhập kho", "masuk gudang", "ipasok sa bodega"]
+        ],
+        "標籤貼在這一面。": [
+          ["標籤", "biāoqiān", "n", "label", "nhãn", "label", "label"],
+          ["貼", "tiē", "v", "stick, paste", "dán", "menempel", "idikit"],
+          ["面", "miàn", "n", "side", "mặt", "sisi", "gilid"]
+        ],
+        "貨到了，請通知我。": [
+          ["貨", "huò", "n", "goods", "hàng", "barang", "kalakal"],
+          ["到", "dào", "v", "arrive", "đến", "sampai, tiba", "dumating"],
+          ["通知", "tōngzhī", "v", "notify, let someone know", "báo, thông báo", "memberi tahu", "ipagbigay-alam, sabihin"]
+        ],
+        "這批是急件，先處理。": [
+          ["急件", "jíjiàn", "n", "urgent item", "hàng gấp", "barang mendesak", "madaliang bagay"],
+          ["先", "xiān", "adv", "first", "trước", "dulu", "muna"],
+          ["處理", "chǔlǐ", "v", "handle, deal with", "xử lý", "menangani", "asikasuhin"]
+        ],
+        "這批貨什麼時候到？": [
+          ["什麼時候", "shénme shíhou", "phrase", "when", "khi nào", "kapan", "kailan"],
+          ["到", "dào", "v", "arrive", "đến", "sampai, tiba", "dumating"],
+          ["貨", "huò", "n", "goods", "hàng", "barang", "kalakal"]
+        ],
+        "交期可以提前嗎？": [
+          ["交期", "jiāoqī", "n", "delivery date", "thời gian giao hàng", "jadwal pengiriman", "petsa ng paghahatid"],
+          ["可以", "kěyǐ", "v", "can, may", "có thể", "bisa, dapat", "maaari"],
+          ["提前", "tíqián", "v", "move earlier, advance", "làm sớm hơn, giao sớm", "memajukan", "paagahin"]
+        ],
+        "這是急件，請優先處理。": [
+          ["急件", "jíjiàn", "n", "urgent item", "hàng gấp", "barang mendesak", "madaliang bagay"],
+          ["優先", "yōuxiān", "adv", "prioritize, first", "ưu tiên", "prioritaskan", "unahin, i-prioritize"],
+          ["處理", "chǔlǐ", "v", "handle, deal with", "xử lý", "menangani", "asikasuhin"]
+        ],
+        "會延遲幾天？": [
+          ["延遲", "yánchí", "v", "delay; to be delayed", "chậm trễ; bị chậm", "keterlambatan; terlambat", "pagkaantala; maantala"],
+          ["幾天", "jǐ tiān", "phrase", "how many days", "mấy ngày", "berapa hari", "ilang araw"]
+        ],
+        "請確認出貨日期。": [
+          ["確認", "quèrèn", "v", "confirm", "xác nhận", "konfirmasi", "kumpirmahin"],
+          ["出貨", "chūhuò", "v", "shipping; to ship", "xuất hàng", "pengiriman; mengirim", "pagpapadala; ipadala"],
+          ["日期", "rìqī", "n", "date", "ngày", "tanggal", "petsa"]
+        ],
+        "今天會出貨嗎？": [
+          ["今天", "jīntiān", "n", "today", "hôm nay", "hari ini", "ngayon"],
+          ["出貨", "chūhuò", "v", "shipping; to ship", "xuất hàng", "pengiriman; mengirim", "pagpapadala; ipadala"],
+          ["嗎", "ma", "part", "question particle (yes/no questions)", "không? (trợ từ hỏi)", "kah? (partikel tanya)", "ba? (katagang pananong)"]
+        ],
+        "庫存還有多少？": [
+          ["庫存", "kùcún", "n", "inventory", "tồn kho", "stok", "stock"],
+          ["還", "hái", "adv", "still", "vẫn còn", "masih", "pa"],
+          ["多少", "duōshao", "pron", "how much, how many", "bao nhiêu", "berapa", "magkano, ilan"]
+        ],
+        "缺料了，什麼時候補？": [
+          ["缺料", "quēliào", "v", "material shortage; out of material", "thiếu nguyên liệu; hết nguyên liệu", "kekurangan bahan; bahannya habis", "kakulangan ng materyales; naubusan ng materyales"],
+          ["補", "bǔ", "v", "restock, replenish", "bổ sung", "mengisi lagi", "dagdagan"],
+          ["什麼時候", "shénme shíhou", "phrase", "when", "khi nào", "kapan", "kailan"]
+        ],
+        "請回覆我交期。": [
+          ["回覆", "huífù", "v", "reply", "trả lời", "membalas", "sumagot, ibalik ang sagot"],
+          ["交期", "jiāoqī", "n", "delivery date", "thời gian giao hàng", "jadwal pengiriman", "petsa ng paghahatid"]
+        ],
+        "如果延遲，請先告訴我。": [
+          ["如果", "rúguǒ", "conj", "if", "nếu", "kalau", "kung"],
+          ["延遲", "yánchí", "v", "delay; to be delayed", "chậm trễ; bị chậm", "keterlambatan; terlambat", "pagkaantala; maantala"],
+          ["告訴", "gàosù", "v", "tell", "báo, nói cho biết", "memberi tahu", "sabihin"]
+        ],
+        "下週一可以到嗎？": [
+          ["下週一", "xià zhōuyī", "n", "next Monday", "thứ Hai tuần sau", "Senin depan", "susunod na Lunes"],
+          ["可以", "kěyǐ", "v", "can, may", "có thể", "bisa, dapat", "maaari"],
+          ["到", "dào", "v", "arrive", "đến", "sampai, tiba", "dumating"]
+        ],
+        "料號是多少？": [
+          ["料號", "liàohào", "n", "part number", "mã hàng", "nomor barang", "part number"],
+          ["多少", "duōshao", "pron", "how much, how many", "bao nhiêu", "berapa", "magkano, ilan"]
+        ],
+        "規格是 50 公分乘 200 公尺。": [
+          ["規格", "guīgé", "n", "specification", "quy cách", "spesifikasi", "espesipikasyon"],
+          ["公分", "gōngfēn", "unit", "cm", "cm", "cm", "cm"],
+          ["乘", "chéng", "v", "by, times (×)", "nhân", "kali", "por (×)"],
+          ["公尺", "gōngchǐ", "unit", "meter", "mét", "meter", "metro"]
+        ],
+        "厚度 0.02 毫米。": [
+          ["厚度", "hòudù", "n", "thickness", "độ dày", "ketebalan", "kapal"],
+          ["毫米", "háomǐ", "unit", "mm", "mm", "mm", "mm"]
+        ],
+        "顏色是黑色的。": [
+          ["顏色", "yánsè", "n", "color", "màu sắc", "warna", "kulay"],
+          ["黑色", "hēisè", "n", "black", "màu đen", "hitam", "itim"]
+        ],
+        "材質是鋁的。": [
+          ["材質", "cáizhì", "n", "material", "chất liệu", "bahan", "materyales"],
+          ["鋁", "lǚ", "n", "aluminum", "nhôm", "aluminium", "aluminyo"]
+        ],
+        "一箱有幾捲？": [
+          ["箱", "xiāng", "mw", "box", "thùng", "kardus", "kahon"],
+          ["幾", "jǐ", "pron", "how many", "mấy", "berapa", "ilan"],
+          ["捲", "juǎn", "mw", "roll", "cuộn", "gulungan", "rolyo"]
+        ],
+        "重量是 2 公斤。": [
+          ["重量", "zhòngliàng", "n", "weight", "trọng lượng", "berat", "bigat"],
+          ["公斤", "gōngjīn", "unit", "kilogram", "kg", "kilogram", "kilo"]
+        ],
+        "尺寸不對，請量一下。": [
+          ["尺寸", "chǐcùn", "n", "size", "kích thước", "ukuran", "sukat"],
+          ["不對", "bú duì", "phrase", "incorrect, wrong", "không đúng", "tidak sesuai, salah", "hindi tama"],
+          ["量", "liáng", "v", "measure", "đo", "mengukur", "sukatin"],
+          ["一下", "yíxià", "adv", "briefly, a little (softens a request)", "một chút", "sebentar, sedikit", "sandali, kaunti"]
+        ],
+        "這是新的料號。": [
+          ["新", "xīn", "adj", "new", "mới", "baru", "bago"],
+          ["料號", "liàohào", "n", "part number", "mã hàng", "nomor barang", "part number"]
+        ],
+        "請看標籤上的規格。": [
+          ["看", "kàn", "v", "look, check", "xem", "lihat, periksa", "tingnan"],
+          ["標籤", "biāoqiān", "n", "label", "nhãn", "label", "label"],
+          ["上", "shàng", "n", "on (top of)", "trên", "di atas", "sa ibabaw, sa"],
+          ["規格", "guīgé", "n", "specification", "quy cách", "spesifikasi", "espesipikasyon"]
+        ],
+        "請戴安全帽。": [
+          ["戴", "dài", "v", "wear (hat, gloves, mask)", "đeo, đội", "memakai", "isuot"],
+          ["安全帽", "ānquánmào", "n", "helmet", "mũ bảo hộ", "helm keselamatan", "safety helmet"]
+        ],
+        "小心堆高機。": [
+          ["小心", "xiǎoxīn", "v", "be careful, watch out", "cẩn thận", "hati-hati", "mag-ingat"],
+          ["堆高機", "duīgāojī", "n", "forklift", "xe nâng", "forklift", "forklift"]
+        ],
+        "禁止吸菸。": [
+          ["禁止", "jìnzhǐ", "v", "prohibited, no …ing", "cấm", "dilarang", "bawal"],
+          ["吸菸", "xīyān", "v", "smoke (a cigarette)", "hút thuốc", "merokok", "manigarilyo"]
+        ],
+        "受傷了，請叫救護車。": [
+          ["受傷", "shòushāng", "v", "injured, get hurt", "bị thương", "terluka", "masugatan"],
+          ["叫", "jiào", "v", "call", "gọi", "memanggil", "tawagin"],
+          ["救護車", "jiùhùchē", "n", "ambulance", "xe cấp cứu", "ambulans", "ambulansya"]
+        ],
+        "緊急出口在那邊。": [
+          ["緊急", "jǐnjí", "adj", "emergency, urgent", "khẩn cấp", "darurat", "emergency, madalian"],
+          ["出口", "chūkǒu", "n", "exit", "lối ra", "pintu keluar", "labasan"],
+          ["那邊", "nàbiān", "pron", "over there", "đằng kia", "di sebelah sana", "doon, nandoon"]
+        ],
+        "請戴手套和口罩。": [
+          ["戴", "dài", "v", "wear (hat, gloves, mask)", "đeo, đội", "memakai", "isuot"],
+          ["手套", "shǒutào", "n", "gloves", "găng tay", "sarung tangan", "guwantes"],
+          ["和", "hé", "conj", "and", "và", "dan", "at"],
+          ["口罩", "kǒuzhào", "n", "mask", "khẩu trang", "masker", "mask"]
+        ],
+        "地板很滑，小心走。": [
+          ["地板", "dìbǎn", "n", "floor", "sàn", "lantai", "sahig"],
+          ["滑", "huá", "adj", "slippery", "trơn", "licin", "madulas"],
+          ["走", "zǒu", "v", "walk", "đi", "berjalan", "maglakad"]
+        ],
+        "不要站在棧板下面。": [
+          ["不要", "búyào", "phrase", "don't", "đừng", "jangan", "huwag"],
+          ["站", "zhàn", "v", "stand", "đứng", "berdiri", "tumayo"],
+          ["棧板", "zhànbǎn", "n", "pallet", "pallet", "palet", "paleta"],
+          ["下面", "xiàmiàn", "n", "underneath, below", "bên dưới", "di bawah", "sa ilalim"]
+        ],
+        "發生火災，請用滅火器。": [
+          ["發生", "fāshēng", "v", "happen, occur", "xảy ra", "terjadi", "mangyari"],
+          ["火災", "huǒzāi", "n", "fire (disaster)", "cháy, hỏa hoạn", "kebakaran", "sunog"],
+          ["滅火器", "mièhuǒqì", "n", "fire extinguisher", "bình chữa cháy", "alat pemadam api", "fire extinguisher"]
+        ],
+        "機器運轉時，不要伸手。": [
+          ["機器", "jīqì", "n", "machine", "máy", "mesin", "makina"],
+          ["運轉", "yùnzhuǎn", "v", "operate, run (machine)", "vận hành, đang chạy", "beroperasi, berjalan", "umaandar"],
+          ["不要", "búyào", "phrase", "don't", "đừng", "jangan", "huwag"],
+          ["伸手", "shēnshǒu", "v", "reach in with one's hand", "đưa tay vào", "memasukkan tangan", "ipasok ang kamay"]
+        ],
+        "請穿安全鞋。": [
+          ["穿", "chuān", "v", "wear (clothes, shoes)", "mặc, mang", "memakai", "isuot"],
+          ["安全鞋", "ānquánxié", "n", "safety shoes", "giày bảo hộ", "sepatu keselamatan", "safety shoes"]
+        ]
+      };
+      /* Part of speech for words on the vocabulary / numbers cards. */
+      var LIST_POS = {
+        "送貨單": "n", "進貨": "v", "驗收": "v", "棧板": "n", "堆高機": "n", "標籤": "n",
+        "交期": "n", "訂單": "n", "出貨": "v", "延遲": "v", "庫存": "n", "缺料": "v",
+        "料號": "n", "規格": "n", "尺寸": "n", "單位": "n", "捲": "mw", "支": "mw",
+        "箱": "mw", "公斤": "unit", "安全帽": "n", "手套": "n", "口罩": "n",
+        "護目鏡": "n", "滅火器": "n", "警示標誌": "n",
+        "百": "num", "千": "num", "萬": "num", "點": "n",
+        "公分": "unit", "公尺": "unit", "毫米": "unit"
+      };
+
+      /* filter is the current page: "home" (scenario directory + own
+         sentences) or a scenario key ("s1".."s4", that scenario's own
+         page). A non-empty query turns the page into search results:
+         from home it searches all 48 cards, from a scenario page only
+         that scenario. */
+      var state = { lang: "en", filter: "home", query: "" };
+      var LANG_IDX = { en: 2, vi: 3, id: 4, fil: 5 };
+      var SPEAKER = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+      var PEN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+      var BOOK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+      var SNAIL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2"/></svg>';
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function norm(s) {
+        return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+      function isHan(ch) { return /[\u3400-\u9fff\uf900-\ufaff]/.test(ch); }
+      function hanSeq(text) {
+        return Array.from(String(text)).filter(isHan).join("");
+      }
+      /* Wrap every Han character in a button that opens stroke practice.
+         seq = the Han characters of the phrase, in order, for "next character". */
+      function charButtons(text, context, py) {
+        var seq = hanSeq(text);
+        var idx = -1;
+        return Array.from(String(text)).map(function (ch) {
+          if (!isHan(ch)) return esc(ch);
+          idx += 1;
+          return '<button type="button" class="char-btn" data-char="' + esc(ch) + '" data-seq="' + esc(seq) +
+            '" data-idx="' + idx + '" data-context="' + esc(context) + '" data-py="' + esc(py) +
+            '" aria-label="筆順練習：' + esc(ch) + '">' + esc(ch) + "</button>";
+        }).join("");
+      }
+      function cardMatches(card, q) {
+        if (!q) return true;
+        var hay;
+        if (card.words) {
+          hay = card.words.map(function (w) { return w.join(" "); }).join(" ");
+        } else {
+          hay = [card.zh, card.py, card.en, card.vi, card.id, card.fil].join(" ");
+        }
+        return norm(hay).indexOf(norm(q)) !== -1 || hay.indexOf(q) !== -1;
+      }
+
+      /* ---------- speech ---------- */
+      /* Voice lookup per language: utterance lang plus voice-lang prefixes,
+         most specific first. FIL falls back to tl (Tagalog); ID also accepts
+         the legacy "in" code some Android voices still report. */
+      var LANG_VOICE = {
+        zh:  { utter: "zh-TW",  prefixes: ["zh-tw", "zh"] },
+        en:  { utter: "en-US",  prefixes: ["en-us", "en"] },
+        vi:  { utter: "vi-VN",  prefixes: ["vi-vn", "vi"] },
+        id:  { utter: "id-ID",  prefixes: ["id-id", "id", "in-id", "in"] },
+        fil: { utter: "fil-PH", prefixes: ["fil-ph", "tl-ph", "fil", "tl"] }
+      };
+      var playingEl = null;
+      var notedLangs = {};
+      var noteTimer = null;
+      function pickVoice(langKey) {
+        if (!("speechSynthesis" in window)) return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var prefixes = LANG_VOICE[langKey].prefixes;
+        for (var p = 0; p < prefixes.length; p++) {
+          for (var i = 0; i < voices.length; i++) {
+            var vl = String(voices[i].lang || "").toLowerCase().replace(/_/g, "-");
+            if (vl === prefixes[p] || vl.indexOf(prefixes[p] + "-") === 0) return voices[i];
+          }
+        }
+        return null;
+      }
+      if ("speechSynthesis" in window) {
+        /* Voices often load async; warm the list so pickVoice sees them. */
+        window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
+        window.speechSynthesis.getVoices();
+      }
+      function showToast(text, ms) {
+        var note = document.getElementById("voice-note");
+        note.textContent = text;
+        note.classList.add("show");
+        if (noteTimer) clearTimeout(noteTimer);
+        noteTimer = setTimeout(function () { note.classList.remove("show"); }, ms || 4500);
+      }
+      function showVoiceNote(langKey) {
+        if (notedLangs[langKey]) return;
+        notedLangs[langKey] = true;
+        showToast(UI[state.lang].noVoice, 4500);
+      }
+      function speak(text, rate, el, langKey) {
+        if (!("speechSynthesis" in window)) return;
+        langKey = LANG_VOICE[langKey] ? langKey : "zh";
+        window.speechSynthesis.cancel();
+        if (playingEl) playingEl.classList.remove("playing");
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = LANG_VOICE[langKey].utter;
+        u.rate = rate;
+        var v = pickVoice(langKey);
+        if (v) {
+          u.voice = v;
+        } else if ((window.speechSynthesis.getVoices() || []).length) {
+          /* No matching voice on this device: still try with lang set,
+             and let the learner know it may sound off. */
+          showVoiceNote(langKey);
+        }
+        playingEl = el || null;
+        if (playingEl) playingEl.classList.add("playing");
+        function done() {
+          if (playingEl === el && el) el.classList.remove("playing");
+          if (playingEl === el) playingEl = null;
+        }
+        u.onend = done;
+        u.onerror = done;
+        window.speechSynthesis.speak(u);
+      }
+
+      /* ---------- rendering ---------- */
+      var tabsEl = document.getElementById("tabs");
+      var contentEl = document.getElementById("content");
+      var countEl = document.getElementById("count");
+      var searchEl = document.getElementById("search");
+      /* Home order: search, scenario directory (in #content), then the
+         own-sentence section. Move that section after #content so the
+         directory leads; on scenario/search pages it stays hidden. */
+      contentEl.parentNode.insertBefore(
+        document.getElementById("my-sentence"), document.getElementById("foot"));
+
+      function renderTabs() {
+        var ui = UI[state.lang];
+        var html = '<button type="button" class="tab" data-filter="home" aria-pressed="' + (state.filter === "home") + '">' +
+          '<span class="tab-zh">主畫面</span><span class="tab-sub">' + esc(ui.home) + " · " + esc(ui.directory) + "</span></button>";
+        SCENARIOS.forEach(function (sc, i) {
+          html += '<button type="button" class="tab" data-filter="' + sc.key + '" aria-pressed="' + (state.filter === sc.key) + '">' +
+            '<span class="tab-zh"><span class="dot" style="background:var(--' + sc.key + ')"></span>' + esc(sc.zh) + "</span>" +
+            '<span class="tab-sub">' + esc(sc.name[state.lang]) + "</span></button>";
+        });
+        tabsEl.innerHTML = html;
+      }
+
+      function sentenceCard(sc, card, no, si, ci) {
+        var ui = UI[state.lang];
+        var vui = VOCAB_UI[state.lang];
+        var chips = (KEY_WORDS[card.zh] || []).map(function (w) {
+          return '<button type="button" class="kw-chip" data-vocab-open data-sc="' + si + '" data-card="' + ci +
+            '" data-focus="' + esc(w[0]) + '" aria-label="學習新詞彙：' + esc(w[0]) + " · " + esc(vui.learn) + '">' +
+            esc(w[0]) + "</button>";
+        }).join("");
+        return '<article class="card" data-speak="' + esc(card.zh) + '" tabindex="0" role="button" aria-label="' + esc(card.zh) + '">' +
+          '<div class="card-top"><span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + esc(sc.zh) + '</span>' +
+          '<span class="card-no">' + no + " / 12</span></div>" +
+          '<p class="zh" lang="zh-Hant">' + charButtons(card.zh, card.zh, card.py) + "</p>" +
+          '<p class="pinyin">' + esc(card.py) + "</p>" +
+          '<p class="trans">' + esc(card[state.lang]) + "</p>" +
+          '<div class="kw-row"><span class="kw-label">學詞彙 · ' + esc(vui.learn) + "</span>" + chips + "</div>" +
+          '<div class="card-actions">' +
+            '<button type="button" class="speak-btn primary" data-rate="0.95" aria-label="朗讀中文">' + SPEAKER + "中文</button>" +
+            '<button type="button" class="speak-btn" data-rate="0.55" aria-label="慢速朗讀中文">' + SNAIL + "慢速 · " + esc(ui.slow) + "</button>" +
+            '<button type="button" class="speak-btn" data-speak-trans="' + esc(card[state.lang]) + '" data-langkey="' + state.lang + '" aria-label="' + esc(ui.listen) + " (" + state.lang.toUpperCase() + ')">' + SPEAKER + state.lang.toUpperCase() + "</button>" +
+            '<button type="button" class="speak-btn stroke-open" data-seq="' + esc(hanSeq(card.zh)) + '" data-context="' + esc(card.zh) + '" data-py="' + esc(card.py) + '" aria-label="筆順練習 · ' + esc(ui.stroke) + '">' + PEN + "筆順 · " + esc(ui.stroke) + "</button>" +
+            '<button type="button" class="speak-btn vocab-btn" data-vocab-open data-sc="' + si + '" data-card="' + ci + '" aria-label="學習新詞彙 · ' + esc(vui.title) + '">' + BOOK + "學詞彙 · " + esc(vui.learn) + "</button>" +
+          "</div></article>";
+      }
+
+      function listCard(sc, card, no, si, ci) {
+        var ui = UI[state.lang];
+        var vui = VOCAB_UI[state.lang];
+        var isNumbers = card.type === "numbers";
+        var titleZh = isNumbers ? "數字卡" : "詞彙卡";
+        var titleSub = isNumbers ? ui.numbers : ui.vocab;
+        var rows = card.words.map(function (w, wi) {
+          var tr = w[LANG_IDX[state.lang]];
+          return '<li class="word-row" data-vocab-row data-sc="' + si + '" data-card="' + ci + '" data-word="' + wi + '">' +
+            '<div class="word-part word-zh-part" title="學習新詞彙：' + esc(w[0]) + '">' +
+              '<span class="w-main"><span class="w-zh" lang="zh-Hant">' + charButtons(w[0], w[0], w[1]) + '</span>' +
+              '<button type="button" class="w-spk-btn" data-speak="' + esc(w[0]) + '" data-langkey="zh" aria-label="朗讀中文：' + esc(w[0]) + '">' + SPEAKER + "</button></span>" +
+              '<span class="w-py">' + esc(w[1]) + "</span></div>" +
+            '<button type="button" class="word-part word-tr-part" data-speak="' + esc(tr) + '" data-langkey="' + state.lang + '" aria-label="' + esc(ui.listen) + " (" + state.lang.toUpperCase() + "): " + esc(tr) + '">' +
+              '<span class="w-tr">' + esc(tr) + '</span><span class="w-spk">' + SPEAKER + "</span></button>" +
+            '<button type="button" class="word-learn-btn" data-vocab-open data-sc="' + si + '" data-card="' + ci + '" data-word="' + wi +
+              '" aria-label="學習新詞彙：' + esc(w[0]) + " · " + esc(vui.learn) + '">' + BOOK + "</button></li>";
+        }).join("");
+        return '<article class="card list-card">' +
+          '<div class="card-top"><span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + esc(sc.zh) + '</span>' +
+          '<span class="card-no">' + no + " / 12</span></div>" +
+          '<p class="list-title" lang="zh-Hant">' + titleZh + "</p>" +
+          '<p class="list-sub">' + esc(titleSub) + "</p>" +
+          '<ul class="word-list">' + rows + "</ul></article>";
+      }
+
+      /* Home page directory: one large tappable entry per scenario. */
+      function directoryHtml() {
+        var ui = UI[state.lang];
+        return '<section class="directory" aria-label="情境目錄">' +
+          '<div class="directory-head"><h2>情境目錄</h2>' +
+          '<span class="directory-sub">' + esc(ui.directory) + "</span></div>" +
+          '<p class="directory-hint">選一個情境開始學習 · ' + esc(ui.directoryHint) + "</p>" +
+          '<div class="dir-grid">' +
+          SCENARIOS.map(function (sc, si) {
+            return '<button type="button" class="dir-card" data-open-scenario="' + sc.key + '"' +
+              ' style="--dir:var(--' + sc.key + ');--dir-bg:var(--' + sc.key + '-bg)"' +
+              ' aria-label="' + esc(sc.zh) + " · " + esc(sc.name[state.lang]) + '">' +
+              '<span class="dir-top"><span class="dir-num">' + (si + 1) + " / 4</span>" +
+              '<span class="dir-count">12 張 · 12 ' + esc(ui.cards) + "</span></span>" +
+              '<span class="dir-zh" lang="zh-Hant">' + esc(sc.zh) + "</span>" +
+              '<span class="dir-name">' + esc(sc.name[state.lang]) + "</span>" +
+              '<span class="dir-desc">' + esc(sc.desc[state.lang]) + "</span>" +
+              '<span class="dir-open">開始學習 · ' + esc(ui.start) + " →</span></button>";
+          }).join("") +
+          "</div></section>";
+      }
+
+      /* Prev / next scenario links at the foot of a scenario page. */
+      function scenarioNavHtml(si) {
+        var ui = UI[state.lang];
+        var prev = SCENARIOS[(si + SCENARIOS.length - 1) % SCENARIOS.length];
+        var next = SCENARIOS[(si + 1) % SCENARIOS.length];
+        function btn(sc, dir, labelZh, label) {
+          return '<button type="button" class="scenario-nav-btn' + (dir === "next" ? " next" : "") +
+            '" data-open-scenario="' + sc.key + '" aria-label="' + labelZh + "：" + esc(sc.zh) + " · " + esc(label) + '">' +
+            '<span class="nav-dir">' + (dir === "prev" ? "← " : "") + labelZh + " · " + esc(label) + (dir === "next" ? " →" : "") + "</span>" +
+            '<span class="nav-name" lang="zh-Hant">' + esc(sc.zh) + "</span>" +
+            '<span class="nav-name-sub">' + esc(sc.name[state.lang]) + "</span></button>";
+        }
+        return '<nav class="scenario-nav" aria-label="切換情境">' +
+          btn(prev, "prev", "上一個情境", ui.prevScenario) +
+          btn(next, "next", "下一個情境", ui.nextScenario) + "</nav>";
+      }
+
+      function render() {
+        var ui = UI[state.lang];
+        var isHome = state.filter === "home";
+        var searching = !!state.query;
+        document.getElementById("hint").textContent = "點卡聽中文，點詞彙學新詞，點漢字練筆順 · " + ui.hint;
+        document.getElementById("lang-label").textContent = "說明語言 · " + ui.langLabel;
+        document.getElementById("foot").textContent = ui.foot + " " + ui.tapChar;
+        var authorCredit = "作者：Octaviawu · " + ui.author + ": Octaviawu";
+        document.getElementById("author-credit").textContent = authorCredit;
+        document.getElementById("author-foot").textContent = authorCredit;
+        searchEl.placeholder = (isHome ? "搜尋全部 48 張 · " : "搜尋本情境 · ") + ui.search;
+        document.querySelectorAll(".toolbar .segmented button[data-lang]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
+        });
+        renderTabs();
+        if (typeof renderMySentence === "function") renderMySentence();
+
+        if (isHome && !searching) {
+          /* Home: scenario directory only; the own-sentence section
+             follows it in the DOM and the 48 cards live on their
+             scenario pages. */
+          contentEl.innerHTML = directoryHtml();
+          countEl.innerHTML = "<strong>4</strong> 情境 · <strong>48</strong> " + esc(ui.cards);
+          if (isVocabOpen()) renderVocab();
+          updateNav();
+          return;
+        }
+
+        var shown = 0;
+        var html = "";
+        if (searching) {
+          html += '<div class="search-scope"><p class="scope-title">搜尋結果「' + esc(state.query) + "」· " +
+            esc(ui.searchResults) + '</p><p class="scope-sub">' +
+            (isHome ? "搜尋全部 48 張卡 · " + esc(ui.searchAll)
+                    : "只搜尋本情境 · " + esc(ui.searchHere)) + "</p></div>";
+        }
+        SCENARIOS.forEach(function (sc, si) {
+          if (!isHome && state.filter !== sc.key) return;
+          var cards = sc.cards
+            .map(function (card, ci) { return { card: card, no: ci + 1, ci: ci }; })
+            .filter(function (x) { return cardMatches(x.card, state.query); });
+          if (!cards.length) return;
+          shown += cards.length;
+          html += '<section class="scenario"><div class="scenario-head">' +
+            '<span class="num" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + (si + 1) + " / 4</span>" +
+            "<h2>" + esc(sc.zh) + '</h2><span class="scenario-sub">' + esc(sc.name[state.lang]) + "</span></div>" +
+            '<p class="scenario-desc">' + esc(sc.desc[state.lang]) + "</p>" +
+            '<div class="grid">' +
+            cards.map(function (x) {
+              return x.card.words ? listCard(sc, x.card, x.no, si, x.ci) : sentenceCard(sc, x.card, x.no, si, x.ci);
+            }).join("") +
+            "</div>" +
+            (!isHome && !searching ? scenarioNavHtml(si) : "") +
+            "</section>";
+        });
+        contentEl.innerHTML = (shown ? html
+          : html + '<p class="empty">找不到符合的卡片 · ' + esc(ui.empty) + "</p>");
+        countEl.innerHTML = "<strong>" + shown + "</strong> / " + (isHome ? 48 : 12) + " " + esc(ui.cards);
+        if (isVocabOpen()) renderVocab();
+        updateNav();
+      }
+
+      /* Open a scenario page (from the directory, prev/next links, or
+         tabs). One history step, so 返回上一頁 returns to the page
+         the learner came from. */
+      function openScenarioPage(key) {
+        if (key === state.filter && !state.query) return;
+        pushHistory();
+        lastSearchPushAt = 0;
+        state.filter = key;
+        state.query = "";
+        searchEl.value = "";
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      /* ---------- back / home navigation history ----------
+         A view is the list state (filter + search + scroll position) plus,
+         when the stroke panel is open, the panel state on top of it.
+         Every move to a new view pushes the view being left, so
+         返回上一頁 walks back one level at a time. Language is not part
+         of a view: it is kept across Home and Back. strokeOverlay /
+         strokeState are declared below; these helpers only run after
+         the page has finished initialising. */
+      var navHistory = [];
+      var lastSearchPushAt = 0;
+      function isStrokeOpen() {
+        return !!(typeof strokeOverlay !== "undefined" && strokeOverlay &&
+                  strokeOverlay.classList.contains("open"));
+      }
+      function isVocabOpen() {
+        return !!(typeof vocabOverlay !== "undefined" && vocabOverlay &&
+                  vocabOverlay.classList.contains("open"));
+      }
+      function snapshotView() {
+        return {
+          filter: state.filter,
+          query: state.query,
+          scrollY: window.scrollY || 0,
+          vocab: isVocabOpen() ? {
+            sc: vocabState.sc, card: vocabState.card,
+            word: vocabState.word, focus: vocabState.focus,
+            myId: vocabState.myId
+          } : null,
+          panel: isStrokeOpen() ? {
+            seq: strokeState.seq, idx: strokeState.idx,
+            context: strokeState.context, py: strokeState.py,
+            mode: strokeState.mode
+          } : null
+        };
+      }
+      function pushHistory() {
+        navHistory.push(snapshotView());
+        if (navHistory.length > 50) navHistory.shift();
+        updateNav();
+      }
+      function updateNav() {
+        var ui = UI[state.lang];
+        document.querySelectorAll("[data-nav]").forEach(function (btn) {
+          var isHome = btn.dataset.nav === "home";
+          var zh = isHome ? "返回主畫面" : "返回上一頁";
+          var sub = isHome ? ui.home : ui.back;
+          var subEl = btn.querySelector(".nav-sub");
+          if (subEl) subEl.textContent = sub;
+          btn.setAttribute("aria-label", zh + " · " + sub);
+          if (!isHome) btn.disabled = navHistory.length === 0;
+        });
+      }
+      function restoreView(view) {
+        state.filter = view.filter;
+        state.query = view.query;
+        searchEl.value = view.query;
+        lastSearchPushAt = 0;
+        render();
+        window.scrollTo(0, view.scrollY || 0);
+        if (view.vocab && view.vocab.myId != null) {
+          openMyVocab(view.vocab.myId, view.vocab.focus, { skipHistory: true });
+        } else if (view.vocab) {
+          openVocab(view.vocab.sc, view.vocab.card, view.vocab.word,
+                    view.vocab.focus, { skipHistory: true });
+        } else if (isVocabOpen()) {
+          closeVocab({ skipHistoryPop: true });
+        }
+        if (view.panel) {
+          openStroke(view.panel.seq, view.panel.idx, view.panel.context,
+                     view.panel.py, { skipHistory: true, mode: view.panel.mode });
+        } else {
+          var wasPanel = isStrokeOpen();
+          if (wasPanel) closeStroke({ skipHistoryPop: true });
+          if (!view.vocab) {
+            requestAnimationFrame(function () { window.scrollTo(0, view.scrollY || 0); });
+            if (wasPanel) focusToolbarNav(navHistory.length ? "back" : "home");
+          }
+        }
+        updateNav();
+      }
+      function focusToolbarNav(kind) {
+        var btn = document.querySelector('.toolbar [data-nav="' + kind + '"]');
+        if (btn) btn.focus({ preventScroll: true });
+      }
+      function goBack() {
+        if (!navHistory.length) return;
+        restoreView(navHistory.pop());
+      }
+      function goHome() {
+        var atHome = !isStrokeOpen() && !isVocabOpen() && state.filter === "home" && !state.query;
+        if (atHome) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          updateNav();
+          return;
+        }
+        pushHistory();
+        var wasPanel = isStrokeOpen() || isVocabOpen();
+        if (isStrokeOpen()) closeStroke({ skipHistoryPop: true });
+        if (isVocabOpen()) closeVocab({ skipHistoryPop: true });
+        state.filter = "home";
+        state.query = "";
+        searchEl.value = "";
+        lastSearchPushAt = 0;
+        render();
+        window.scrollTo(0, 0);
+        requestAnimationFrame(function () { window.scrollTo(0, 0); });
+        if (wasPanel) focusToolbarNav("home");
+        updateNav();
+      }
+      document.querySelectorAll("[data-nav]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (btn.dataset.nav === "home") goHome(); else goBack();
+        });
+      });
+
+      /* ---------- events ---------- */
+      document.querySelector(".toolbar .segmented").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-lang]");
+        if (!btn) return;
+        state.lang = btn.dataset.lang;
+        render();
+      });
+      tabsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-filter]");
+        if (!btn) return;
+        /* Tabs switch pages directly: 主畫面 is home, the rest open
+           that scenario's page (clearing any search). */
+        if (btn.dataset.filter === "home") goHome();
+        else openScenarioPage(btn.dataset.filter);
+      });
+      searchEl.addEventListener("input", function () {
+        var query = searchEl.value.trim();
+        if (query === state.query) return;
+        /* Coalesce fast typing into one history step, so 返回上一頁
+           returns to before the search instead of one character at a time. */
+        var now = Date.now();
+        if (now - lastSearchPushAt > 1200) pushHistory();
+        lastSearchPushAt = now;
+        state.query = query;
+        render();
+      });
+      contentEl.addEventListener("click", function (e) {
+        var openBtn = e.target.closest("[data-open-scenario]");
+        if (openBtn) { openScenarioPage(openBtn.dataset.openScenario); return; }
+        var charBtn = e.target.closest(".char-btn");
+        if (charBtn) {
+          openStroke(charBtn.dataset.seq, parseInt(charBtn.dataset.idx, 10) || 0, charBtn.dataset.context, charBtn.dataset.py);
+          return;
+        }
+        var strokeBtn = e.target.closest(".stroke-open");
+        if (strokeBtn) { openStroke(strokeBtn.dataset.seq, 0, strokeBtn.dataset.context, strokeBtn.dataset.py); return; }
+        var vocabBtn = e.target.closest("[data-vocab-open]");
+        if (vocabBtn) {
+          openVocab(parseInt(vocabBtn.dataset.sc, 10), parseInt(vocabBtn.dataset.card, 10),
+                    vocabBtn.dataset.word != null ? parseInt(vocabBtn.dataset.word, 10) : null,
+                    vocabBtn.dataset.focus || null);
+          return;
+        }
+        var wordSpk = e.target.closest(".w-spk-btn");
+        if (wordSpk) { speak(wordSpk.dataset.speak, 0.85, wordSpk, "zh"); return; }
+        var part = e.target.closest(".word-part[data-speak]");
+        if (part) { speak(part.dataset.speak, 0.85, part, part.dataset.langkey); return; }
+        /* Tapping a vocabulary-card word row (its Chinese side) opens the
+           learn-new-vocabulary view for that word; the speaker and
+           translation buttons above keep their speak behaviour. */
+        var wordRow = e.target.closest("[data-vocab-row]");
+        if (wordRow && e.target.closest(".word-zh-part")) {
+          openVocab(parseInt(wordRow.dataset.sc, 10), parseInt(wordRow.dataset.card, 10),
+                    parseInt(wordRow.dataset.word, 10), null);
+          return;
+        }
+        var transBtn = e.target.closest("[data-speak-trans]");
+        if (transBtn) { speak(transBtn.dataset.speakTrans, 0.95, transBtn, transBtn.dataset.langkey); return; }
+        var speakBtn = e.target.closest(".speak-btn");
+        var card = e.target.closest(".card[data-speak]");
+        if (!card) return;
+        var rate = speakBtn && speakBtn.dataset.rate ? parseFloat(speakBtn.dataset.rate) : 0.95;
+        speak(card.dataset.speak, rate, card, "zh");
+      });
+      contentEl.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var card = e.target.closest ? e.target.closest(".card[data-speak]") : null;
+        if (card && e.target === card) {
+          e.preventDefault();
+          speak(card.dataset.speak, 0.95, card, "zh");
+        }
+      });
+
+      /* ---------- learn-new-vocabulary view ----------
+         Opened from a sentence card's key-word chips / 學詞彙 button
+         (lists every key word of that card, the tapped chip highlighted)
+         or from a vocabulary/numbers card word row (that one word).
+         It is one level in the back/home history above the card list;
+         stroke practice can open on top of it. */
+      var vocabOverlay = document.getElementById("vocab-overlay");
+      var vocabState = { sc: 0, card: 0, word: null, focus: null, myId: null };
+
+      /* Common workplace / everyday words that are not on the 48 built-in
+         cards, with translations, so custom sentences using them (e.g.
+         我們公司進行年終物料盤點，將停止進貨及出貨) get correct vocabulary
+         entries instead of an auto-translate round trip.
+         [pinyin, part of speech, en, vi, id, fil] */
+      var EXTRA_WORDS = {
+        "我們": ["wǒmen", "pron", "we, us", "chúng tôi", "kami", "kami"],
+        "你們": ["nǐmen", "pron", "you (plural)", "các bạn", "kalian", "kayo"],
+        "他們": ["tāmen", "pron", "they, them", "họ", "mereka", "sila"],
+        "公司": ["gōngsī", "n", "company", "công ty", "perusahaan", "kumpanya"],
+        "年終": ["niánzhōng", "n", "year-end", "cuối năm", "akhir tahun", "katapusan ng taon"],
+        "物料": ["wùliào", "n", "materials", "vật liệu", "material, bahan", "materyales"],
+        "盤點": ["pándiǎn", "v", "inventory count; to take stock", "kiểm kê", "stock opname; menghitung stok", "pag-iimbentaryo; mag-imbentaryo"],
+        "停止": ["tíngzhǐ", "v", "stop", "dừng lại", "berhenti; menghentikan", "huminto; itigil"],
+        "進行": ["jìnxíng", "v", "carry out, conduct", "tiến hành", "melakukan; berlangsung", "isagawa"],
+        "倉庫": ["cāngkù", "n", "warehouse", "kho", "gudang", "bodega"],
+        "收料": ["shōuliào", "v", "receive materials / goods", "nhận vật liệu, nhận hàng", "menerima barang", "tumanggap ng materyales"],
+        "進貨": ["jìnhuò", "v", "goods coming in; to receive stock", "nhập hàng", "barang masuk; menerima barang", "pagtanggap ng kalakal"],
+        "安全": ["ānquán", "n", "safety; safe", "an toàn", "keamanan; aman", "kaligtasan; ligtas"],
+        "生產": ["shēngchǎn", "v", "produce; production", "sản xuất", "produksi", "produksyon"],
+        "員工": ["yuángōng", "n", "employee", "nhân viên", "karyawan", "empleyado"],
+        "主管": ["zhǔguǎn", "n", "supervisor, manager", "quản lý, chủ quản", "supervisor, atasan", "superbisor, tagapamahala"],
+        "明天": ["míngtiān", "n", "tomorrow", "ngày mai", "besok", "bukas"],
+        "昨天": ["zuótiān", "n", "yesterday", "hôm qua", "kemarin", "kahapon"],
+        "下週": ["xiàzhōu", "n", "next week", "tuần sau", "minggu depan", "susunod na linggo"],
+        "上午": ["shàngwǔ", "n", "morning", "buổi sáng", "pagi", "umaga"],
+        "下午": ["xiàwǔ", "n", "afternoon", "buổi chiều", "sore", "hapon"],
+        "開始": ["kāishǐ", "v", "begin, start", "bắt đầu", "mulai", "magsimula"],
+        "結束": ["jiéshù", "v", "end, finish", "kết thúc", "selesai, berakhir", "matapos"],
+        "完成": ["wánchéng", "v", "complete, finish", "hoàn thành", "menyelesaikan", "tapusin, makumpleto"],
+        "問題": ["wèntí", "n", "problem; question", "vấn đề; câu hỏi", "masalah; pertanyaan", "problema; tanong"],
+        "幫忙": ["bāngmáng", "v", "help", "giúp đỡ", "membantu", "tumulong"],
+        "謝謝": ["xièxie", "phrase", "thank you", "cảm ơn", "terima kasih", "salamat"],
+        "請問": ["qǐngwèn", "phrase", "excuse me, may I ask…", "xin hỏi", "permisi, boleh saya bertanya", "maaari po bang magtanong"],
+        "需要": ["xūyào", "v", "need", "cần", "perlu, membutuhkan", "kailangan"],
+        "已經": ["yǐjīng", "adv", "already", "đã … rồi", "sudah", "na (nagawa na)"],
+        "還沒": ["háiméi", "adv", "not yet", "chưa", "belum", "hindi pa"],
+        "一起": ["yìqǐ", "adv", "together", "cùng nhau", "bersama", "magkasama"],
+        "工作": ["gōngzuò", "n", "work, job", "công việc; làm việc", "pekerjaan; bekerja", "trabaho; magtrabaho"],
+        "時間": ["shíjiān", "n", "time", "thời gian", "waktu", "oras"],
+        "星期": ["xīngqī", "n", "week; day of the week", "tuần; thứ", "minggu; hari", "linggo; araw"],
+        "月份": ["yuèfèn", "n", "month", "tháng", "bulan", "buwan"],
+        "部門": ["bùmén", "n", "department", "bộ phận", "departemen, bagian", "departamento"],
+        "工廠": ["gōngchǎng", "n", "factory", "nhà máy", "pabrik", "pabrika"],
+        "辦公室": ["bàngōngshì", "n", "office", "văn phòng", "kantor", "opisina"],
+        "會議": ["huìyì", "n", "meeting", "cuộc họp", "rapat", "pulit, meeting"],
+        "客戶": ["kèhù", "n", "customer, client", "khách hàng", "pelanggan, klien", "kliyente, customer"],
+        "廠商": ["chǎngshāng", "n", "supplier, vendor", "nhà cung cấp", "pemasok, vendor", "supplier, vendor"],
+        "採購": ["cǎigòu", "v", "purchasing; to purchase", "mua hàng, thu mua", "pembelian; membeli", "pagbili; bumili"],
+        "維修": ["wéixiū", "v", "repair, maintenance", "sửa chữa, bảo trì", "perbaikan, perawatan", "pagkukumpuni, maintenance"],
+        "設備": ["shèbèi", "n", "equipment", "thiết bị", "peralatan", "kagamitan"],
+        "材料": ["cáiliào", "n", "material", "nguyên liệu, vật liệu", "bahan, material", "materyales"],
+        "產品": ["chǎnpǐn", "n", "product", "sản phẩm", "produk", "produkto"],
+        "包裝": ["bāozhuāng", "v", "packaging; to pack", "đóng gói", "pengemasan; mengemas", "pagbabalot; balutin"],
+        "上班": ["shàngbān", "v", "go to work; be on duty", "đi làm", "masuk kerja", "pumasok sa trabaho"],
+        "下班": ["xiàbān", "v", "get off work", "tan ca, hết giờ làm", "pulang kerja", "umuwi mula sa trabaho"],
+        "加班": ["jiābān", "v", "work overtime", "tăng ca", "lembur", "mag-overtime"],
+        "請假": ["qǐngjià", "v", "ask for leave", "xin nghỉ phép", "minta cuti / izin", "humiling ng leave"],
+        "休假": ["xiūjià", "v", "take a day off, be on leave", "nghỉ phép", "cuti, libur", "mag-leave, day off"],
+        "放假": ["fàngjià", "v", "have a holiday / day off", "nghỉ lễ, được nghỉ", "libur", "walang pasok, holiday"]
+      };
+
+      /* Bundled dictionary from the 48 built-in cards (key words plus the
+         vocabulary/numbers lists), reused for custom-card words that
+         already appear there so they need no Google Translate round trip. */
+      var builtinDictCache = null;
+      function builtinDict() {
+        if (builtinDictCache) return builtinDictCache;
+        var dict = {};
+        Object.keys(KEY_WORDS).forEach(function (sentence) {
+          KEY_WORDS[sentence].forEach(function (kw) {
+            if (!dict[kw[0]]) {
+              dict[kw[0]] = { py: kw[1], pos: kw[2],
+                              tr: { en: kw[3], vi: kw[4], id: kw[5], fil: kw[6] } };
+            }
+          });
+        });
+        SCENARIOS.forEach(function (sc) {
+          sc.cards.forEach(function (card) {
+            (card.words || []).forEach(function (w) {
+              if (!dict[w[0]]) {
+                dict[w[0]] = { py: w[1], pos: LIST_POS[w[0]] || "n",
+                               tr: { en: w[2], vi: w[3], id: w[4], fil: w[5] } };
+              }
+            });
+          });
+        });
+        Object.keys(EXTRA_WORDS).forEach(function (word) {
+          if (!dict[word]) {
+            var e = EXTRA_WORDS[word];
+            dict[word] = { py: e[0], pos: e[1],
+                           tr: { en: e[2], vi: e[3], id: e[4], fil: e[5] } };
+          }
+        });
+        builtinDictCache = dict;
+        return dict;
+      }
+      function wordPinyin(word) {
+        try {
+          if (window.pinyinPro && typeof window.pinyinPro.pinyin === "function") {
+            return String(window.pinyinPro.pinyin(word, { toneType: "symbol" }))
+              .replace(/\s+/g, " ").trim();
+          }
+        } catch (err) { /* CDN blocked: word simply shows without pinyin. */ }
+        return "";
+      }
+      /* Key words of a custom sentence, by dictionary-based longest-match
+         segmentation. The dictionary is every bundled word (48 cards +
+         EXTRA_WORDS) plus SEG_WORDS below. Intl.Segmenter tokens only add
+         a small bonus when they already are dictionary words, so a browser
+         segmentation that splits 我們公司 or keeps 12/21 date fragments can
+         never override the dictionary. Dates, numbers and punctuation are
+         ignored (only Han runs are segmented), function words are dropped,
+         and chips are deduped, capped at eight, in order of appearance.
+         When more than eight words compete, generic verbs (進行, 已經…)
+         yield to concrete workplace vocabulary, so e.g.
+         「我們公司從12/21-12/24進行年終物料盤點，將停止進貨及出貨」
+         yields 我們 公司 年終 物料 盤點 停止 進貨 出貨. */
+      var SEG_WORDS = ("我們 你們 他們 她們 公司 年終 物料 盤點 停止 進貨 出貨 進行 倉庫 收料 交期 料號 規格 安全 數量 訂單 庫存 缺料 延遲 急件 確認 通知 檢查 品質 生產 員工 主管 明天 今天 昨天 下週 上週 本週 上午 下午 晚上 早上 中午 開始 結束 完成 問題 幫忙 謝謝 請問 可以 需要 已經 還沒 一起 工作 時間 日期 星期 月份 " +
+        "部門 工廠 辦公室 會議 文件 報表 系統 電腦 電話 郵件 客戶 廠商 供應商 採購 業務 品管 維修 設備 工具 材料 產品 包裝 運輸 司機 上班 下班 加班 請假 休假 放假 遲到 早退 班次 夜班 早班 中班 同事 老闆 經理 主任 組長 領班 新人 訓練 教育 考試 " +
+        "貨物 商品 零件 原料 成品 半成品 庫房 儲位 棧板 紙箱 外箱 內箱 標籤 條碼 送貨單 出貨單 進貨單 採購單 請購單 驗收 入庫 出庫 退貨 換貨 補貨 備貨 出清 盤盈 盤虧 數量 單價 總價 金額 發票 收據 合約 報價 詢價 議價 付款 匯款 支票 現金 折扣 稅金 運費 " +
+        "尺寸 重量 長度 寬度 高度 厚度 直徑 顏色 材質 形狀 型號 品牌 單位 公斤 公克 公分 公尺 毫米 公升 捲 支 箱 件 包 袋 瓶 桶 盒 批 次 個 " +
+        "安全帽 安全鞋 手套 口罩 護目鏡 滅火器 警示標誌 出口 入口 樓梯 電梯 停車場 餐廳 廁所 休息室 更衣室 警衛 大門 側門 廠區 產線 機台 機器 堆高機 貨車 拖車 " +
+        "小心 禁止 吸菸 受傷 火災 緊急 危險 注意 警告 故障 異常 損壞 破損 髒污 漏水 停電 跳電 颱風 地震 救護車 醫院 藥局 感冒 發燒 頭痛 肚子痛 " +
+        "知道 不知道 了解 明白 懂了 不懂 記得 忘記 想到 覺得 希望 想要 喜歡 不喜歡 同意 反對 決定 選擇 安排 準備 處理 解決 討論 報告 說明 解釋 翻譯 學習 練習 考試 作業 " +
+        "告訴 回答 回覆 回電 回信 寄信 收信 打電話 接電話 留言 訊息 照片 影片 錄音 簽名 蓋章 影印 列印 掃描 傳真 下載 上傳 儲存 刪除 修改 新增 取消 延期 提前 準時 遲到 缺席 出席 參加 邀請 " +
+        "這裡 那裡 哪裡 這邊 那邊 附近 旁邊 前面 後面 左邊 右邊 上面 下面 裡面 外面 中間 對面 樓上 樓下 " +
+        "什麼 怎麼 為什麼 多少 幾天 幾點 幾分鐘 幾小時 分鐘 小時 什麼時候 哪一個 誰的 怎麼樣 可以嗎 好嗎 對嗎 是嗎 " +
+        "沒有 不是 不能 不會 不要 不用 不可以 不對 沒問題 有問題 沒關係 不客氣 對不起 沒事 好的 好了 夠了 滿了 空了 壞了 累了 餓了 渴了 " +
+        "現在 馬上 立刻 剛剛 剛才 以後 以前 最近 每天 每週 每月 每年 每年 週末 平日 假日 連假 春節 年假 尾牙 春酒 " +
+        "星期一 星期二 星期三 星期四 星期五 星期六 星期日 下週一 上週一 " +
+        "一月 二月 三月 四月 五月 六月 七月 八月 九月 十月 十一月 十二月 " +
+        "早上好 午安 晚安 再見 歡迎 恭喜 生日 快樂 健康 平安 順利 成功 " +
+        "我们 你们 他们 公司 年终 物料 盘点 停止 进货 出货 进行 仓库 收料 交期 料号 规格 安全 数量 订单 库存 缺料 延迟 急件 确认 通知 检查 质量 生产 员工 主管 明天 今天 昨天 下周 上午 下午 开始 结束 完成 问题 帮忙 谢谢 请问 可以 需要 已经 还没 一起 工作 时间 日期 星期 月份").split(/\s+/);
+      /* Compounds like 我們公司 / 年終盤點 / 物料盤點 are deliberately not
+         in the dictionary, so chips stay 我們+公司, 年終+盤點, 物料+盤點. */
+      var STOP_WORDS = { "的": 1, "了": 1, "嗎": 1, "吗": 1, "呢": 1, "吧": 1, "啊": 1,
+                         "呀": 1, "喔": 1, "哦": 1, "麼": 1, "么": 1, "之": 1, "把": 1,
+                         "被": 1, "這": 1, "这": 1, "那": 1, "個": 1, "个": 1,
+                         "從": 1, "从": 1, "將": 1, "将": 1, "及": 1, "在": 1,
+                         "和": 1, "與": 1, "与": 1, "到": 1, "是": 1, "有": 1,
+                         "於": 1, "于": 1, "為": 1, "为": 1, "對": 1, "对": 1,
+                         "向": 1, "跟": 1, "請": 1, "请": 1, "會": 1, "会": 1,
+                         "要": 1, "就": 1, "也": 1, "都": 1, "很": 1, "更": 1,
+                         "最": 1, "太": 1, "年": 1, "月": 1, "日": 1, "號": 1,
+                         "号": 1, "點": 1, "点": 1, "分": 1, "秒": 1 };
+      /* Generic words that yield their chip slot when a sentence has more
+         than eight candidate words. */
+      var LOW_PRIORITY = { "進行": 1, "进行": 1, "已經": 1, "已经": 1, "可以": 1,
+                           "需要": 1, "一起": 1, "現在": 1, "现在": 1, "時候": 1,
+                           "时候": 1, "事情": 1, "東西": 1, "东西": 1, "開始": 1,
+                           "开始": 1, "結束": 1, "结束": 1, "知道": 1, "覺得": 1,
+                           "觉得": 1, "想要": 1, "希望": 1, "我": 1, "你": 1,
+                           "他": 1, "她": 1 };
+      var segDictCache = null;
+      function segDict() {
+        if (segDictCache) return segDictCache;
+        var dict = {};
+        Object.keys(builtinDict()).forEach(function (w) { dict[w] = 1; });
+        SEG_WORDS.forEach(function (w) { if (w) dict[w] = 1; });
+        /* Pronouns as single characters are learnable; other unknown
+           single characters are not emitted as chips. */
+        ["我", "你", "他", "她"].forEach(function (w) { dict[w] = 1; });
+        segDictCache = dict;
+        return dict;
+      }
+      function extractKeyWords(zh) {
+        var dict = segDict();
+        var known = builtinDict();
+        /* Intl.Segmenter tokens that already are dictionary words earn a
+           small bonus in the scoring below; anything else it produces
+           (date fragments, wrong splits) is ignored. */
+        var intlWords = {};
+        try {
+          if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+            var seg = new Intl.Segmenter("zh", { granularity: "word" });
+            seg.segment(String(zh)).forEach(function (part) {
+              var t = String(part.segment || "").trim();
+              if (part.isWordLike && dict[t]) intlWords[t] = 1;
+            });
+          }
+        } catch (err) { intlWords = {}; }
+
+        /* Split into Han runs first: digits, dates (12/21-12/24), Latin
+           letters and punctuation break runs and never become chips, and
+           no word is ever formed across them. */
+        var runs = [];
+        var run = [];
+        Array.from(String(zh)).forEach(function (ch) {
+          if (isHan(ch)) { run.push(ch); }
+          else if (run.length) { runs.push(run); run = []; }
+        });
+        if (run.length) runs.push(run);
+
+        var tokens = [];
+        runs.forEach(function (chars) {
+          /* Best-scoring segmentation of this run (dynamic programming):
+             dictionary words score by length, so 年終|物料|盤點 beats any
+             split into fragments, and adjacent single characters that
+             form a dictionary word are always merged. */
+          var n = chars.length;
+          var best = new Array(n + 1);
+          var choice = new Array(n);
+          best[n] = 0;
+          for (var i = n - 1; i >= 0; i--) {
+            var bestScore = -Infinity;
+            var bestLen = 1;
+            for (var len = 1; len <= Math.min(4, n - i); len++) {
+              var cand = chars.slice(i, i + len).join("");
+              var score;
+              if (len === 1) {
+                if (STOP_WORDS[cand]) score = 2;
+                else if (dict[cand]) score = 6;
+                else score = 0;
+              } else {
+                if (!dict[cand]) continue;
+                score = len * 10 + (len - 1) * 4 +
+                        (intlWords[cand] ? 2 : 0) + (known[cand] ? 1 : 0);
+              }
+              var total = score + best[i + len];
+              if (total > bestScore) { bestScore = total; bestLen = len; }
+            }
+            best[i] = bestScore;
+            choice[i] = bestLen;
+          }
+          for (var j = 0; j < n;) {
+            var take = choice[j] || 1;
+            tokens.push(chars.slice(j, j + take).join(""));
+            j += take;
+          }
+        });
+
+        /* Drop function words; merge adjacent unknown single characters
+           into bigrams so an unlisted word still becomes one chip instead
+           of two fragments; a lone unknown character is dropped. */
+        var words = [];
+        var pending = "";
+        function flushPending() {
+          if (pending.length >= 2) words.push(pending);
+          pending = "";
+        }
+        tokens.forEach(function (t) {
+          if (STOP_WORDS[t]) { flushPending(); return; }
+          if (Array.from(t).length === 1 && !dict[t]) {
+            pending += t;
+            if (pending.length === 2) flushPending();
+            return;
+          }
+          flushPending();
+          words.push(t);
+        });
+        flushPending();
+
+        var seen = {};
+        words = words.filter(function (w) {
+          if (!w || seen[w]) return false;
+          seen[w] = 1;
+          return true;
+        });
+        if (words.length <= 8) return words;
+        /* Over the cap: keep the eight most concrete words (workplace
+           vocabulary with a bundled translation first, generic verbs
+           last), then restore order of appearance. */
+        return words.map(function (w, idx) {
+          var score = 10 + (known[w] ? 3 : 0) +
+                      (Array.from(w).length >= 3 ? 2 : 0) -
+                      (LOW_PRIORITY[w] ? 12 : 0) -
+                      (Array.from(w).length === 1 ? 4 : 0);
+          return { w: w, idx: idx, score: score };
+        }).sort(function (a, b) { return b.score - a.score || a.idx - b.idx; })
+          .slice(0, 8)
+          .sort(function (a, b) { return a.idx - b.idx; })
+          .map(function (x) { return x.w; });
+      }
+      function findMyCard(id) {
+        if (typeof myCards === "undefined" || !myCards) return null;
+        for (var i = 0; i < myCards.length; i++) {
+          if (myCards[i].id === id) return myCards[i];
+        }
+        return null;
+      }
+
+      function vocabEntries() {
+        if (vocabState.myId != null) {
+          var myCard = findMyCard(vocabState.myId);
+          if (!myCard) return [];
+          var dict = builtinDict();
+          myCard.keyWords = extractKeyWords(myCard.zh);
+          var example = { zh: myCard.zh, py: myCard.py };
+          example[myCard.lang] = myCard.trans || "";
+          return (myCard.keyWords || []).map(function (word) {
+            var known = dict[word];
+            var pasted = (myCard.wordTrans && myCard.wordTrans[word]) || {};
+            return { zh: word, py: known ? known.py : wordPinyin(word),
+                     pos: known ? known.pos : null,
+                     tr: known ? known.tr : null,
+                     pasted: pasted[state.lang] || "",
+                     custom: true, example: example };
+          });
+        }
+        var sc = SCENARIOS[vocabState.sc];
+        var card = sc.cards[vocabState.card];
+        if (vocabState.word != null && card.words) {
+          var w = card.words[vocabState.word];
+          /* Example: the first sentence card that uses this word, if any. */
+          var example = null;
+          for (var i = 0; i < SCENARIOS.length && !example; i++) {
+            for (var j = 0; j < SCENARIOS[i].cards.length; j++) {
+              var c = SCENARIOS[i].cards[j];
+              if (!c.words && c.zh.indexOf(w[0]) !== -1) { example = c; break; }
+            }
+          }
+          return [{ zh: w[0], py: w[1], pos: LIST_POS[w[0]] || "n",
+                    tr: { en: w[2], vi: w[3], id: w[4], fil: w[5] }, example: example }];
+        }
+        return (KEY_WORDS[card.zh] || []).map(function (kw) {
+          return { zh: kw[0], py: kw[1], pos: kw[2],
+                   tr: { en: kw[3], vi: kw[4], id: kw[5], fil: kw[6] }, example: card };
+        });
+      }
+      function highlightedExample(sentence, word) {
+        var at = sentence.indexOf(word);
+        if (at === -1) return esc(sentence);
+        return esc(sentence.slice(0, at)) + "<mark>" + esc(word) + "</mark>" +
+               esc(sentence.slice(at + word.length));
+      }
+      function renderVocab() {
+        var ui = UI[state.lang];
+        var vui = VOCAB_UI[state.lang];
+        var myCard = vocabState.myId != null ? findMyCard(vocabState.myId) : null;
+        var sc = myCard ? null : SCENARIOS[vocabState.sc];
+        var card = myCard ? null : sc.cards[vocabState.card];
+        document.getElementById("vocab-title-sub").textContent = "· " + vui.title;
+        var contextHtml;
+        if (myCard) {
+          contextHtml = '<span class="chip" style="background:var(--s1-bg);color:var(--s1)">我的句子</span> ' +
+            esc(MY_UI[state.lang].myList) +
+            '<br><span class="ctx-zh" lang="zh-Hant">' + esc(myCard.zh) + "</span>" +
+            (myCard.trans ? " · " + esc(myCard.trans) : "");
+        } else {
+          contextHtml = '<span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' +
+            esc(sc.zh) + "</span> " + esc(sc.name[state.lang]) + " · " + (vocabState.card + 1) + " / 12";
+          if (!card.words) {
+            contextHtml += '<br><span class="ctx-zh" lang="zh-Hant">' + esc(card.zh) + "</span> · " + esc(card[state.lang]);
+          }
+        }
+        document.getElementById("vocab-context").innerHTML = contextHtml;
+        document.getElementById("vocab-lang-label").textContent = "說明語言 · " + ui.langLabel;
+        document.querySelectorAll("[data-vocab-lang]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.vocabLang === state.lang));
+        });
+        document.getElementById("vocab-close").setAttribute("aria-label", "關閉 · " + ui.close);
+        document.getElementById("vocab-body").innerHTML = vocabEntries().map(function (entry) {
+          /* Bundled words carry a stored translation; custom words show
+             the auto-translated (or learner-edited) text; words without
+             one yet get an in-page auto-translate button, a Google
+             Translate lookup, and an editable paste field below. */
+          var tr = entry.tr ? entry.tr[state.lang] : (entry.pasted || "");
+          var html = '<section class="vocab-entry' + (entry.zh === vocabState.focus ? " focus" : "") +
+            '" data-vocab-entry="' + esc(entry.zh) + '">' +
+            '<p class="vocab-word" lang="zh-Hant">' + charButtons(entry.zh, entry.zh, entry.py) + "</p>" +
+            '<div class="vocab-meta">' +
+            (entry.py ? '<span class="vocab-py">' + esc(entry.py) + "</span>" : "") +
+            (entry.pos ? '<span class="pos-chip">' + esc(POS_ZH[entry.pos] || entry.pos) + " · " +
+              esc(vui.pos[entry.pos] || entry.pos) + "</span>" : "") + "</div>" +
+            (tr ? '<p class="vocab-trans">' + esc(tr) + "</p>" : "") +
+            '<div class="vocab-actions">' +
+              '<button type="button" class="speak-btn primary" data-vocab-speak="' + esc(entry.zh) +
+                '" data-langkey="zh" aria-label="朗讀中文：' + esc(entry.zh) + '">' + SPEAKER + "中文</button>" +
+              (tr ? '<button type="button" class="speak-btn" data-vocab-speak="' + esc(tr) +
+                '" data-langkey="' + state.lang + '" aria-label="' + esc(ui.listen) + " (" +
+                state.lang.toUpperCase() + "): " + esc(tr) + '">' + SPEAKER + state.lang.toUpperCase() + "</button>" : "") +
+              (!entry.tr ? '<button type="button" class="speak-btn primary" data-vocab-auto="' + esc(entry.zh) +
+                '" aria-label="自動翻譯：' + esc(entry.zh) + " \u00b7 " + esc(vui.auto) + '">' +
+                "自動翻譯 \u00b7 " + esc(vui.auto) + "</button>" : "") +
+              (!entry.tr ? '<a class="speak-btn gt-btn" data-vocab-gt href="https://translate.google.com/?sl=zh-TW&tl=' +
+                GT_LANG[state.lang] + "&text=" + encodeURIComponent(entry.zh) +
+                '&op=translate" target="_blank" rel="noopener noreferrer" aria-label="在 Google 翻譯查詢：' +
+                esc(entry.zh) + " · " + esc(vui.gtLookup) + '">' +
+                "在 Google 翻譯查詢 · " + esc(vui.gtLookup) + " \u2197</a>" : "") +
+            "</div>" +
+            (!entry.tr ?
+              '<div class="vocab-paste-row">' +
+                '<input type="text" data-vocab-paste-input="' + esc(entry.zh) + '" value="' + esc(tr) +
+                  '" placeholder="貼上翻譯\u2026 · ' + esc(vui.pastePh) +
+                  '" aria-label="貼上翻譯：' + esc(entry.zh) + " · " + esc(vui.pasteLabel) +
+                  '" autocomplete="off" enterkeyhint="done" />' +
+                '<button type="button" class="speak-btn" data-vocab-paste-save="' + esc(entry.zh) +
+                  '" aria-label="儲存翻譯：' + esc(entry.zh) + " · " + esc(vui.save) + '">' +
+                  "儲存 · " + esc(vui.save) + "</button>" +
+              "</div>" +
+              '<p class="vocab-paste-note">按「自動翻譯」直接在本頁翻譯，也可以自己貼上修改。 · ' + esc(vui.pasteNote) + "</p>"
+              : "");
+          if (entry.example) {
+            html += '<div class="vocab-example"><span class="ex-label">例句 · ' + esc(vui.example) + "</span>" +
+              '<p class="ex-zh" lang="zh-Hant">' + highlightedExample(entry.example.zh, entry.zh) + "</p>" +
+              (entry.example.py ? '<p class="ex-py">' + esc(entry.example.py) + "</p>" : "") +
+              (entry.example[state.lang] ? '<p class="ex-tr">' + esc(entry.example[state.lang]) + "</p>" : "") +
+              '<button type="button" class="speak-btn ex-speak" data-vocab-speak="' + esc(entry.example.zh) +
+                '" data-langkey="zh" aria-label="朗讀例句：' + esc(entry.example.zh) + '">' + SPEAKER + "中文</button></div>";
+          }
+          return html + "</section>";
+        }).join("");
+        updateNav();
+      }
+      function openVocab(scIdx, cardIdx, wordIdx, focus, options) {
+        if (!SCENARIOS[scIdx] || !SCENARIOS[scIdx].cards[cardIdx]) return;
+        if (!(options && options.skipHistory)) pushHistory();
+        vocabState.sc = scIdx;
+        vocabState.card = cardIdx;
+        vocabState.word = wordIdx != null ? wordIdx : null;
+        vocabState.focus = focus || null;
+        vocabState.myId = null;
+        showVocab();
+      }
+      function openMyVocab(id, focus, options) {
+        if (!findMyCard(id)) return;
+        if (!(options && options.skipHistory)) pushHistory();
+        vocabState.word = null;
+        vocabState.focus = focus || null;
+        vocabState.myId = id;
+        showVocab();
+      }
+      function showVocab() {
+        vocabOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderVocab();
+        maybeAutoTranslateVocab();
+        var panel = vocabOverlay.querySelector(".vocab-panel");
+        panel.scrollTop = 0;
+        if (vocabState.focus) {
+          var target = panel.querySelector('[data-vocab-entry="' + vocabState.focus + '"]');
+          if (target) {
+            panel.scrollTop = Math.max(0, panel.scrollTop +
+              target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12);
+          }
+        }
+        try { document.getElementById("vocab-close").focus({ preventScroll: true }); }
+        catch (err) { document.getElementById("vocab-close").focus(); }
+      }
+      function closeVocab(options) {
+        var wasOpen = vocabOverlay.classList.contains("open");
+        vocabOverlay.classList.remove("open");
+        if (!isStrokeOpen()) document.body.style.overflow = "";
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        /* Like closeStroke: closing with ✕ / backdrop / Esc returns to the
+           list underneath, so consume that history step. Back/Home pass
+           skipHistoryPop because they manage the stack themselves. */
+        if (wasOpen && !(options && options.skipHistoryPop)) {
+          var top = navHistory[navHistory.length - 1];
+          if (top && !top.vocab && !top.panel && top.filter === state.filter && top.query === state.query) {
+            navHistory.pop();
+          }
+        }
+        updateNav();
+      }
+      document.getElementById("vocab-close").addEventListener("click", closeVocab);
+      vocabOverlay.addEventListener("click", function (e) {
+        if (e.target === vocabOverlay) { closeVocab(); return; }
+        var gtLink = e.target.closest("[data-vocab-gt]");
+        if (gtLink && navigator.onLine === false) {
+          e.preventDefault();
+          showToast("目前沒有網路，Google 翻譯需要連上網路。 · " + MY_UI[state.lang].offline, 6000);
+          return;
+        }
+        var autoBtn = e.target.closest("[data-vocab-auto]");
+        if (autoBtn) { autoTranslateVocabWord(autoBtn.dataset.vocabAuto, autoBtn); return; }
+        var saveBtn = e.target.closest("[data-vocab-paste-save]");
+        if (saveBtn) { saveVocabPaste(saveBtn.dataset.vocabPasteSave, true); return; }
+        var charBtn = e.target.closest(".char-btn");
+        if (charBtn) {
+          openStroke(charBtn.dataset.seq, parseInt(charBtn.dataset.idx, 10) || 0,
+                     charBtn.dataset.context, charBtn.dataset.py);
+          return;
+        }
+        var langBtn = e.target.closest("[data-vocab-lang]");
+        if (langBtn) {
+          if (langBtn.dataset.vocabLang !== state.lang) {
+            state.lang = langBtn.dataset.vocabLang;
+            render();
+            renderVocab();
+            maybeAutoTranslateVocab();
+          }
+          return;
+        }
+        var speakBtn = e.target.closest("[data-vocab-speak]");
+        if (speakBtn) speak(speakBtn.dataset.vocabSpeak, 0.85, speakBtn, speakBtn.dataset.langkey);
+      });
+      /* Pasted word translations live on the custom card (in-session,
+         per explanation language). Typing saves silently so switching
+         language never loses text; 儲存 / Enter re-renders so the
+         translation and its listen button appear. */
+      function saveVocabPaste(word, rerender) {
+        var myCard = vocabState.myId != null ? findMyCard(vocabState.myId) : null;
+        if (!myCard || !word) return;
+        var input = vocabOverlay.querySelector(
+          '[data-vocab-paste-input="' + word.replace(/"/g, "") + '"]');
+        if (!input) return;
+        if (!myCard.wordTrans) myCard.wordTrans = {};
+        if (!myCard.wordTrans[word]) myCard.wordTrans[word] = {};
+        myCard.wordTrans[word][state.lang] = input.value.trim();
+        if (rerender) {
+          var panel = vocabOverlay.querySelector(".vocab-panel");
+          var scroll = panel.scrollTop;
+          renderVocab();
+          panel.scrollTop = scroll;
+        }
+      }
+
+      /* Custom-card words without a bundled translation are translated
+         in-page automatically when the vocabulary view opens (once per
+         word + language); the 自動翻譯 button retries after a failure,
+         and the paste field stays as an edit / fallback path. */
+      var vocabAutoTried = {};
+      function applyVocabTranslation(word, text) {
+        var myCard = vocabState.myId != null ? findMyCard(vocabState.myId) : null;
+        if (!myCard || !word || !text) return false;
+        if (!myCard.wordTrans) myCard.wordTrans = {};
+        if (!myCard.wordTrans[word]) myCard.wordTrans[word] = {};
+        myCard.wordTrans[word][state.lang] = text;
+        return true;
+      }
+      function rerenderVocabKeepScroll() {
+        var panel = vocabOverlay.querySelector(".vocab-panel");
+        var scroll = panel.scrollTop;
+        renderVocab();
+        panel.scrollTop = scroll;
+      }
+      function autoTranslateVocabWord(word, btn) {
+        var vui = VOCAB_UI[state.lang];
+        if (navigator.onLine === false) {
+          showToast("目前沒有網路，自動翻譯需要連上網路。 \u00b7 " + MY_AUTO_UI[state.lang].offline, 6000);
+          return;
+        }
+        if (btn) { btn.disabled = true; btn.textContent = "翻譯中\u2026 \u00b7 " + MY_AUTO_UI[state.lang].translating; }
+        translateText(word, "zh-TW", GT_LANG[state.lang]).then(function (res) {
+          if (applyVocabTranslation(word, res.text)) rerenderVocabKeepScroll();
+        }).catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = "自動翻譯 \u00b7 " + vui.auto; }
+          showToast("自動翻譯失敗，可以自己貼上翻譯，或用 Google 翻譯查詢。 \u00b7 " + vui.autoFail, 6500);
+        });
+      }
+      function maybeAutoTranslateVocab() {
+        if (vocabState.myId == null || navigator.onLine === false) return;
+        var cardId = vocabState.myId;
+        var lang = state.lang;
+        var pending = vocabEntries().filter(function (entry) {
+          return !entry.tr && !entry.pasted &&
+            !vocabAutoTried[cardId + "|" + entry.zh + "|" + lang];
+        });
+        if (!pending.length) return;
+        pending.forEach(function (entry) {
+          vocabAutoTried[cardId + "|" + entry.zh + "|" + lang] = 1;
+        });
+        Promise.all(pending.map(function (entry) {
+          return translateText(entry.zh, "zh-TW", GT_LANG[lang])
+            .then(function (res) { return applyVocabTranslation(entry.zh, res.text); })
+            .catch(function () { return false; });
+        })).then(function (results) {
+          if (!results.some(Boolean)) return;
+          if (!vocabOverlay.classList.contains("open")) return;
+          if (vocabState.myId !== cardId || state.lang !== lang) return;
+          /* Don't yank the field away while the learner is typing. */
+          var active = document.activeElement;
+          if (active && active.hasAttribute && active.hasAttribute("data-vocab-paste-input")) return;
+          rerenderVocabKeepScroll();
+        });
+      }
+      vocabOverlay.addEventListener("input", function (e) {
+        var input = e.target.closest ? e.target.closest("[data-vocab-paste-input]") : null;
+        if (input) saveVocabPaste(input.dataset.vocabPasteInput, false);
+      });
+      vocabOverlay.addEventListener("keydown", function (e) {
+        var input = e.target.closest ? e.target.closest("[data-vocab-paste-input]") : null;
+        if (input && e.key === "Enter") {
+          e.preventDefault();
+          saveVocabPaste(input.dataset.vocabPasteInput, true);
+        }
+      });
+
+      /* ---------- stroke-order practice (Hanzi Writer) ---------- */
+      var strokeOverlay = document.getElementById("stroke-overlay");
+      var strokeState = { seq: "", idx: 0, context: "", py: "", mode: "animate",
+                          writer: null, totalStrokes: 0, doneStrokes: 0, mistakes: 0,
+                          failed: false, token: 0, size: 0 };
+      var charDataCache = {};
+
+      function strokeChar() { return Array.from(strokeState.seq)[strokeState.idx] || ""; }
+      function fmt(template, map) {
+        return template.replace(/\{(\w+)\}/g, function (_, k) { return map[k]; });
+      }
+      function setStrokeStatus(text, done) {
+        var el = document.getElementById("stroke-status");
+        el.textContent = text;
+        el.classList.toggle("done", !!done);
+      }
+      function updateStrokeChrome() {
+        var ui = UI[state.lang];
+        var ch = strokeChar();
+        document.getElementById("stroke-title-sub").textContent = "· " + ui.stroke;
+        /* Context phrase with the current character highlighted, plus its pinyin. */
+        var seen = -1;
+        var ctxHtml = Array.from(strokeState.context).map(function (c) {
+          if (!isHan(c)) return esc(c);
+          seen += 1;
+          return seen === strokeState.idx ? '<span class="cur">' + esc(c) + "</span>" : esc(c);
+        }).join("");
+        document.getElementById("stroke-context").innerHTML =
+          '<span class="ctx-zh" lang="zh-Hant">' + ctxHtml + "</span>" +
+          (strokeState.py ? " · " + esc(strokeState.py) : "");
+        document.getElementById("mode-animate").textContent = "動畫 · " + ui.watch;
+        document.getElementById("mode-quiz").textContent = "描寫 · " + ui.trace;
+        document.querySelectorAll("[data-stroke-mode]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.strokeMode === strokeState.mode));
+        });
+        document.getElementById("stroke-close").setAttribute("aria-label", "關閉 · " + ui.close);
+        document.getElementById("stroke-speak").innerHTML = SPEAKER + "中文";
+        document.getElementById("stroke-speak").setAttribute("aria-label", "朗讀中文：" + ch);
+        document.getElementById("stroke-restart").innerHTML =
+          PEN + (strokeState.mode === "quiz" ? "重練 · " + esc(ui.retry) : "重播 · " + esc(ui.replay));
+        var nextBtn = document.getElementById("stroke-next");
+        nextBtn.textContent = "下一個字 · " + ui.nextChar;
+        nextBtn.disabled = strokeState.idx >= Array.from(strokeState.seq).length - 1;
+        document.getElementById("stat-char").textContent =
+          fmt(ui.charOf, { a: strokeState.idx + 1, b: Array.from(strokeState.seq).length });
+        document.getElementById("stat-strokes").innerHTML = strokeState.totalStrokes
+          ? "<strong>" + (strokeState.mode === "quiz" ? strokeState.doneStrokes + " / " : "") +
+            strokeState.totalStrokes + "</strong> " + esc(ui.strokes)
+          : "— " + esc(ui.strokes);
+        var mistakesEl = document.getElementById("stat-mistakes");
+        mistakesEl.style.display = strokeState.mode === "quiz" ? "" : "none";
+        mistakesEl.innerHTML = esc(ui.mistakes) + " <strong>" + strokeState.mistakes + "</strong>";
+      }
+      function strokeLoadFail(token) {
+        if (token !== strokeState.token) return;
+        strokeState.failed = true;
+        document.getElementById("hw-target").innerHTML = "";
+        var fb = document.getElementById("hw-fallback");
+        fb.textContent = strokeChar();
+        fb.classList.add("show");
+        setStrokeStatus(UI[state.lang].loadFail, false);
+        updateStrokeChrome();
+      }
+      function startStroke() {
+        var ui = UI[state.lang];
+        var ch = strokeChar();
+        if (!ch) return;
+        strokeState.token += 1;
+        var token = strokeState.token;
+        strokeState.mistakes = 0;
+        strokeState.doneStrokes = 0;
+        strokeState.totalStrokes = 0;
+        strokeState.failed = false;
+        if (strokeState.writer && strokeState.writer.cancelQuiz) {
+          try { strokeState.writer.cancelQuiz(); } catch (err) {}
+        }
+        strokeState.writer = null;
+        document.getElementById("hw-fallback").classList.remove("show");
+        document.getElementById("hw-target").innerHTML = "";
+        updateStrokeChrome();
+        if (typeof window.HanziWriter === "undefined") { strokeLoadFail(token); return; }
+        setStrokeStatus(ui.loading, false);
+        var stage = document.getElementById("hw-stage");
+        var size = Math.round(stage.clientWidth) || 320;
+        strokeState.size = size;
+        var cs = getComputedStyle(document.documentElement);
+        function cssVar(name, fallback) {
+          var v = cs.getPropertyValue(name).trim();
+          return v || fallback;
+        }
+        var writer;
+        try {
+          writer = window.HanziWriter.create("hw-target", ch, {
+            width: size, height: size, padding: Math.round(size * 0.045),
+            showOutline: true, showCharacter: false,
+            strokeColor: cssVar("--ink", "#16211c"),
+            radicalColor: cssVar("--teal", "#0d6e5f"),
+            outlineColor: cssVar("--muted", "#5b6b63"),
+            highlightColor: cssVar("--amber", "#b45309"),
+            drawingColor: cssVar("--teal", "#0d6e5f"),
+            drawingWidth: Math.max(16, Math.round(size * 0.065)),
+            strokeAnimationSpeed: 1.1, delayBetweenStrokes: 320,
+            charDataLoader: function (char, onLoad, onError) {
+              if (charDataCache[char]) {
+                strokeState.totalStrokes = charDataCache[char].strokes.length;
+                onLoad(charDataCache[char]);
+                if (token === strokeState.token) updateStrokeChrome();
+                return;
+              }
+              fetch("https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/" +
+                    encodeURIComponent(char) + ".json")
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(function (data) {
+                  charDataCache[char] = data;
+                  if (token === strokeState.token) {
+                    strokeState.totalStrokes = data.strokes.length;
+                    updateStrokeChrome();
+                  }
+                  onLoad(data);
+                })
+                .catch(function (err) { onError(err); });
+            },
+            onLoadCharDataError: function () { strokeLoadFail(token); }
+          });
+        } catch (err) {
+          strokeLoadFail(token);
+          return;
+        }
+        strokeState.writer = writer;
+        if (strokeState.mode === "animate") {
+          setStrokeStatus(ui.watchHint, false);
+          writer.animateCharacter({
+            onComplete: function () {
+              if (token === strokeState.token && !strokeState.failed) {
+                setStrokeStatus(ui.watchHint, false);
+              }
+            }
+          });
+        } else {
+          setStrokeStatus(ui.traceHint, false);
+          writer.quiz({
+            showHintAfterMisses: 3,
+            highlightOnComplete: true,
+            leniency: 1.15,
+            onMistake: function (data) {
+              if (token !== strokeState.token) return;
+              strokeState.mistakes = data.totalMistakes;
+              updateStrokeChrome();
+              if (data.mistakesOnStroke >= 3) setStrokeStatus(ui.hintShown, false);
+            },
+            onCorrectStroke: function (data) {
+              if (token !== strokeState.token) return;
+              strokeState.doneStrokes = data.strokeNum + 1;
+              strokeState.mistakes = data.totalMistakes;
+              updateStrokeChrome();
+              setStrokeStatus(ui.traceHint, false);
+            },
+            onComplete: function (data) {
+              if (token !== strokeState.token) return;
+              strokeState.doneStrokes = strokeState.totalStrokes;
+              strokeState.mistakes = data.totalMistakes;
+              updateStrokeChrome();
+              setStrokeStatus(fmt(ui.completeMistakes, { n: data.totalMistakes }), true);
+            }
+          });
+        }
+      }
+      function openStroke(seq, idx, context, py, options) {
+        if (!seq) return;
+        /* Remember the card-list position this panel was opened from,
+           so 返回上一頁 inside the panel returns exactly there. */
+        if (!(options && options.skipHistory)) pushHistory();
+        strokeState.seq = seq;
+        strokeState.idx = Math.min(Math.max(idx, 0), Array.from(seq).length - 1);
+        strokeState.context = context || seq;
+        strokeState.py = py || "";
+        strokeState.mode = (options && options.mode) || "animate";
+        strokeOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        startStroke();
+        updateNav();
+        document.getElementById("stroke-close").focus();
+      }
+      function closeStroke(options) {
+        var wasOpen = strokeOverlay.classList.contains("open");
+        strokeState.token += 1;
+        if (strokeState.writer && strokeState.writer.cancelQuiz) {
+          try { strokeState.writer.cancelQuiz(); } catch (err) {}
+        }
+        strokeState.writer = null;
+        strokeOverlay.classList.remove("open");
+        if (!isVocabOpen()) document.body.style.overflow = "";
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        /* Closing with ✕ / backdrop / Esc already returns to the list
+           underneath, so consume that history step instead of leaving
+           a 返回上一頁 tap that appears to do nothing. Back/Home pass
+           skipHistoryPop because they manage the stack themselves. */
+        if (wasOpen && !(options && options.skipHistoryPop)) {
+          var top = navHistory[navHistory.length - 1];
+          if (top && !top.panel && top.filter === state.filter && top.query === state.query) {
+            navHistory.pop();
+          }
+        }
+        updateNav();
+      }
+      document.getElementById("stroke-close").addEventListener("click", closeStroke);
+      strokeOverlay.addEventListener("click", function (e) {
+        if (e.target === strokeOverlay) closeStroke();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (strokeOverlay.classList.contains("open")) closeStroke();
+        else if (vocabOverlay.classList.contains("open")) closeVocab();
+      });
+      document.querySelectorAll("[data-stroke-mode]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (strokeState.mode === b.dataset.strokeMode) return;
+          strokeState.mode = b.dataset.strokeMode;
+          startStroke();
+        });
+      });
+      document.getElementById("stroke-restart").addEventListener("click", startStroke);
+      document.getElementById("stroke-next").addEventListener("click", function () {
+        if (strokeState.idx < Array.from(strokeState.seq).length - 1) {
+          strokeState.idx += 1;
+          startStroke();
+        }
+      });
+      document.getElementById("stroke-speak").addEventListener("click", function () {
+        speak(strokeChar(), 0.7, this, "zh");
+      });
+      var strokeResizeTimer = null;
+      window.addEventListener("resize", function () {
+        if (!strokeOverlay.classList.contains("open")) return;
+        if (strokeResizeTimer) clearTimeout(strokeResizeTimer);
+        strokeResizeTimer = setTimeout(function () {
+          var size = Math.round(document.getElementById("hw-stage").clientWidth) || 0;
+          if (size && Math.abs(size - strokeState.size) > 40) startStroke();
+        }, 250);
+      });
+
+
+      /* ---------- in-page auto-translation ----------
+         Google Translate's public endpoint first (accurate, auto-detects
+         any source language, CORS-enabled); MyMemory as a second free
+         provider when Google is unreachable or rate-limited. Both are
+         plain browser fetches, so the learner never leaves this page.
+         The manual Google Translate paste-back stays as last resort. */
+      function fetchJson(url, ms) {
+        var controller = (typeof AbortController === "function") ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, ms || 12000) : null;
+        return fetch(url, controller ? { signal: controller.signal } : undefined)
+          .then(function (r) {
+            if (timer) clearTimeout(timer);
+            if (!r.ok) throw new Error("http-" + r.status);
+            return r.json();
+          })
+          .catch(function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+      }
+      function chunkText(text, max) {
+        var parts = String(text).match(/[^。！？.!?\n]+[。！？.!?]*\s*/g) || [String(text)];
+        var chunks = [];
+        var cur = "";
+        parts.forEach(function (part) {
+          while (part.length > max) {
+            if (cur) { chunks.push(cur); cur = ""; }
+            chunks.push(part.slice(0, max));
+            part = part.slice(max);
+          }
+          if (cur && (cur + part).length > max) { chunks.push(cur); cur = part; }
+          else cur += part;
+        });
+        if (cur.trim()) chunks.push(cur);
+        return chunks.length ? chunks : [String(text)];
+      }
+      function joinChunks(pieces, tgt) {
+        return pieces.join(tgt === "zh-TW" ? "" : " ").replace(/\s+/g, " ").trim();
+      }
+      function translateChunks(text, max, tgt, one) {
+        var chunks = chunkText(text, max);
+        var detected = null;
+        var chain = Promise.resolve([]);
+        chunks.forEach(function (chunk) {
+          chain = chain.then(function (pieces) {
+            return one(chunk).then(function (res) {
+              if (res.detected) detected = res.detected;
+              pieces.push(res.text);
+              return pieces;
+            });
+          });
+        });
+        return chain.then(function (pieces) {
+          return { text: joinChunks(pieces, tgt), detected: detected };
+        });
+      }
+      function translateViaGoogle(text, src, tgt) {
+        return translateChunks(text, 1200, tgt, function (chunk) {
+          var url = "https://translate.googleapis.com/translate_a/single?client=gtx" +
+            "&sl=" + encodeURIComponent(src) + "&tl=" + encodeURIComponent(tgt) +
+            "&dt=t&q=" + encodeURIComponent(chunk);
+          return fetchJson(url).then(function (data) {
+            var segments = (data && data[0]) || [];
+            var out = segments.map(function (seg) { return (seg && seg[0]) || ""; }).join("");
+            if (!out.trim()) throw new Error("empty-translation");
+            return { text: out.trim(), detected: (data && data[2]) || null };
+          });
+        });
+      }
+      /* MyMemory has no auto-detect, so guess the source from script and
+         common words of the languages this page serves. */
+      function guessSourceLang(text) {
+        var t = " " + String(text).toLowerCase() + " ";
+        if (/[\u3040-\u30ff]/.test(t)) return "ja";
+        if (/[\uac00-\ud7a3]/.test(t)) return "ko";
+        if (/[\u0e00-\u0e7f]/.test(t)) return "th";
+        if (/[\u0400-\u04ff]/.test(t)) return "ru";
+        if (/[\u0600-\u06ff]/.test(t)) return "ar";
+        if (/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/.test(t)) return "vi";
+        var fil = [" ang ", " ng ", " sa ", " hindi ", " paki", " salamat", " magkano", " saan ", " kailan ", " bakit ", " oo ", " wala "];
+        var idn = [" yang ", " dan ", " tidak ", " tolong ", " berapa ", " dimana ", " kapan ", " mengapa ", " sudah ", " belum ", " terima kasih"];
+        var score = function (words) {
+          return words.reduce(function (n, w) { return n + (t.indexOf(w) !== -1 ? 1 : 0); }, 0);
+        };
+        if (score(fil) > score(idn) && score(fil) > 0) return "tl";
+        if (score(idn) > 0) return "id";
+        return "en";
+      }
+      function translateViaMyMemory(text, src, tgt) {
+        var from = src === "auto" ? guessSourceLang(text) : src;
+        return translateChunks(text, 400, tgt, function (chunk) {
+          var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(chunk) +
+            "&langpair=" + encodeURIComponent(from + "|" + tgt);
+          return fetchJson(url).then(function (data) {
+            var out = data && data.responseData && data.responseData.translatedText;
+            var status = String((data && data.responseStatus) || "");
+            if (!out || status !== "200" || /MYMEMORY WARNING|INVALID|QUERY LENGTH LIMIT/i.test(out)) {
+              var err = new Error("mymemory-" + (status || "empty"));
+              if (status === "429" || /USED ALL|QUOTA/i.test(String(out || "") + String((data && data.responseDetails) || ""))) {
+                err.quota = true;
+              }
+              throw err;
+            }
+            return { text: String(out).trim(), detected: from };
+          });
+        });
+      }
+      function translateText(text, src, tgt) {
+        return translateViaGoogle(text, src, tgt).catch(function () {
+          return translateViaMyMemory(text, src, tgt);
+        }).then(function (res) {
+          if (!res.text) throw new Error("empty-translation");
+          return res;
+        });
+      }
+      function mapDetectedLang(code) {
+        if (!code) return null;
+        code = String(code).toLowerCase();
+        if (code === "tl" || code === "fil") return "fil";
+        if (code === "vi" || code === "id" || code === "en") return code;
+        if (code.indexOf("zh") === 0) return "zh";
+        return null;
+      }
+
+      /* ---------- learn my own sentence ----------
+         Type a sentence in any language and tap 自動翻譯並做成學習卡: it is
+         translated in-page (see translateText above) and turned into a
+         study card with generated pinyin, TTS, tap-a-character stroke
+         practice, and key-word vocabulary learning. Chinese input
+         translates zh-TW -> selected explanation language; non-Chinese
+         input auto-detects -> zh-TW and the Chinese result becomes the
+         card's large text, with the learner's sentence as explanation.
+         The result field stays editable (edit + 做成學習卡 updates the
+         card; language switch offers 重新翻譯), and the Google Translate
+         paste-back flow remains as a collapsed fallback. Cards live in
+         memory only for this session. The section shows on the home
+         page (below the scenario directory, no search); 返回主畫面
+         returns to it. */
+      var MY_UI = {
+        en: { title: "Learn my own sentence",
+              step1: "Paste the sentence you want to learn",
+              step2: "Translate it in Google Translate",
+              step3: "Paste the translation back to make a study card",
+              inputLabel: "Sentence I want to learn",
+              inputPh: "Paste or type a Chinese sentence \u2014 or your own language, to translate into Chinese\u2026",
+              openGt: "Go to Google Translate",
+              newTab: "Opens in a new tab \u2014 this page stays open",
+              returnHint: "After copying the translation in Google Translate, close that tab or switch back to this page, then paste it into the translation field \u2014 this page, your sentence, and your cards stay right here.",
+              gtToast: "Sentence copied: translate it there, copy the result, then switch back to this tab and paste it.",
+              gtToastNoCopy: "Translate it there, copy the result, then switch back to this tab and paste it.",
+              welcomeBack: "Welcome back! Tap Paste (or long-press the field) to put the translation in the translation field.",
+              offline: "You\u2019re offline \u2014 Google Translate needs an internet connection.",
+              transLabel: "Paste the translation",
+              transPh: "Copy the translation from Google Translate and paste it here\u2026",
+              make: "Make a study card", paste: "Paste", clear: "Clear",
+              sessionNote: "My sentences stay only while this page is open; reopening the page clears them.",
+              myList: "My sentences", del: "Delete",
+              needSentence: "Please paste the sentence you want to learn first.",
+              needChinese: "A Chinese sentence is needed: paste the Chinese result from Google Translate.",
+              needZhSentence: "Translation received \u2014 now paste the Chinese sentence into the sentence field.",
+              needZhResult: "Paste the Chinese result from Google Translate into the translation field.",
+              created: "Your study card is ready in \u201cMy sentences\u201d below.",
+              deleted: "Card deleted.",
+              pasteFail: "Couldn't paste automatically \u2014 long-press the field and choose Paste.",
+              auto: "Auto-detect", dir: "Direction" },
+        vi: { title: "Học câu của riêng tôi",
+              step1: "Dán câu bạn muốn học",
+              step2: "Dịch bằng Google Dịch",
+              step3: "Dán bản dịch trở lại để tạo thẻ học",
+              inputLabel: "Câu tôi muốn học",
+              inputPh: "Dán hoặc nhập câu tiếng Trung \u2014 hoặc ngôn ngữ của bạn để dịch sang tiếng Trung\u2026",
+              openGt: "Đi tới Google Dịch",
+              newTab: "Mở trong tab mới \u2014 trang này vẫn được giữ",
+              returnHint: "Sau khi sao chép bản dịch trong Google Dịch, hãy đóng tab đó hoặc quay lại trang này, rồi dán vào ô bản dịch \u2014 trang này, câu bạn nhập và thẻ của bạn vẫn được giữ nguyên.",
+              gtToast: "Đã sao chép câu: dịch ở đó, sao chép kết quả, rồi quay lại tab này và dán vào.",
+              gtToastNoCopy: "Dịch ở đó, sao chép kết quả, rồi quay lại tab này và dán vào.",
+              welcomeBack: "Chào mừng bạn trở lại! Chạm Dán (hoặc nhấn giữ ô) để đưa bản dịch vào ô bản dịch.",
+              offline: "Bạn đang ngoại tuyến \u2014 Google Dịch cần kết nối internet.",
+              transLabel: "Dán bản dịch",
+              transPh: "Sao chép bản dịch từ Google Dịch rồi dán vào đây\u2026",
+              make: "Tạo thẻ học", paste: "Dán", clear: "Xóa",
+              sessionNote: "Câu của tôi chỉ được giữ trong lần mở trang này; mở lại trang sẽ xóa hết.",
+              myList: "Câu của tôi", del: "Xóa",
+              needSentence: "Vui lòng dán câu bạn muốn học trước.",
+              needChinese: "Cần có câu tiếng Trung: hãy dán kết quả tiếng Trung từ Google Dịch.",
+              needZhSentence: "Đã có bản dịch \u2014 giờ hãy dán câu tiếng Trung vào ô câu.",
+              needZhResult: "Hãy dán kết quả tiếng Trung từ Google Dịch vào ô bản dịch.",
+              created: "Thẻ học đã sẵn sàng ở mục \u201cCâu của tôi\u201d bên dưới.",
+              deleted: "Đã xóa thẻ.",
+              pasteFail: "Không thể dán tự động \u2014 hãy nhấn giữ ô và chọn Dán.",
+              auto: "Tự động nhận diện", dir: "Hướng dịch" },
+        id: { title: "Belajar kalimat saya sendiri",
+              step1: "Tempel kalimat yang ingin dipelajari",
+              step2: "Terjemahkan di Google Terjemahan",
+              step3: "Tempel kembali terjemahannya untuk membuat kartu belajar",
+              inputLabel: "Kalimat yang ingin saya pelajari",
+              inputPh: "Tempel atau ketik kalimat Mandarin \u2014 atau bahasa Anda untuk diterjemahkan ke Mandarin\u2026",
+              openGt: "Ke Google Terjemahan",
+              newTab: "Terbuka di tab baru \u2014 halaman ini tetap terbuka",
+              returnHint: "Setelah menyalin terjemahan di Google Terjemahan, tutup tab itu atau kembali ke halaman ini, lalu tempel ke kolom terjemahan \u2014 halaman ini, kalimat Anda, dan kartu Anda tetap tersimpan di sini.",
+              gtToast: "Kalimat disalin: terjemahkan di sana, salin hasilnya, lalu kembali ke tab ini dan tempel.",
+              gtToastNoCopy: "Terjemahkan di sana, salin hasilnya, lalu kembali ke tab ini dan tempel.",
+              welcomeBack: "Selamat datang kembali! Ketuk Tempel (atau tekan lama kolomnya) untuk memasukkan terjemahan ke kolom terjemahan.",
+              offline: "Anda sedang offline \u2014 Google Terjemahan memerlukan koneksi internet.",
+              transLabel: "Tempel terjemahannya",
+              transPh: "Salin terjemahan dari Google Terjemahan lalu tempel di sini\u2026",
+              make: "Buat kartu belajar", paste: "Tempel", clear: "Hapus",
+              sessionNote: "Kalimat saya hanya tersimpan selama halaman ini terbuka; membuka ulang halaman akan menghapusnya.",
+              myList: "Kalimat saya", del: "Hapus",
+              needSentence: "Tempel dulu kalimat yang ingin Anda pelajari.",
+              needChinese: "Perlu kalimat Mandarin: tempel hasil bahasa Mandarin dari Google Terjemahan.",
+              needZhSentence: "Terjemahan sudah masuk \u2014 sekarang tempel kalimat Mandarin ke kolom kalimat.",
+              needZhResult: "Tempel hasil bahasa Mandarin dari Google Terjemahan ke kolom terjemahan.",
+              created: "Kartu belajar Anda siap di \u201cKalimat saya\u201d di bawah.",
+              deleted: "Kartu dihapus.",
+              pasteFail: "Tidak bisa menempel otomatis \u2014 tekan lama kolomnya lalu pilih Tempel.",
+              auto: "Deteksi otomatis", dir: "Arah terjemahan" },
+        fil: { title: "Matuto ng sarili kong pangungusap",
+              step1: "I-paste ang pangungusap na gusto mong matutunan",
+              step2: "Isalin ito sa Google Translate",
+              step3: "I-paste pabalik ang salin para gumawa ng study card",
+              inputLabel: "Pangungusap na gusto kong matutunan",
+              inputPh: "I-paste o i-type ang pangungusap na Tsino \u2014 o ang wika mo para isalin sa Tsino\u2026",
+              openGt: "Pumunta sa Google Translate",
+              newTab: "Magbubukas sa bagong tab \u2014 mananatiling bukas ang pahinang ito",
+              returnHint: "Pagkatapos kopyahin ang salin sa Google Translate, isara ang tab na iyon o bumalik sa pahinang ito, pagkatapos i-paste sa field ng salin \u2014 mananatili rito ang pahinang ito, ang pangungusap mo, at ang mga card mo.",
+              gtToast: "Nakopya ang pangungusap: isalin doon, kopyahin ang resulta, pagkatapos bumalik sa tab na ito at i-paste.",
+              gtToastNoCopy: "Isalin doon, kopyahin ang resulta, pagkatapos bumalik sa tab na ito at i-paste.",
+              welcomeBack: "Maligayang pagbabalik! I-tap ang I-paste (o i-long press ang field) para ilagay ang salin sa field ng salin.",
+              offline: "Offline ka \u2014 kailangan ng internet connection ang Google Translate.",
+              transLabel: "I-paste ang salin",
+              transPh: "Kopyahin ang salin mula sa Google Translate at i-paste dito\u2026",
+              make: "Gumawa ng study card", paste: "I-paste", clear: "Burahin",
+              sessionNote: "Mananatili lang ang mga pangungusap ko habang bukas ang pahinang ito; mabubura ang mga ito kapag muling binuksan.",
+              myList: "Mga pangungusap ko", del: "Burahin",
+              needSentence: "I-paste muna ang pangungusap na gusto mong matutunan.",
+              needChinese: "Kailangan ng pangungusap na Tsino: i-paste ang resultang Tsino mula sa Google Translate.",
+              needZhSentence: "Nakuha na ang salin \u2014 i-paste na ngayon ang pangungusap na Tsino sa field ng pangungusap.",
+              needZhResult: "I-paste ang resultang Tsino mula sa Google Translate sa field ng salin.",
+              created: "Handa na ang study card mo sa \u201cMga pangungusap ko\u201d sa ibaba.",
+              deleted: "Nabura na ang card.",
+              pasteFail: "Hindi awtomatikong ma-paste \u2014 i-long press ang field at piliin ang Paste.",
+              auto: "Awtomatikong tukuyin", dir: "Direksyon ng salin" }
+      };
+      /* Labels for the in-page auto-translate flow, per language. */
+      var MY_AUTO_UI = {
+        en: { intro: "Type a sentence in any language and tap once \u2014 it is translated right here and made into a study card.",
+              inputLabel: "Sentence in any language",
+              inputPh: "Chinese, English, Filipino, Vietnamese, Indonesian \u2014 any language\u2026",
+              autoMake: "Auto-translate & make a card", translating: "Translating\u2026",
+              resultLabel: "Translation (editable)",
+              resultPh: "The translation appears here; you can edit it or paste your own\u2026",
+              retranslate: "Re-translate",
+              fallback: "If auto-translation fails: use Google Translate and paste back",
+              transFail: "Auto-translation failed. Check your connection, or use Google Translate below and paste the result back.",
+              quota: "The free auto-translation limit for today was reached. Use Google Translate below and paste the result back.",
+              offline: "You\u2019re offline \u2014 auto-translation needs an internet connection.",
+              updated: "Card updated in \u201cMy sentences\u201d below." },
+        vi: { intro: "Nhập câu bằng bất kỳ ngôn ngữ nào và chạm một lần \u2014 câu sẽ được dịch ngay tại đây và tạo thành thẻ học.",
+              inputLabel: "Câu bằng bất kỳ ngôn ngữ nào",
+              inputPh: "Tiếng Trung, tiếng Việt, tiếng Anh, Filipino, tiếng Indonesia \u2014 ngôn ngữ nào cũng được\u2026",
+              autoMake: "Dịch tự động & tạo thẻ", translating: "Đang dịch\u2026",
+              resultLabel: "Bản dịch (có thể sửa)",
+              resultPh: "Bản dịch sẽ hiện ở đây; bạn có thể sửa hoặc tự dán bản dịch\u2026",
+              retranslate: "Dịch lại",
+              fallback: "Nếu dịch tự động thất bại: dùng Google Dịch rồi dán lại",
+              transFail: "Dịch tự động thất bại. Kiểm tra kết nối, hoặc dùng Google Dịch bên dưới rồi dán kết quả lại.",
+              quota: "Đã đạt giới hạn dịch tự động miễn phí hôm nay. Hãy dùng Google Dịch bên dưới rồi dán kết quả lại.",
+              offline: "Bạn đang ngoại tuyến \u2014 dịch tự động cần kết nối internet.",
+              updated: "Đã cập nhật thẻ ở mục \u201cCâu của tôi\u201d bên dưới." },
+        id: { intro: "Ketik kalimat dalam bahasa apa pun dan ketuk sekali \u2014 kalimat diterjemahkan di sini dan dibuat menjadi kartu belajar.",
+              inputLabel: "Kalimat dalam bahasa apa pun",
+              inputPh: "Mandarin, Indonesia, Inggris, Filipino, Vietnam \u2014 bahasa apa pun\u2026",
+              autoMake: "Terjemahkan otomatis & buat kartu", translating: "Menerjemahkan\u2026",
+              resultLabel: "Terjemahan (bisa diubah)",
+              resultPh: "Terjemahan muncul di sini; Anda bisa mengubahnya atau menempel terjemahan sendiri\u2026",
+              retranslate: "Terjemahkan ulang",
+              fallback: "Jika terjemahan otomatis gagal: gunakan Google Terjemahan lalu tempel kembali",
+              transFail: "Terjemahan otomatis gagal. Periksa koneksi, atau gunakan Google Terjemahan di bawah lalu tempel hasilnya.",
+              quota: "Batas terjemahan otomatis gratis hari ini sudah tercapai. Gunakan Google Terjemahan di bawah lalu tempel hasilnya.",
+              offline: "Anda sedang offline \u2014 terjemahan otomatis memerlukan koneksi internet.",
+              updated: "Kartu diperbarui di \u201cKalimat saya\u201d di bawah." },
+        fil: { intro: "Mag-type ng pangungusap sa anumang wika at i-tap nang isang beses \u2014 isasalin ito dito at gagawing study card.",
+              inputLabel: "Pangungusap sa anumang wika",
+              inputPh: "Tsino, Filipino, Ingles, Vietnamese, Indonesian \u2014 anumang wika\u2026",
+              autoMake: "Awtomatikong isalin & gumawa ng card", translating: "Isinasalin\u2026",
+              resultLabel: "Salin (maaaring baguhin)",
+              resultPh: "Lalabas dito ang salin; maaari mo itong baguhin o mag-paste ng sarili mong salin\u2026",
+              retranslate: "Isalin ulit",
+              fallback: "Kung mabigo ang awtomatikong salin: gamitin ang Google Translate at i-paste pabalik",
+              transFail: "Nabigo ang awtomatikong salin. Suriin ang koneksyon, o gamitin ang Google Translate sa ibaba at i-paste pabalik ang resulta.",
+              quota: "Naabot na ang libreng limit ng awtomatikong salin ngayong araw. Gamitin ang Google Translate sa ibaba at i-paste pabalik ang resulta.",
+              offline: "Offline ka \u2014 kailangan ng internet connection ang awtomatikong salin.",
+              updated: "Na-update ang card sa \u201cMga pangungusap ko\u201d sa ibaba." }
+      };
+      /* Google Translate language codes; Filipino is "tl" there. */
+      var GT_LANG = { en: "en", vi: "vi", id: "id", fil: "tl" };
+      var LANG_NAME = { en: "English", vi: "Tiếng Việt", id: "Bahasa Indonesia", fil: "Filipino" };
+      var myCards = [];
+      var myCardSeq = 0;
+      var mySectionEl = document.getElementById("my-sentence");
+      var myInputEl = document.getElementById("my-input");
+      var myTransEl = document.getElementById("my-translation");
+      var myStatusEl = document.getElementById("my-status");
+      var myListEl = document.getElementById("my-list");
+      var myCardsEl = document.getElementById("my-cards");
+      var myReturnHintEl = document.getElementById("my-return-hint");
+      var myOfflineEl = document.getElementById("my-offline-note");
+      var gtAwaitingReturn = false;
+      var gtLeftPage = false;
+      var gtOpenedAt = 0;
+      var gtHighlightTimer = null;
+      var myAutoBtn = document.getElementById("my-auto");
+      var myAutoTextEl = document.getElementById("my-auto-text");
+      var myRetranslateBtn = document.getElementById("my-retranslate");
+      var myFallbackEl = document.getElementById("my-fallback");
+      var myAutoBusy = false;
+      var myLastCardId = null;   /* card built from the current fields */
+      var myLastInput = "";      /* sentence that card was built from */
+      var myLastResultLang = null;
+      var myDetectedCardLang = null; /* explanation lang of a foreign input */
+
+      function hasHan(text) { return Array.from(String(text)).some(isHan); }
+      function mySetStatus(zh, localized, isError) {
+        myStatusEl.textContent = zh + " · " + localized;
+        myStatusEl.classList.toggle("error", !!isError);
+      }
+      /* Every make/paste outcome also pops a toast: the inline status can
+         sit below the fold or behind the phone keyboard, which made a
+         rejected tap look like the button did nothing at all. */
+      function myFeedback(zh, localized, isError) {
+        mySetStatus(zh, localized, isError);
+        showToast(zh + " · " + localized, isError ? 6500 : 4500);
+      }
+      var myHighlightTimer = null;
+      function highlightField(el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("my-highlight");
+        if (myHighlightTimer) clearTimeout(myHighlightTimer);
+        myHighlightTimer = setTimeout(function () {
+          el.classList.remove("my-highlight");
+        }, 2600);
+      }
+      function updateGtLink() {
+        var mui = MY_UI[state.lang];
+        var text = myInputEl.value.trim();
+        var reverse = !!text && !hasHan(text);
+        var sl = reverse ? "auto" : "zh-TW";
+        var tl = reverse ? "zh-TW" : GT_LANG[state.lang];
+        var gtHref = "https://translate.google.com/?sl=" + sl + "&tl=" + tl +
+          (text ? "&text=" + encodeURIComponent(text) : "") + "&op=translate";
+        document.querySelectorAll(".gt-link").forEach(function (a) { a.href = gtHref; });
+        document.getElementById("my-direction").textContent = text
+          ? "翻譯方向 · " + mui.dir + "：" +
+            (reverse ? mui.auto + " → 中文 (zh-TW)" : "中文 (zh-TW) → " + LANG_NAME[state.lang])
+          : "中文句子翻成" + LANG_NAME[state.lang] + "說明；其他語言自動翻成中文 · " +
+            mui.auto + " → 中文 / 中文 → " + LANG_NAME[state.lang];
+      }
+      function makePinyin(zh) {
+        try {
+          if (window.pinyinPro && typeof window.pinyinPro.pinyin === "function") {
+            var py = window.pinyinPro.pinyin(zh, { toneType: "symbol" });
+            py = String(py).replace(/\s+([，。！？、；：,.!?;:])/g, "$1").replace(/\s+/g, " ").trim();
+            return py.charAt(0).toUpperCase() + py.slice(1);
+          }
+        } catch (err) { /* CDN blocked or failed: card simply has no pinyin. */ }
+        return "";
+      }
+      function renderMyCards() {
+        var ui = UI[state.lang];
+        var mui = MY_UI[state.lang];
+        var vui = VOCAB_UI[state.lang];
+        myListEl.hidden = myCards.length === 0;
+        document.getElementById("my-list-sub").textContent =
+          mui.myList + " · " + myCards.length;
+        myCardsEl.innerHTML = myCards.map(function (card) {
+          /* Always re-segment with the current dictionary, so cards made
+             earlier in this session pick up segmentation fixes too. */
+          card.keyWords = extractKeyWords(card.zh);
+          var chips = card.keyWords.map(function (w) {
+            return '<button type="button" class="kw-chip" data-my-vocab-open="' + card.id +
+              '" data-focus="' + esc(w) + '" aria-label="學習新詞彙：' + esc(w) + " · " + esc(vui.learn) + '">' +
+              esc(w) + "</button>";
+          }).join("");
+          return '<article class="card" data-my-speak="' + esc(card.zh) + '" tabindex="0" role="button" aria-label="' + esc(card.zh) + '">' +
+            '<div class="card-top"><span class="chip" style="background:var(--s1-bg);color:var(--s1)">我的句子 · ' + esc(mui.myList) + '</span>' +
+            '<button type="button" class="my-delete-btn" data-my-delete="' + card.id + '" aria-label="刪除 · ' + esc(mui.del) + '">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>' +
+            "刪除 · " + esc(mui.del) + "</button></div>" +
+            '<p class="zh" lang="zh-Hant">' + charButtons(card.zh, card.zh, card.py) + "</p>" +
+            (card.py ? '<p class="pinyin">' + esc(card.py) + "</p>" : "") +
+            (card.trans ? '<p class="trans">' + esc(card.trans) + "</p>" : "") +
+            (chips ? '<div class="kw-row"><span class="kw-label">學詞彙 · ' + esc(vui.learn) + "</span>" + chips + "</div>" : "") +
+            '<div class="card-actions">' +
+              '<button type="button" class="speak-btn primary" data-my-rate="0.95" aria-label="朗讀中文">' + SPEAKER + "中文</button>" +
+              '<button type="button" class="speak-btn" data-my-rate="0.55" aria-label="慢速朗讀中文">' + SNAIL + "慢速 · " + esc(ui.slow) + "</button>" +
+              (card.trans ? '<button type="button" class="speak-btn" data-my-trans="' + esc(card.trans) + '" data-langkey="' + card.lang + '" aria-label="' + esc(ui.listen) + " (" + card.lang.toUpperCase() + ')">' + SPEAKER + card.lang.toUpperCase() + "</button>" : "") +
+              '<button type="button" class="speak-btn stroke-open" data-seq="' + esc(hanSeq(card.zh)) + '" data-context="' + esc(card.zh) + '" data-py="' + esc(card.py) + '" aria-label="筆順練習 · ' + esc(ui.stroke) + '">' + PEN + "筆順 · " + esc(ui.stroke) + "</button>" +
+              (card.keyWords.length ? '<button type="button" class="speak-btn vocab-btn" data-my-vocab-open="' + card.id + '" aria-label="學習新詞彙 · ' + esc(vui.title) + '">' + BOOK + "學詞彙 · " + esc(vui.learn) + "</button>" : "") +
+            "</div></article>";
+        }).join("");
+      }
+      function updateRetranslateBtn() {
+        /* Offer re-translation after the explanation language changes
+           while a Chinese sentence + its translation are on screen. */
+        var show = !myAutoBusy && hasHan(myInputEl.value) &&
+          !!myTransEl.value.trim() && !!myLastResultLang &&
+          myLastResultLang !== state.lang;
+        myRetranslateBtn.hidden = !show;
+      }
+      function renderMySentence() {
+        if (!mySectionEl) return;
+        var mui = MY_UI[state.lang];
+        var aui = MY_AUTO_UI[state.lang];
+        /* Home page only (directory, no active search). Inputs and
+           cards keep their state while hidden, and 返回主畫面 (which resets
+           filter + search and scrolls to the top) brings the section back. */
+        mySectionEl.style.display = (state.filter === "home" && !state.query) ? "" : "none";
+        document.getElementById("my-title-sub").textContent = mui.title;
+        document.getElementById("my-intro").textContent =
+          "輸入任何語言的句子，按一下就在本頁自動翻譯並做成學習卡，不用離開這個頁面。 · " + aui.intro;
+        document.getElementById("my-input-label").textContent = "· " + aui.inputLabel;
+        document.getElementById("my-trans-label").textContent = "· " + aui.resultLabel;
+        myInputEl.placeholder = "輸入或貼上任何語言的句子（中文、英文、菲律賓語、越南語、印尼語都可以）… · " + aui.inputPh;
+        myTransEl.placeholder = "翻譯結果會出現在這裡，可以直接修改；也可以自己貼上翻譯… · " + aui.resultPh;
+        if (!myAutoBusy) {
+          myAutoTextEl.textContent = "自動翻譯並做成學習卡 · " + aui.autoMake;
+        }
+        document.getElementById("my-retranslate-text").textContent =
+          "重新翻譯 · " + aui.retranslate;
+        updateRetranslateBtn();
+        document.getElementById("my-fallback-summary").textContent =
+          "自動翻譯失敗時：用 Google 翻譯手動貼回 · " + aui.fallback;
+        document.getElementById("my-gt-sub").textContent = "· " + mui.openGt;
+        myReturnHintEl.textContent =
+          "在 Google 翻譯複製翻譯後，切回這個頁面貼到翻譯結果欄位，再按「做成學習卡」——這個頁面、你輸入的句子和自製卡片都會保留。 · " + mui.returnHint;
+        updateOfflineNote();
+        document.getElementById("my-make-sub").textContent = "· " + mui.make;
+        document.getElementById("my-clear-sub").textContent = "· " + mui.clear;
+        document.getElementById("my-paste-input-text").textContent = "貼上 · " + mui.paste;
+        document.getElementById("my-paste-trans-text").textContent = "貼上 · " + mui.paste;
+        document.getElementById("my-session-note").textContent =
+          "我的句子只保留在這次開啟期間，重新開啟頁面會清除。 · " + mui.sessionNote;
+        updateGtLink();
+        renderMyCards();
+      }
+      myInputEl.addEventListener("input", function () {
+        updateGtLink();
+        updateRetranslateBtn();
+      });
+      function updateOfflineNote() {
+        var mui = MY_UI[state.lang];
+        var offline = navigator.onLine === false;
+        myOfflineEl.hidden = !offline;
+        myOfflineEl.textContent = offline
+          ? "目前沒有網路，自動翻譯需要連上網路才能使用。 · " + MY_AUTO_UI[state.lang].offline : "";
+      }
+      window.addEventListener("online", updateOfflineNote);
+      window.addEventListener("offline", updateOfflineNote);
+      /* Copy the sentence as a backup in case the prefill is stripped. */
+      function copySentence(text) {
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            return ok;
+          } catch (err) { return false; }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text)
+            .then(function () { return true; })
+            .catch(function () { return fallback(); });
+        }
+        return Promise.resolve(fallback());
+      }
+      function onGtLinkClick(e) {
+        var mui = MY_UI[state.lang];
+        var text = myInputEl.value.trim();
+        updateGtLink(); /* fresh prefilled href before the browser follows it */
+        if (!text) {
+          e.preventDefault();
+          myFeedback("請先貼上想學的句子", mui.needSentence, true);
+          highlightField(myInputEl);
+          return;
+        }
+        if (navigator.onLine === false) {
+          e.preventDefault();
+          updateOfflineNote();
+          mySetStatus("目前沒有網路，Google 翻譯需要連上網路才能使用", MY_AUTO_UI[state.lang].offline, true);
+          showToast("目前沒有網路，Google 翻譯需要連上網路。 · " + mui.offline, 6000);
+          return;
+        }
+        gtAwaitingReturn = true;
+        gtLeftPage = false;
+        gtOpenedAt = Date.now();
+        mySetStatus("已前往 Google 翻譯（新分頁）：複製翻譯後切回這個頁面，貼到翻譯結果欄位",
+                    mui.gtToastNoCopy, false);
+        copySentence(text).then(function (copied) {
+          if (copied) {
+            showToast("句子已複製：在 Google 翻譯翻譯後，複製結果再切回這個分頁貼上。 · " + mui.gtToast, 6500);
+            mySetStatus("句子已複製：翻譯後複製結果，切回這個頁面貼到翻譯結果欄位", mui.gtToast, false);
+          } else {
+            showToast("在 Google 翻譯翻譯後，複製結果再切回這個分頁貼上。 · " + mui.gtToastNoCopy, 6500);
+          }
+        });
+        /* No preventDefault: target=_blank opens Translate in a new tab,
+           leaving this page, the typed sentence, and cards untouched. */
+      }
+      document.querySelectorAll(".gt-link").forEach(function (a) {
+        a.addEventListener("click", onGtLinkClick);
+      });
+      /* Coming back from the Translate tab: land the learner on the
+         step-3 paste field, focused and briefly highlighted. */
+      function onReturnFromTranslate() {
+        if (!gtAwaitingReturn || !gtLeftPage) return;
+        gtAwaitingReturn = false;
+        gtLeftPage = false;
+        if (Date.now() - gtOpenedAt > 30 * 60 * 1000) return;
+        var mui = MY_UI[state.lang];
+        mySetStatus("歡迎回來！點「貼上」或長按欄位，把翻譯貼到翻譯結果欄位", mui.welcomeBack, false);
+        showToast("歡迎回來！把翻譯貼到翻譯結果欄位欄位。 · " + mui.welcomeBack, 6000);
+        setTimeout(function () {
+          myTransEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          try { myTransEl.focus({ preventScroll: true }); } catch (err) { myTransEl.focus(); }
+          myTransEl.classList.add("my-highlight");
+          if (gtHighlightTimer) clearTimeout(gtHighlightTimer);
+          gtHighlightTimer = setTimeout(function () {
+            myTransEl.classList.remove("my-highlight");
+          }, 2600);
+        }, 60);
+      }
+      window.addEventListener("blur", function () {
+        if (gtAwaitingReturn) gtLeftPage = true;
+      });
+      window.addEventListener("focus", onReturnFromTranslate);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") {
+          if (gtAwaitingReturn) gtLeftPage = true;
+        } else {
+          onReturnFromTranslate();
+        }
+      });
+      function pasteInto(el) {
+        var mui = MY_UI[state.lang];
+        function fail() {
+          /* Clipboard read is often blocked inside app webviews; say so
+             loudly (toast) and mark the field to long-press instead of
+             failing silently. */
+          myFeedback("無法自動貼上，請長按欄位選「貼上」", mui.pasteFail, true);
+          highlightField(el);
+        }
+        if (!navigator.clipboard || !navigator.clipboard.readText) { fail(); return; }
+        navigator.clipboard.readText().then(function (text) {
+          if (!text || !text.trim()) { fail(); return; }
+          el.value = text.trim();
+          if (el === myInputEl) updateGtLink();
+          myStatusEl.textContent = "";
+          myStatusEl.classList.remove("error");
+          highlightField(el);
+        }).catch(fail);
+      }
+      document.getElementById("my-paste-input").addEventListener("click", function () { pasteInto(myInputEl); });
+      document.getElementById("my-paste-trans").addEventListener("click", function () { pasteInto(myTransEl); });
+      document.getElementById("my-clear").addEventListener("click", function () {
+        myInputEl.value = "";
+        myTransEl.value = "";
+        myStatusEl.textContent = "";
+        myStatusEl.classList.remove("error");
+        myLastCardId = null;
+        myLastInput = "";
+        myLastResultLang = null;
+        myDetectedCardLang = null;
+        updateGtLink();
+        updateRetranslateBtn();
+        myInputEl.focus();
+      });
+      /* Build (or update) the study card from the two fields. Chinese
+         input: card Chinese = input, explanation = result field.
+         Foreign input: card Chinese = translated result, explanation =
+         the learner's own sentence. Editing the result and tapping
+         做成學習卡 again updates the same card instead of duplicating. */
+      function buildCardFromFields() {
+        var mui = MY_UI[state.lang];
+        var input = myInputEl.value.trim();
+        var trans = myTransEl.value.trim();
+        var zh, explanation;
+        if (hasHan(input)) {
+          zh = input;
+          explanation = trans;
+        } else if (hasHan(trans)) {
+          zh = trans;
+          explanation = input;
+        } else if (!input && !trans) {
+          myFeedback("請先輸入想學的句子", mui.needSentence, true);
+          highlightField(myInputEl);
+          return false;
+        } else if (!input) {
+          myFeedback("翻譯已貼好，還差中文句子：請把中文句子貼到句子欄位", mui.needZhSentence, true);
+          highlightField(myInputEl);
+          return false;
+        } else {
+          myFeedback("請先按「自動翻譯」，或把中文翻譯貼到翻譯結果欄位", mui.needZhResult, true);
+          highlightField(myTransEl);
+          return false;
+        }
+        var cardLang = state.lang;
+        if (!hasHan(input)) {
+          cardLang = myDetectedCardLang ||
+            mapDetectedLang(guessSourceLang(input)) || state.lang;
+        }
+        var existing = (myLastCardId != null && myLastInput === input)
+          ? findMyCard(myLastCardId) : null;
+        if (existing) {
+          existing.zh = zh;
+          existing.py = makePinyin(zh);
+          existing.trans = explanation;
+          existing.lang = cardLang;
+          existing.keyWords = extractKeyWords(zh);
+          renderMyCards();
+          myFeedback("學習卡已更新，在下方「我的句子」", MY_AUTO_UI[state.lang].updated, false);
+        } else {
+          myCardSeq += 1;
+          myCards.unshift({
+            id: myCardSeq, zh: zh, py: makePinyin(zh),
+            trans: explanation, lang: cardLang,
+            keyWords: extractKeyWords(zh), wordTrans: {}
+          });
+          myLastCardId = myCardSeq;
+          myLastInput = input;
+          renderMyCards();
+          myFeedback("學習卡做好了，在下方「我的句子」", mui.created, false);
+        }
+        document.getElementById("my-list-head").scrollIntoView({ behavior: "smooth", block: "start" });
+        return true;
+      }
+      document.getElementById("my-make").addEventListener("click", buildCardFromFields);
+
+      function setAutoBusy(busy) {
+        myAutoBusy = busy;
+        myAutoBtn.disabled = busy;
+        myAutoBtn.classList.toggle("busy", busy);
+        myAutoBtn.setAttribute("aria-busy", String(busy));
+        myAutoTextEl.textContent = busy
+          ? "翻譯中\u2026 · " + MY_AUTO_UI[state.lang].translating
+          : "自動翻譯並做成學習卡 · " + MY_AUTO_UI[state.lang].autoMake;
+        updateRetranslateBtn();
+      }
+      /* The main path: type any language, tap once, the sentence is
+         translated in-page and the study card appears below. Chinese
+         input translates into the selected explanation language;
+         anything else auto-detects and translates into Chinese. */
+      function runAutoTranslate() {
+        var mui = MY_UI[state.lang];
+        var aui = MY_AUTO_UI[state.lang];
+        var input = myInputEl.value.trim();
+        if (!input) {
+          myFeedback("請先輸入想學的句子（任何語言都可以）", mui.needSentence, true);
+          highlightField(myInputEl);
+          return;
+        }
+        if (myAutoBusy) return;
+        if (navigator.onLine === false) {
+          updateOfflineNote();
+          myFallbackEl.open = true;
+          myFeedback("目前沒有網路，自動翻譯需要連上網路", aui.offline, true);
+          return;
+        }
+        var chineseInput = hasHan(input);
+        var src = chineseInput ? "zh-TW" : "auto";
+        var tgt = chineseInput ? GT_LANG[state.lang] : "zh-TW";
+        setAutoBusy(true);
+        mySetStatus("翻譯中\u2026", aui.translating, false);
+        translateText(input, src, tgt).then(function (res) {
+          if (!chineseInput && !hasHan(res.text)) throw new Error("no-chinese-result");
+          myTransEl.value = res.text;
+          myLastResultLang = state.lang;
+          myDetectedCardLang = chineseInput ? null : mapDetectedLang(res.detected);
+          setAutoBusy(false);
+          buildCardFromFields();
+        }).catch(function (err) {
+          setAutoBusy(false);
+          myFallbackEl.open = true;
+          if (err && err.quota) {
+            myFeedback("今天的免費自動翻譯額度已用完，請用下方 Google 翻譯貼回", aui.quota, true);
+          } else {
+            myFeedback("自動翻譯失敗，請檢查網路，或用下方 Google 翻譯貼回", aui.transFail, true);
+          }
+        });
+      }
+      myAutoBtn.addEventListener("click", runAutoTranslate);
+      myRetranslateBtn.addEventListener("click", runAutoTranslate);
+      myCardsEl.addEventListener("click", function (e) {
+        var charBtn = e.target.closest(".char-btn");
+        if (charBtn) {
+          openStroke(charBtn.dataset.seq, parseInt(charBtn.dataset.idx, 10) || 0, charBtn.dataset.context, charBtn.dataset.py);
+          return;
+        }
+        var strokeBtn = e.target.closest(".stroke-open");
+        if (strokeBtn) { openStroke(strokeBtn.dataset.seq, 0, strokeBtn.dataset.context, strokeBtn.dataset.py); return; }
+        var delBtn = e.target.closest("[data-my-delete]");
+        if (delBtn) {
+          var id = parseInt(delBtn.dataset.myDelete, 10);
+          myCards = myCards.filter(function (c) { return c.id !== id; });
+          renderMyCards();
+          myFeedback("已刪除這張卡", MY_UI[state.lang].deleted, false);
+          return;
+        }
+        var myVocabBtn = e.target.closest("[data-my-vocab-open]");
+        if (myVocabBtn) {
+          openMyVocab(parseInt(myVocabBtn.dataset.myVocabOpen, 10), myVocabBtn.dataset.focus || null);
+          return;
+        }
+        var transBtn = e.target.closest("[data-my-trans]");
+        if (transBtn) { speak(transBtn.dataset.myTrans, 0.95, transBtn, transBtn.dataset.langkey); return; }
+        var card = e.target.closest(".card[data-my-speak]");
+        if (!card) return;
+        var rateBtn = e.target.closest("[data-my-rate]");
+        var rate = rateBtn ? parseFloat(rateBtn.dataset.myRate) : 0.95;
+        speak(card.dataset.mySpeak, rate, card, "zh");
+      });
+      myCardsEl.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var card = e.target.closest ? e.target.closest(".card[data-my-speak]") : null;
+        if (card && e.target === card) {
+          e.preventDefault();
+          speak(card.dataset.mySpeak, 0.95, card, "zh");
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
