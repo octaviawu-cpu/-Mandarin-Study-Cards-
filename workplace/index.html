@@ -422,6 +422,14 @@
       .empty { text-align: center; color: var(--muted); padding: 56px 16px; font-size: 16px; }
       .foot { margin-top: 40px; text-align: center; font-size: 13.5px; color: var(--muted); }
       .foot.author-foot { margin-top: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+      .foot.visit-foot {
+        margin-top: 16px; font-size: 14px; font-weight: 600;
+        display: flex; align-items: center; justify-content: center;
+        gap: 7px; flex-wrap: wrap;
+      }
+      .foot.visit-foot[hidden] { display: none; }
+      .foot.visit-foot svg { color: var(--teal); flex: none; }
+      .visit-num { color: var(--teal); font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
       .voice-note {
         position: fixed; left: 50%; z-index: 40; pointer-events: none;
         bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -685,6 +693,7 @@
       <div id="content"></div>
       <p class="foot" id="foot"></p>
       <p class="foot author-foot" id="author-foot">作者：Octaviawu</p>
+      <p class="foot visit-foot" id="visit-count" hidden title="每次開啟頁面計 1 次 · Counts each page load"></p>
     </main>
     <div class="vocab-overlay" id="vocab-overlay">
       <div class="vocab-panel" role="dialog" aria-modal="true" aria-labelledby="vocab-title">
@@ -2085,6 +2094,7 @@
         var authorCredit = "作者：Octaviawu \u00b7 " + ui.author + ": Octaviawu";
         document.getElementById("author-credit").textContent = authorCredit;
         document.getElementById("author-foot").textContent = authorCredit;
+        renderVisitCount();
         searchEl.placeholder = (isHome ? "搜尋全部 76 張 \u00b7 "
           : cat ? "搜尋" + cat.labelZh + " " + catTotal(cat) + " 張 \u00b7 "
           : "搜尋本頁 \u00b7 ") + ui.search;
@@ -3929,7 +3939,53 @@
         }
       });
 
+      /* ---------- cumulative visit counter (footer) ----------
+         Counts page loads: each time the page is opened the counter
+         goes up by 1 (in-page navigation between categories/weeks
+         does not recount). Uses the free no-signup Abacus counter
+         API (CounterAPI v1 is deprecated and v2 needs an account):
+         GET /hit/{namespace}/{key} increments and returns
+         {"value": n}. If the API is unreachable the counter simply
+         stays hidden — no error is shown. */
+      var VISIT_LABELS = {
+        en: "Total visits",
+        vi: "Lượt xem",
+        id: "Total kunjungan",
+        fil: "Kabuuang pagbisita"
+      };
+      var visitTotal = null;
+      var visitCounted = false;
+      function renderVisitCount() {
+        var el = document.getElementById("visit-count");
+        if (!el) return;
+        if (visitTotal === null) { el.hidden = true; return; }
+        el.innerHTML =
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>' +
+          '<span lang="zh-Hant">累積瀏覽人次</span><span aria-hidden="true">·</span>' +
+          "<span>" + esc(VISIT_LABELS[state.lang] || VISIT_LABELS.en) + "</span>" +
+          '<span class="visit-num">' + visitTotal.toLocaleString("en-US") + "</span>";
+        el.hidden = false;
+      }
+      function countVisit() {
+        if (visitCounted) return;
+        visitCounted = true;
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+        fetch("https://abacus.jasoncameron.dev/hit/octaviawu-workplace-mandarin/visits",
+              ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (timer) clearTimeout(timer);
+            if (data && typeof data.value === "number" && isFinite(data.value) && data.value >= 0) {
+              visitTotal = data.value;
+              renderVisitCount();
+            }
+          })
+          .catch(function () { if (timer) clearTimeout(timer); /* stay hidden */ });
+      }
+
       render();
+      countVisit();
     </script>
   </body>
 </html>
