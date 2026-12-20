@@ -789,7 +789,8 @@
               loading: "Loading stroke data\u2026",
               loadFail: "Stroke data couldn't load. Check your connection and try again.",
               tapChar: "Tap any Chinese character to practice its stroke order.",
-              noVoice: "This device may not have a voice for that language, so the reading may sound off." },
+              noVoice: "This device may not have a voice for that language, so the reading may sound off.",
+              soundFail: "沒有聲音？No sound? Check the silent switch and volume, then tap again." },
         vi: { author: "Tác giả", home: "Trang chủ", back: "Quay lại", all: "Tất cả", listen: "Nghe", slow: "Chậm", vocab: "Từ vựng", numbers: "Số & đơn vị",
               directory: "Nhóm học tập", directoryHint: "Chọn một nhóm và đơn vị theo tuần để bắt đầu học.", start: "Bắt đầu học", week: "Tuần", catOverview: "Tổng quan nhóm",
               searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 76 thẻ", searchCat1: "Tìm trong Nhóm 1 (48 thẻ)", searchCat2: "Tìm trong Nhóm 2 (28 thẻ)", searchHere: "Chỉ tìm trong trang này",
@@ -808,7 +809,8 @@
               loading: "Đang tải dữ liệu nét\u2026",
               loadFail: "Không tải được dữ liệu nét. Kiểm tra kết nối rồi thử lại.",
               tapChar: "Chạm vào bất kỳ chữ Hán nào để luyện thứ tự nét.",
-              noVoice: "Thiết bị này có thể không có giọng đọc cho ngôn ngữ đó, nên phát âm có thể không đúng." },
+              noVoice: "Thiết bị này có thể không có giọng đọc cho ngôn ngữ đó, nên phát âm có thể không đúng.",
+              soundFail: "沒有聲音？Không có tiếng? Kiểm tra nút im lặng và âm lượng, rồi chạm lại." },
         id: { author: "Penulis", home: "Beranda", back: "Kembali", all: "Semua", listen: "Dengar", slow: "Lambat", vocab: "Kosakata", numbers: "Angka & satuan",
               directory: "Kategori belajar", directoryHint: "Pilih kategori dan unit mingguan untuk mulai belajar.", start: "Mulai belajar", week: "Minggu", catOverview: "Ringkasan kategori",
               searchResults: "Hasil pencarian", searchAll: "Mencari di semua 76 kartu", searchCat1: "Mencari di Kategori 1 (48 kartu)", searchCat2: "Mencari di Kategori 2 (28 kartu)", searchHere: "Hanya mencari di halaman ini",
@@ -827,7 +829,8 @@
               loading: "Memuat data goresan\u2026",
               loadFail: "Data goresan gagal dimuat. Periksa koneksi lalu coba lagi.",
               tapChar: "Ketuk karakter Mandarin mana pun untuk melatih urutan goresannya.",
-              noVoice: "Perangkat ini mungkin tidak memiliki suara untuk bahasa tersebut, jadi bacaannya bisa terdengar kurang tepat." },
+              noVoice: "Perangkat ini mungkin tidak memiliki suara untuk bahasa tersebut, jadi bacaannya bisa terdengar kurang tepat.",
+              soundFail: "沒有聲音？Tidak ada suara? Periksa tombol senyap dan volume, lalu ketuk lagi." },
         fil: { author: "May-akda", home: "Home", back: "Bumalik", all: "Lahat", listen: "Pakinggan", slow: "Mabagal", vocab: "Bokabularyo", numbers: "Mga numero at yunit",
               directory: "Mga kategorya ng pag-aaral", directoryHint: "Pumili ng kategorya at lingguhang unit para magsimulang matuto.", start: "Simulang matuto", week: "Linggo", catOverview: "Pangkalahatang-ideya ng kategorya",
               searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 76 card", searchCat1: "Naghahanap sa Kategorya 1 (48 card)", searchCat2: "Naghahanap sa Kategorya 2 (28 card)", searchHere: "Sa pahinang ito lang naghahanap",
@@ -846,7 +849,8 @@
               loading: "Nilo-load ang datos ng guhit\u2026",
               loadFail: "Hindi ma-load ang datos ng guhit. Suriin ang koneksyon at subukang muli.",
               tapChar: "I-tap ang anumang karakter na Tsino para magsanay ng ayos ng guhit.",
-              noVoice: "Maaaring walang boses para sa wikang iyon ang device na ito, kaya maaaring hindi tama ang tunog ng pagbasa." }
+              noVoice: "Maaaring walang boses para sa wikang iyon ang device na ito, kaya maaaring hindi tama ang tunog ng pagbasa.",
+              soundFail: "沒有聲音？Walang tunog? Suriin ang silent switch at volume, pagkatapos ay i-tap ulit." }
       };
 
       /* Labels for the learn-new-vocabulary view, per explanation language.
@@ -1539,9 +1543,19 @@
       var playingEl = null;
       var notedLangs = {};
       var noteTimer = null;
+      var voiceCache = [];
+      var currentUtterance = null; /* retained so Chrome GC can't cut speech off */
+      var speakToken = 0;
+      var keepAliveTimer = null;
+      var lastSoundFailAt = 0;
+      function refreshVoices() {
+        if (!("speechSynthesis" in window)) return voiceCache;
+        var v = window.speechSynthesis.getVoices() || [];
+        if (v.length) voiceCache = v;
+        return voiceCache;
+      }
       function pickVoice(langKey) {
-        if (!("speechSynthesis" in window)) return null;
-        var voices = window.speechSynthesis.getVoices() || [];
+        var voices = voiceCache.length ? voiceCache : refreshVoices();
         var prefixes = LANG_VOICE[langKey].prefixes;
         for (var p = 0; p < prefixes.length; p++) {
           for (var i = 0; i < voices.length; i++) {
@@ -1552,9 +1566,19 @@
         return null;
       }
       if ("speechSynthesis" in window) {
-        /* Voices often load async; warm the list so pickVoice sees them. */
-        window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
-        window.speechSynthesis.getVoices();
+        /* Voices often load async (esp. iOS Safari); cache them as they arrive. */
+        if (window.speechSynthesis.addEventListener) {
+          window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+        } else {
+          window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+        refreshVoices();
+        /* Warm up on the first touch anywhere: load voices and clear any
+           stuck paused state, so the first card tap speaks immediately. */
+        document.addEventListener("pointerdown", function () {
+          refreshVoices();
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        }, { once: true });
       }
       function showToast(text, ms) {
         var note = document.getElementById("voice-note");
@@ -1568,31 +1592,95 @@
         notedLangs[langKey] = true;
         showToast(UI[state.lang].noVoice, 4500);
       }
+      function showSoundFail() {
+        var now = Date.now();
+        if (now - lastSoundFailAt < 8000) return;
+        lastSoundFailAt = now;
+        showToast(UI[state.lang].soundFail, 6000);
+      }
       function speak(text, rate, el, langKey) {
-        if (!("speechSynthesis" in window)) return;
+        if (!("speechSynthesis" in window)) { showSoundFail(); return; }
         langKey = LANG_VOICE[langKey] ? langKey : "zh";
-        window.speechSynthesis.cancel();
-        if (playingEl) playingEl.classList.remove("playing");
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = LANG_VOICE[langKey].utter;
-        u.rate = rate;
-        var v = pickVoice(langKey);
-        if (v) {
-          u.voice = v;
-        } else if ((window.speechSynthesis.getVoices() || []).length) {
-          /* No matching voice on this device: still try with lang set,
-             and let the learner know it may sound off. */
-          showVoiceNote(langKey);
-        }
+        var synth = window.speechSynthesis;
+        var token = ++speakToken;
+        if (playingEl && playingEl !== el) playingEl.classList.remove("playing");
         playingEl = el || null;
         if (playingEl) playingEl.classList.add("playing");
         function done() {
+          if (token !== speakToken) return;
+          if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
           if (playingEl === el && el) el.classList.remove("playing");
           if (playingEl === el) playingEl = null;
+          currentUtterance = null;
         }
-        u.onend = done;
-        u.onerror = done;
-        window.speechSynthesis.speak(u);
+        function attempt(retried) {
+          if (token !== speakToken) return;
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = LANG_VOICE[langKey].utter;
+          u.rate = rate;
+          u.volume = 1;
+          u.pitch = 1;
+          var v = pickVoice(langKey);
+          if (v) {
+            u.voice = v;
+            u.lang = v.lang || u.lang;
+          } else if (voiceCache.length) {
+            /* Voices loaded but none match: still speak with lang set
+               (the OS may pick one anyway) and warn once per language.
+               If the voice list is still empty, stay silent — iOS picks
+               by lang and the list usually arrives a moment later. */
+            showVoiceNote(langKey);
+          }
+          var started = false;
+          var t0 = Date.now();
+          u.onstart = function () { started = true; };
+          u.onend = function () {
+            /* Ended instantly without ever starting = the utterance was
+               swallowed (classic iOS Safari failure). Retry once, then
+               tell the learner instead of failing silently. */
+            if (token === speakToken && !started && Date.now() - t0 < 250) {
+              if (!retried) { setTimeout(function () { attempt(true); }, 150); return; }
+              done();
+              showSoundFail();
+              return;
+            }
+            done();
+          };
+          u.onerror = function (e) {
+            var err = e && e.error;
+            if (err === "interrupted" || err === "canceled") { done(); return; }
+            if (token === speakToken && !retried) {
+              setTimeout(function () { attempt(true); }, 150);
+              return;
+            }
+            done();
+            if (token === speakToken) showSoundFail();
+          };
+          currentUtterance = u;
+          /* iOS can leave the synth paused after interruptions; a paused
+             synth queues speech that never plays. */
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+          if (keepAliveTimer) clearInterval(keepAliveTimer);
+          keepAliveTimer = setInterval(function () {
+            if (token !== speakToken || !synth.speaking) {
+              clearInterval(keepAliveTimer); keepAliveTimer = null; return;
+            }
+            if (synth.paused) synth.resume();
+          }, 4000);
+        }
+        if (synth.speaking || synth.pending) {
+          /* Something is already playing: cancel it, then wait a beat.
+             cancel() immediately followed by speak() makes iOS Safari
+             swallow the new utterance, so never do both back-to-back. */
+          synth.cancel();
+          setTimeout(function () { attempt(false); }, 90);
+        } else {
+          /* Idle (including the very first tap): speak synchronously in
+             the tap gesture, with NO preceding cancel() — that cancel
+             was silencing the first utterance on iOS. */
+          attempt(false);
+        }
       }
 
       /* ---------- rendering ---------- */
