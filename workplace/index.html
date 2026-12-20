@@ -27,6 +27,8 @@
         --shadow: 0 1px 2px rgba(22,33,28,.06), 0 8px 24px -18px rgba(22,33,28,.35);
         --s1: #0d6e5f; --s2: #1d5fa8; --s3: #7c3a6e; --s4: #b3381e;
         --s1-bg: #e0f0ea; --s2-bg: #e1ecf7; --s3-bg: #f3e4ef; --s4-bg: #f9e6df;
+        --c1: #2f4b9f; --c2: #0f6f8f; --c3: #8a4b0f; --c4: #3f6b2f;
+        --c1-bg: #e2e8f8; --c2-bg: #def0f5; --c3-bg: #f6ead9; --c4-bg: #e6f0dd;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -42,6 +44,8 @@
           --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
           --s1: #45c2a4; --s2: #6aa9e0; --s3: #cf8fc0; --s4: #ef8a6b;
           --s1-bg: #17332b; --s2-bg: #1a2c3f; --s3-bg: #36222f; --s4-bg: #3a231b;
+          --c1: #93a9e8; --c2: #63c3dd; --c3: #e0aa63; --c4: #9cc47e;
+          --c1-bg: #232c47; --c2-bg: #17333d; --c3-bg: #3a2c17; --c4-bg: #27351d;
         }
       }
       * { box-sizing: border-box; }
@@ -141,6 +145,57 @@
       .scenario-nav-btn .nav-name { display: block; font-size: 18px; font-weight: 900; margin-top: 2px; }
       .scenario-nav-btn .nav-name-sub { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); }
       @media (prefers-reduced-motion: reduce) { .dir-card { transition: none; } }
+
+      /* ---------- course series (託工進料檢驗 4 週課程) ---------- */
+      .course-section {
+        margin-top: 34px; border: 1.5px solid var(--c1); border-radius: 20px;
+        background: color-mix(in srgb, var(--c1-bg) 55%, var(--surface));
+        padding: 20px 18px 22px;
+      }
+      .course-section .directory-head h2 { font-size: 23px; }
+      .course-badge {
+        font-size: 12.5px; font-weight: 900; letter-spacing: .06em;
+        padding: 3px 10px; border-radius: 999px; background: var(--c1); color: #fff;
+      }
+      @media (prefers-color-scheme: dark) { .course-badge { color: #101613; } }
+      .progression { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 16px; }
+      .progression button {
+        appearance: none; font: inherit; cursor: pointer;
+        font-size: 14.5px; font-weight: 800; min-height: 40px;
+        border-radius: 999px; padding: 7px 14px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .progression button:focus-visible, .breadcrumb button:focus-visible,
+      .week-chips button:focus-visible, .course-overview-btn:focus-visible {
+        outline: 2px solid var(--teal); outline-offset: 2px;
+      }
+      .progression .prog-arrow { color: var(--muted); font-weight: 900; }
+      .course-overview-btn {
+        appearance: none; font: inherit; cursor: pointer; margin-top: 14px;
+        font-size: 15px; font-weight: 800; min-height: 44px;
+        border-radius: 999px; padding: 9px 18px;
+        border: 1px solid var(--c1); background: var(--surface); color: var(--c1);
+      }
+      .breadcrumb {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+        margin: 22px 0 4px; font-size: 14.5px; font-weight: 700; color: var(--muted);
+      }
+      .breadcrumb button {
+        appearance: none; font: inherit; cursor: pointer; min-height: 38px;
+        border: 0; background: transparent; padding: 6px 4px;
+        color: var(--c1); font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+      }
+      .breadcrumb .crumb-cur { color: var(--ink); font-weight: 900; }
+      .week-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
+      .week-chips button {
+        appearance: none; font: inherit; cursor: pointer;
+        font-size: 14.5px; font-weight: 800; min-height: 40px;
+        border-radius: 999px; padding: 7px 14px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .week-chips button[aria-pressed="true"] {
+        border-color: var(--c1); box-shadow: inset 0 0 0 1px var(--c1); color: var(--c1);
+      }
 
       /* ---------- back / home navigation (list views + stroke panel) ---------- */
       .nav-row { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px; margin-top: 10px; }
@@ -523,7 +578,7 @@
       <div class="toolbar-inner">
         <div class="toolbar-row">
           <div class="lede">
-            <h1>職場華語 · 四情境 48 張</h1>
+            <h1>職場華語 · 四情境＋託工檢驗 4 週課程</h1>
             <p class="author-credit" id="author-credit">作者：Octaviawu</p>
             <p id="hint">點卡聽中文，點語言鈕聽說明</p>
           </div>
@@ -547,7 +602,7 @@
             <span>返回主畫面</span><span class="nav-sub">Home</span>
           </button>
         </div>
-        <nav class="tabs" id="tabs" aria-label="情境"></nav>
+        <nav class="tabs" id="tabs" aria-label="情境與課程"></nav>
       </div>
     </header>
 
@@ -717,7 +772,10 @@
       var UI = {
         en: { author: "Author", home: "Home", back: "Back", all: "All", listen: "Listen", slow: "Slow", vocab: "Vocabulary", numbers: "Numbers & units",
               directory: "Scenarios", directoryHint: "Choose a scenario to start learning.", start: "Start learning",
-              searchResults: "Search results", searchAll: "Searching all 48 cards", searchHere: "Searching this scenario only",
+              searchResults: "Search results", searchAll: "Searching all 96 cards", searchCourse: "Searching the 48 course cards", searchHere: "Searching this page only",
+              course: "4-Week Course", courseName: "Outsourced Processing \u00b7 Incoming Inspection",
+              courseHint: "Follow the workflow week by week: Week 1 \u2192 Week 4.", courseHome: "Course overview",
+              prevWeek: "Previous week", nextWeek: "Next week",
               prevScenario: "Previous scenario", nextScenario: "Next scenario",
               hint: "Tap a card for Mandarin; tap EN to hear the translation", langLabel: "Explanation",
               search: "Search Chinese, pinyin, or translation…", cards: "cards",
@@ -735,7 +793,10 @@
               noVoice: "This device may not have a voice for that language, so the reading may sound off." },
         vi: { author: "Tác giả", home: "Trang chủ", back: "Quay lại", all: "Tất cả", listen: "Nghe", slow: "Chậm", vocab: "Từ vựng", numbers: "Số & đơn vị",
               directory: "Các tình huống", directoryHint: "Chọn một tình huống để bắt đầu học.", start: "Bắt đầu học",
-              searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 48 thẻ", searchHere: "Chỉ tìm trong tình huống này",
+              searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 96 thẻ", searchCourse: "Tìm trong 48 thẻ của khóa học", searchHere: "Chỉ tìm trong trang này",
+              course: "Khóa 4 tuần", courseName: "Gia công \u00b7 Kiểm tra hàng nhập",
+              courseHint: "Học theo quy trình từng tuần: Tuần 1 \u2192 Tuần 4.", courseHome: "Tổng quan khóa học",
+              prevWeek: "Tuần trước", nextWeek: "Tuần tiếp theo",
               prevScenario: "Tình huống trước", nextScenario: "Tình huống tiếp theo",
               hint: "Chạm vào thẻ để nghe tiếng Trung; chạm VI để nghe bản dịch", langLabel: "Giải thích",
               search: "Tìm chữ Hán, pinyin hoặc bản dịch…", cards: "thẻ",
@@ -753,7 +814,10 @@
               noVoice: "Thiết bị này có thể không có giọng đọc cho ngôn ngữ đó, nên phát âm có thể không đúng." },
         id: { author: "Penulis", home: "Beranda", back: "Kembali", all: "Semua", listen: "Dengar", slow: "Lambat", vocab: "Kosakata", numbers: "Angka & satuan",
               directory: "Skenario", directoryHint: "Pilih skenario untuk mulai belajar.", start: "Mulai belajar",
-              searchResults: "Hasil pencarian", searchAll: "Mencari di semua 48 kartu", searchHere: "Hanya mencari di skenario ini",
+              searchResults: "Hasil pencarian", searchAll: "Mencari di semua 96 kartu", searchCourse: "Mencari di 48 kartu kursus", searchHere: "Hanya mencari di halaman ini",
+              course: "Kursus 4 Minggu", courseName: "Maklon \u00b7 Pemeriksaan Bahan Masuk",
+              courseHint: "Ikuti alur kerja minggu demi minggu: Minggu 1 \u2192 Minggu 4.", courseHome: "Ringkasan kursus",
+              prevWeek: "Minggu sebelumnya", nextWeek: "Minggu berikutnya",
               prevScenario: "Skenario sebelumnya", nextScenario: "Skenario berikutnya",
               hint: "Ketuk kartu untuk bahasa Mandarin; ketuk ID untuk mendengar terjemahannya", langLabel: "Penjelasan",
               search: "Cari hanzi, pinyin, atau terjemahan…", cards: "kartu",
@@ -771,7 +835,10 @@
               noVoice: "Perangkat ini mungkin tidak memiliki suara untuk bahasa tersebut, jadi bacaannya bisa terdengar kurang tepat." },
         fil: { author: "May-akda", home: "Home", back: "Bumalik", all: "Lahat", listen: "Pakinggan", slow: "Mabagal", vocab: "Bokabularyo", numbers: "Mga numero at yunit",
               directory: "Mga sitwasyon", directoryHint: "Pumili ng sitwasyon para magsimulang matuto.", start: "Simulang matuto",
-              searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 48 card", searchHere: "Sa sitwasyong ito lang naghahanap",
+              searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 96 card", searchCourse: "Naghahanap sa 48 card ng kurso", searchHere: "Sa pahinang ito lang naghahanap",
+              course: "4-Linggong Kurso", courseName: "Outsourced Processing \u00b7 Pagsusuri ng Papasok na Materyales",
+              courseHint: "Sundan ang daloy bawat linggo: Linggo 1 \u2192 Linggo 4.", courseHome: "Pangkalahatang-ideya ng kurso",
+              prevWeek: "Nakaraang linggo", nextWeek: "Susunod na linggo",
               prevScenario: "Nakaraang sitwasyon", nextScenario: "Susunod na sitwasyon",
               hint: "I-tap ang card para sa Mandarin; i-tap ang FIL para marinig ang salin", langLabel: "Paliwanag",
               search: "Hanapin ang hanzi, pinyin, o salin…", cards: "card",
@@ -946,6 +1013,124 @@
           ]
         }
       ];
+
+      /* Course series: 託工進料檢驗實用情境 4 週課程 (outsourced-processing
+         incoming inspection), compiled 2026-12-20 from the practical
+         workflow. Four week sub-items (學習分項), 12 cards each, same
+         card shape as SCENARIOS; chip is the short label on cards. */
+      var COURSE_WEEKS = [
+        {
+          key: "c1", course: true, week: 1, chip: "第1週", zh: "託工單與進料確認",
+          name: { en: "Week 1: Work Orders & Receiving", vi: "Tuần 1: Phiếu gia công & xác nhận nhập hàng", id: "Minggu 1: Surat Perintah Kerja & Penerimaan", fil: "Linggo 1: Work Order at Pagtanggap ng Materyales" },
+          desc: { en: "Verify the work order, part number, and quantity; stage incoming material for inspection.", vi: "Đối chiếu phiếu gia công, mã hàng và số lượng; để hàng nhập ở khu chờ kiểm tra.", id: "Cocokkan surat perintah kerja, nomor barang, dan jumlah; letakkan bahan masuk di area menunggu pemeriksaan.", fil: "Suriin ang work order, part number, at bilang; ilagay ang papasok na materyales sa waiting area." },
+          cards: [
+            { zh: "這是託工單，請核對料號。", py: "Zhè shì tuōgōngdān, qǐng héduì liàohào.", en: "This is the outsourcing work order; please verify the part number.", vi: "Đây là phiếu gia công, vui lòng đối chiếu mã hàng.", id: "Ini surat perintah kerja maklon, tolong cocokkan nomor barangnya.", fil: "Ito ang work order, pakisuri ang part number." },
+            { zh: "加工數量是多少？", py: "Jiāgōng shùliàng shì duōshao?", en: "What is the processing quantity?", vi: "Số lượng gia công là bao nhiêu?", id: "Berapa jumlah pengerjaannya?", fil: "Ilan ang bilang ng ipoproseso?" },
+            { zh: "送回來的數量對嗎？", py: "Sòng huílái de shùliàng duì ma?", en: "Is the returned quantity correct?", vi: "Số lượng gửi trả có đúng không?", id: "Apakah jumlah yang dikembalikan sudah benar?", fil: "Tama ba ang bilang ng ibinalik?" },
+            { zh: "請把進料放在待檢區。", py: "Qǐng bǎ jìnliào fàng zài dàijiǎn qū.", en: "Please put the incoming material in the inspection-waiting area.", vi: "Vui lòng để hàng nhập ở khu chờ kiểm tra.", id: "Tolong letakkan bahan masuk di area menunggu pemeriksaan.", fil: "Pakilagay ang papasok na materyales sa waiting-for-inspection area." },
+            { zh: "還沒檢驗，不要入庫。", py: "Hái méi jiǎnyàn, búyào rùkù.", en: "It hasn't been inspected yet; don't put it in storage.", vi: "Chưa kiểm tra, đừng nhập kho.", id: "Belum diperiksa, jangan masukkan ke gudang.", fil: "Hindi pa nasusuri, huwag munang ipasok sa bodega." },
+            { zh: "這批是託工加工回來的。", py: "Zhè pī shì tuōgōng jiāgōng huílái de.", en: "This batch came back from outsourced processing.", vi: "Lô này là hàng gia công gửi trả.", id: "Batch ini kembali dari pengerjaan maklon.", fil: "Ang batch na ito ay galing sa outsourced processing." },
+            { zh: "請確認加工廠名稱。", py: "Qǐng quèrèn jiāgōngchǎng míngchēng.", en: "Please confirm the processing factory's name.", vi: "Vui lòng xác nhận tên xưởng gia công.", id: "Tolong konfirmasi nama pabrik pengerjaannya.", fil: "Pakikumpirma ang pangalan ng pabrikang nagproseso." },
+            { zh: "交回日期是今天嗎？", py: "Jiāohuí rìqī shì jīntiān ma?", en: "Is the return date today?", vi: "Ngày trả hàng là hôm nay phải không?", id: "Apakah tanggal pengembaliannya hari ini?", fil: "Ngayon ba ang petsa ng pagbabalik?" },
+            { zh: "數量少了，請聯絡廠商。", py: "Shùliàng shǎo le, qǐng liánluò chǎngshāng.", en: "The quantity is short; please contact the vendor.", vi: "Số lượng bị thiếu, vui lòng liên hệ nhà cung cấp.", id: "Jumlahnya kurang, tolong hubungi vendor.", fil: "Kulang ang bilang, pakikontak ang vendor." },
+            { zh: "請在進料單上登記。", py: "Qǐng zài jìnliàodān shàng dēngjì.", en: "Please register it on the incoming material form.", vi: "Vui lòng ghi vào phiếu nhập hàng.", id: "Tolong catat di formulir bahan masuk.", fil: "Pakitala sa incoming material form." },
+            { zh: "這批先送檢驗。", py: "Zhè pī xiān sòng jiǎnyàn.", en: "Send this batch for inspection first.", vi: "Lô này gửi kiểm tra trước.", id: "Batch ini kirim untuk diperiksa dulu.", fil: "Ipadala muna ang batch na ito para suriin." },
+            { type: "vocab", words: [
+              ["託工單", "tuōgōngdān", "outsourcing work order", "phiếu gia công", "surat perintah maklon", "work order"],
+              ["進料", "jìnliào", "incoming material", "hàng nhập", "bahan masuk", "papasok na materyales"],
+              ["待檢區", "dàijiǎn qū", "inspection-waiting area", "khu chờ kiểm tra", "area menunggu pemeriksaan", "waiting area"],
+              ["核對", "héduì", "verify", "đối chiếu", "mencocokkan", "suriin"],
+              ["加工廠", "jiāgōngchǎng", "processing factory", "xưởng gia công", "pabrik pengerjaan", "pabrikang nagpoproseso"],
+              ["登記", "dēngjì", "register", "ghi chép", "mencatat", "itala"]
+            ] }
+          ]
+        },
+        {
+          key: "c2", course: true, week: 2, chip: "第2週", zh: "檢驗項目與判定",
+          name: { en: "Week 2: Inspection Items & Judgment", vi: "Tuần 2: Hạng mục kiểm tra & phán định", id: "Minggu 2: Item Pemeriksaan & Penilaian", fil: "Linggo 2: Mga Item ng Pagsusuri at Paghatol" },
+          desc: { en: "Appearance, dimensions, tolerance, sampling — and pass/fail judgment.", vi: "Ngoại quan, kích thước, dung sai, lấy mẫu — và phán định đạt hay không đạt.", id: "Tampilan, ukuran, toleransi, sampling — dan penilaian lulus atau tidak.", fil: "Anyo, sukat, tolerance, sampling — at paghatol kung pasado o bagsak." },
+          cards: [
+            { zh: "請先做外觀檢驗。", py: "Qǐng xiān zuò wàiguān jiǎnyàn.", en: "Please do the appearance inspection first.", vi: "Vui lòng kiểm tra ngoại quan trước.", id: "Tolong lakukan pemeriksaan tampilan dulu.", fil: "Pakisuri muna ang panlabas na anyo." },
+            { zh: "表面有刮傷。", py: "Biǎomiàn yǒu guāshāng.", en: "The surface has scratches.", vi: "Bề mặt có vết xước.", id: "Permukaannya ada goresan.", fil: "May gasgas ang ibabaw." },
+            { zh: "請量尺寸，公差是多少？", py: "Qǐng liáng chǐcùn, gōngchā shì duōshao?", en: "Please measure the size; what is the tolerance?", vi: "Vui lòng đo kích thước, dung sai là bao nhiêu?", id: "Tolong ukur ukurannya, berapa toleransinya?", fil: "Pakisukat, ano ang tolerance?" },
+            { zh: "尺寸在公差範圍內。", py: "Chǐcùn zài gōngchā fànwéi nèi.", en: "The size is within tolerance.", vi: "Kích thước nằm trong dung sai.", id: "Ukurannya dalam batas toleransi.", fil: "Nasa loob ng tolerance ang sukat." },
+            { zh: "抽樣檢查十件。", py: "Chōuyàng jiǎnchá shí jiàn.", en: "Sample-inspect ten pieces.", vi: "Kiểm tra mẫu mười cái.", id: "Periksa sampel sepuluh buah.", fil: "Suriin ang sampung sample." },
+            { zh: "這件合格。", py: "Zhè jiàn hégé.", en: "This piece passes.", vi: "Cái này đạt.", id: "Yang ini lulus.", fil: "Pasado ang pirasong ito." },
+            { zh: "這件不合格。", py: "Zhè jiàn bù hégé.", en: "This piece fails.", vi: "Cái này không đạt.", id: "Yang ini tidak lulus.", fil: "Bagsak ang pirasong ito." },
+            { zh: "顏色和樣品不一樣。", py: "Yánsè hé yàngpǐn bù yíyàng.", en: "The color differs from the sample.", vi: "Màu sắc khác với mẫu.", id: "Warnanya berbeda dari sampel.", fil: "Iba ang kulay sa sample." },
+            { zh: "請用卡尺量。", py: "Qǐng yòng kǎchǐ liáng.", en: "Please measure with calipers.", vi: "Vui lòng đo bằng thước cặp.", id: "Tolong ukur dengan jangka sorong.", fil: "Pakisukat gamit ang caliper." },
+            { zh: "檢驗結果要記錄。", py: "Jiǎnyàn jiéguǒ yào jìlù.", en: "Record the inspection results.", vi: "Kết quả kiểm tra phải ghi lại.", id: "Hasil pemeriksaan harus dicatat.", fil: "Dapat itala ang resulta ng pagsusuri." },
+            { zh: "全檢還是抽檢？", py: "Quánjiǎn háishì chōujiǎn?", en: "Full inspection or sampling inspection?", vi: "Kiểm tra toàn bộ hay kiểm tra mẫu?", id: "Pemeriksaan penuh atau sampling?", fil: "Buong pagsusuri o sampling?" },
+            { type: "vocab", words: [
+              ["檢驗", "jiǎnyàn", "inspection", "kiểm tra", "pemeriksaan", "pagsusuri"],
+              ["外觀", "wàiguān", "appearance", "ngoại quan", "tampilan", "panlabas na anyo"],
+              ["公差", "gōngchā", "tolerance", "dung sai", "toleransi", "tolerance"],
+              ["抽樣", "chōuyàng", "sampling", "lấy mẫu", "pengambilan sampel", "sampling"],
+              ["合格", "hégé", "pass", "đạt", "lulus", "pasado"],
+              ["不合格", "bù hégé", "fail", "không đạt", "tidak lulus", "bagsak"],
+              ["樣品", "yàngpǐn", "sample", "mẫu", "sampel", "sample"],
+              ["卡尺", "kǎchǐ", "calipers", "thước cặp", "jangka sorong", "caliper"]
+            ] }
+          ]
+        },
+        {
+          key: "c3", course: true, week: 3, chip: "第3週", zh: "不良處理與回報",
+          name: { en: "Week 3: Defect Handling & Reporting", vi: "Tuần 3: Xử lý hàng lỗi & báo cáo", id: "Minggu 3: Penanganan Cacat & Pelaporan", fil: "Linggo 3: Paghawak ng Depekto at Pag-uulat" },
+          desc: { en: "Label and quarantine defects, return goods, report, rework, and special acceptance.", vi: "Dán nhãn và cách ly hàng lỗi, trả hàng, báo cáo, làm lại và chấp nhận đặc biệt.", id: "Tempel label dan karantina produk cacat, pengembalian, laporan, pengerjaan ulang, dan penerimaan khusus.", fil: "Lagyan ng label at i-quarantine ang depektibo, ibalik, iuulat, i-rework, at special acceptance." },
+          cards: [
+            { zh: "不良品請貼紅色標籤。", py: "Bùliángpǐn qǐng tiē hóngsè biāoqiān.", en: "Put a red label on defective products.", vi: "Hàng lỗi vui lòng dán nhãn đỏ.", id: "Produk cacat tolong tempel label merah.", fil: "Lagyan ng pulang label ang depektibong produkto." },
+            { zh: "不良品放隔離區。", py: "Bùliángpǐn fàng gélí qū.", en: "Put defective products in the quarantine area.", vi: "Hàng lỗi để ở khu cách ly.", id: "Produk cacat letakkan di area karantina.", fil: "Ilagay ang depektibo sa quarantine area." },
+            { zh: "這批要退貨。", py: "Zhè pī yào tuìhuò.", en: "This batch will be returned.", vi: "Lô này sẽ trả hàng.", id: "Batch ini akan dikembalikan.", fil: "Ibabalik ang batch na ito." },
+            { zh: "請拍照存證。", py: "Qǐng pāizhào cúnzhèng.", en: "Please take photos as evidence.", vi: "Vui lòng chụp ảnh làm bằng chứng.", id: "Tolong foto sebagai bukti.", fil: "Pakikuhanan ng litrato bilang ebidensya." },
+            { zh: "不良原因是什麼？", py: "Bùliáng yuányīn shì shénme?", en: "What is the cause of the defect?", vi: "Nguyên nhân lỗi là gì?", id: "Apa penyebab cacatnya?", fil: "Ano ang sanhi ng depekto?" },
+            { zh: "請回報主管。", py: "Qǐng huíbào zhǔguǎn.", en: "Please report to the supervisor.", vi: "Vui lòng báo cáo cấp trên.", id: "Tolong laporkan ke atasan.", fil: "Pakiuulat sa supervisor." },
+            { zh: "可以重工嗎？", py: "Kěyǐ chónggōng ma?", en: "Can it be reworked?", vi: "Có thể làm lại không?", id: "Bisakah dikerjakan ulang?", fil: "Maaari bang i-rework?" },
+            { zh: "特採要主管簽名。", py: "Tècǎi yào zhǔguǎn qiānmíng.", en: "Special acceptance needs the supervisor's signature.", vi: "Chấp nhận đặc biệt cần chữ ký cấp trên.", id: "Penerimaan khusus perlu tanda tangan atasan.", fil: "Kailangan ng pirma ng supervisor ang special acceptance." },
+            { zh: "不良率太高了。", py: "Bùliánglǜ tài gāo le.", en: "The defect rate is too high.", vi: "Tỷ lệ lỗi quá cao.", id: "Tingkat cacatnya terlalu tinggi.", fil: "Masyadong mataas ang defect rate." },
+            { zh: "請開異常單。", py: "Qǐng kāi yìchángdān.", en: "Please issue an abnormality report form.", vi: "Vui lòng lập phiếu bất thường.", id: "Tolong buat formulir abnormalitas.", fil: "Pakigawa ng abnormality report." },
+            { zh: "廠商要改善。", py: "Chǎngshāng yào gǎishàn.", en: "The vendor must improve.", vi: "Nhà cung cấp phải cải thiện.", id: "Vendor harus memperbaiki.", fil: "Kailangang mag-improve ang vendor." },
+            { type: "vocab", words: [
+              ["不良品", "bùliángpǐn", "defective product", "hàng lỗi", "produk cacat", "depektibong produkto"],
+              ["隔離區", "gélí qū", "quarantine area", "khu cách ly", "area karantina", "quarantine area"],
+              ["退貨", "tuìhuò", "return goods", "trả hàng", "pengembalian barang", "ibalik ang kalakal"],
+              ["重工", "chónggōng", "rework", "làm lại", "pengerjaan ulang", "rework"],
+              ["特採", "tècǎi", "special acceptance", "chấp nhận đặc biệt", "penerimaan khusus", "special acceptance"],
+              ["異常單", "yìchángdān", "abnormality form", "phiếu bất thường", "formulir abnormalitas", "abnormality report"],
+              ["不良率", "bùliánglǜ", "defect rate", "tỷ lệ lỗi", "tingkat cacat", "defect rate"]
+            ] }
+          ]
+        },
+        {
+          key: "c4", course: true, week: 4, chip: "第4週", zh: "入庫與文件簽核",
+          name: { en: "Week 4: Storage & Document Sign-off", vi: "Tuần 4: Nhập kho & ký duyệt chứng từ", id: "Minggu 4: Penyimpanan & Penandatanganan Dokumen", fil: "Linggo 4: Pag-iimbak at Pagpirma ng Dokumento" },
+          desc: { en: "Inspection reports, sign-off, shelving, system entry, and closing the batch.", vi: "Báo cáo kiểm tra, ký duyệt, xếp lên kệ, nhập hệ thống và kết thúc lô hàng.", id: "Laporan pemeriksaan, penandatanganan, peletakan di rak, pencatatan sistem, dan penutupan batch.", fil: "Inspection report, pagpirma, paglalagay sa estante, pagtala sa sistema, at pagsasara ng batch." },
+          cards: [
+            { zh: "檢驗合格，可以入庫。", py: "Jiǎnyàn hégé, kěyǐ rùkù.", en: "Inspection passed; it can go into storage.", vi: "Kiểm tra đạt, có thể nhập kho.", id: "Pemeriksaan lulus, bisa masuk gudang.", fil: "Pasado sa pagsusuri, maaari nang ipasok sa bodega." },
+            { zh: "請填寫檢驗報告。", py: "Qǐng tiánxiě jiǎnyàn bàogào.", en: "Please fill out the inspection report.", vi: "Vui lòng điền báo cáo kiểm tra.", id: "Tolong isi laporan pemeriksaan.", fil: "Pakisagutan ang inspection report." },
+            { zh: "請在這裡簽名。", py: "Qǐng zài zhèlǐ qiānmíng.", en: "Please sign here.", vi: "Vui lòng ký ở đây.", id: "Tolong tanda tangan di sini.", fil: "Pakipirma dito." },
+            { zh: "文件齊全嗎？", py: "Wénjiàn qíquán ma?", en: "Are the documents complete?", vi: "Chứng từ đầy đủ chưa?", id: "Apakah dokumennya lengkap?", fil: "Kumpleto ba ang mga dokumento?" },
+            { zh: "少了出貨單。", py: "Shǎo le chūhuòdān.", en: "The shipping note is missing.", vi: "Thiếu phiếu xuất hàng.", id: "Surat pengirimannya kurang.", fil: "Kulang ang shipping note." },
+            { zh: "請上架到 B 區。", py: "Qǐng shàngjià dào B qū.", en: "Please shelve it in Area B.", vi: "Vui lòng xếp lên kệ khu B.", id: "Tolong letakkan di rak area B.", fil: "Pakilagay sa estante sa Area B." },
+            { zh: "庫存數量更新了嗎？", py: "Kùcún shùliàng gēngxīn le ma?", en: "Has the inventory quantity been updated?", vi: "Số lượng tồn kho đã cập nhật chưa?", id: "Apakah jumlah stok sudah diperbarui?", fil: "Na-update na ba ang bilang ng stock?" },
+            { zh: "請登錄系統。", py: "Qǐng dēnglù xìtǒng.", en: "Please log it into the system.", vi: "Vui lòng nhập vào hệ thống.", id: "Tolong masukkan ke sistem.", fil: "Pakitala sa sistema." },
+            { zh: "單據交給採購。", py: "Dānjù jiāo gěi cǎigòu.", en: "Give the documents to Purchasing.", vi: "Chứng từ giao cho bộ phận mua hàng.", id: "Dokumen serahkan ke bagian pembelian.", fil: "Ibigay ang dokumento sa Purchasing." },
+            { zh: "這批結案了。", py: "Zhè pī jié'àn le.", en: "This batch is closed.", vi: "Lô này đã kết thúc.", id: "Batch ini sudah selesai.", fil: "Tapos na ang batch na ito." },
+            { zh: "下次交期請準時。", py: "Xià cì jiāoqī qǐng zhǔnshí.", en: "Please deliver on time next time.", vi: "Lần sau vui lòng giao đúng hẹn.", id: "Lain kali tolong kirim tepat waktu.", fil: "Sa susunod, pakihated sa tamang oras." },
+            { type: "vocab", words: [
+              ["入庫", "rùkù", "put into storage", "nhập kho", "masuk gudang", "ipasok sa bodega"],
+              ["檢驗報告", "jiǎnyàn bàogào", "inspection report", "báo cáo kiểm tra", "laporan pemeriksaan", "inspection report"],
+              ["簽核", "qiānhé", "sign-off", "ký duyệt", "penandatanganan", "pagpirma"],
+              ["上架", "shàngjià", "shelve", "xếp lên kệ", "letakkan di rak", "ilagay sa estante"],
+              ["登錄", "dēnglù", "log into system", "nhập hệ thống", "masukkan ke sistem", "itala sa sistema"],
+              ["單據", "dānjù", "documents", "chứng từ", "dokumen", "dokumento"],
+              ["結案", "jié'àn", "case closed", "kết thúc", "selesai", "tapos na"]
+            ] }
+          ]
+        }
+      ];
+      /* Every built-in page in order: 4 scenarios, then the 4 course
+         weeks. Card/vocabulary indexes (data-sc) address this list. */
+      var ALL_SCENARIOS = SCENARIOS.concat(COURSE_WEEKS);
 
       /* Key vocabulary for every sentence card, keyed by the card's sentence.
          Each word: [zh, pinyin, part of speech, en, vi, id, fil].
@@ -1161,6 +1346,217 @@
         "請穿安全鞋。": [
           ["穿", "chuān", "v", "wear (clothes, shoes)", "mặc, mang", "memakai", "isuot"],
           ["安全鞋", "ānquánxié", "n", "safety shoes", "giày bảo hộ", "sepatu keselamatan", "safety shoes"]
+        ],
+        "這是託工單，請核對料號。": [
+          ["託工單", "tuōgōngdān", "n", "outsourcing work order", "phiếu gia công", "surat perintah maklon", "work order"],
+          ["核對", "héduì", "v", "verify", "đối chiếu", "mencocokkan", "suriin"],
+          ["料號", "liàohào", "n", "part number", "mã hàng", "nomor barang", "part number"]
+        ],
+        "加工數量是多少？": [
+          ["加工", "jiāgōng", "n", "processing", "gia công", "pengerjaan", "pagproseso"],
+          ["數量", "shùliàng", "n", "quantity", "số lượng", "jumlah", "bilang"],
+          ["多少", "duōshao", "pron", "how much, how many", "bao nhiêu", "berapa", "magkano, ilan"]
+        ],
+        "送回來的數量對嗎？": [
+          ["送回", "sònghuí", "v", "send back", "gửi trả", "mengembalikan", "ibalik"],
+          ["數量", "shùliàng", "n", "quantity", "số lượng", "jumlah", "bilang"],
+          ["對", "duì", "adj", "correct", "đúng", "benar", "tama"]
+        ],
+        "請把進料放在待檢區。": [
+          ["進料", "jìnliào", "n", "incoming material", "hàng nhập", "bahan masuk", "papasok na materyales"],
+          ["放", "fàng", "v", "put, place", "để, đặt", "meletakkan", "ilagay"],
+          ["待檢區", "dàijiǎn qū", "n", "inspection-waiting area", "khu chờ kiểm tra", "area menunggu pemeriksaan", "waiting-for-inspection area"]
+        ],
+        "還沒檢驗，不要入庫。": [
+          ["還沒", "hái méi", "adv", "not yet", "chưa", "belum", "hindi pa"],
+          ["檢驗", "jiǎnyàn", "v", "inspect; inspection", "kiểm tra", "memeriksa; pemeriksaan", "suriin; pagsusuri"],
+          ["不要", "búyào", "phrase", "don't", "đừng", "jangan", "huwag"],
+          ["入庫", "rùkù", "v", "put into storage", "nhập kho", "masuk gudang", "ipasok sa bodega"]
+        ],
+        "這批是託工加工回來的。": [
+          ["批", "pī", "mw", "batch, lot", "lô", "batch", "batch"],
+          ["託工", "tuōgōng", "n", "outsourced processing", "gia công", "maklon", "outsourced processing"],
+          ["加工", "jiāgōng", "n", "processing", "gia công", "pengerjaan", "pagproseso"],
+          ["回來", "huílái", "v", "come back", "trở về, gửi trả", "kembali", "bumalik"]
+        ],
+        "請確認加工廠名稱。": [
+          ["確認", "quèrèn", "v", "confirm", "xác nhận", "konfirmasi", "kumpirmahin"],
+          ["加工廠", "jiāgōngchǎng", "n", "processing factory", "xưởng gia công", "pabrik pengerjaan", "pabrikang nagproseso"],
+          ["名稱", "míngchēng", "n", "name", "tên", "nama", "pangalan"]
+        ],
+        "交回日期是今天嗎？": [
+          ["交回", "jiāohuí", "v", "return (goods)", "trả hàng", "mengembalikan", "ibalik"],
+          ["日期", "rìqī", "n", "date", "ngày", "tanggal", "petsa"],
+          ["今天", "jīntiān", "n", "today", "hôm nay", "hari ini", "ngayon"]
+        ],
+        "數量少了，請聯絡廠商。": [
+          ["數量", "shùliàng", "n", "quantity", "số lượng", "jumlah", "bilang"],
+          ["少", "shǎo", "v", "to be short, less", "thiếu", "kurang", "kulang"],
+          ["聯絡", "liánluò", "v", "contact", "liên hệ", "menghubungi", "kontakin"],
+          ["廠商", "chǎngshāng", "n", "vendor", "nhà cung cấp", "vendor", "vendor"]
+        ],
+        "請在進料單上登記。": [
+          ["進料單", "jìnliàodān", "n", "incoming material form", "phiếu nhập hàng", "formulir bahan masuk", "incoming material form"],
+          ["登記", "dēngjì", "v", "register", "ghi chép", "mencatat", "itala"]
+        ],
+        "這批先送檢驗。": [
+          ["批", "pī", "mw", "batch, lot", "lô", "batch", "batch"],
+          ["先", "xiān", "adv", "first", "trước", "dulu", "muna"],
+          ["送", "sòng", "v", "send", "gửi", "mengirim", "ipadala"],
+          ["檢驗", "jiǎnyàn", "n", "inspection", "kiểm tra", "pemeriksaan", "pagsusuri"]
+        ],
+        "請先做外觀檢驗。": [
+          ["先", "xiān", "adv", "first", "trước", "dulu", "muna"],
+          ["外觀", "wàiguān", "n", "appearance", "ngoại quan", "tampilan", "panlabas na anyo"],
+          ["檢驗", "jiǎnyàn", "n", "inspection", "kiểm tra", "pemeriksaan", "pagsusuri"]
+        ],
+        "表面有刮傷。": [
+          ["表面", "biǎomiàn", "n", "surface", "bề mặt", "permukaan", "ibabaw"],
+          ["刮傷", "guāshāng", "n", "scratch", "vết xước", "goresan", "gasgas"]
+        ],
+        "請量尺寸，公差是多少？": [
+          ["量", "liáng", "v", "measure", "đo", "mengukur", "sukatin"],
+          ["尺寸", "chǐcùn", "n", "size", "kích thước", "ukuran", "sukat"],
+          ["公差", "gōngchā", "n", "tolerance", "dung sai", "toleransi", "tolerance"],
+          ["多少", "duōshao", "pron", "how much, how many", "bao nhiêu", "berapa", "magkano, ilan"]
+        ],
+        "尺寸在公差範圍內。": [
+          ["尺寸", "chǐcùn", "n", "size", "kích thước", "ukuran", "sukat"],
+          ["公差", "gōngchā", "n", "tolerance", "dung sai", "toleransi", "tolerance"],
+          ["範圍", "fànwéi", "n", "range, scope", "phạm vi, dung sai", "batas, rentang", "saklaw"],
+          ["內", "nèi", "n", "inside, within", "trong", "dalam", "loob"]
+        ],
+        "抽樣檢查十件。": [
+          ["抽樣", "chōuyàng", "v", "sample; sampling", "lấy mẫu", "mengambil sampel; pengambilan sampel", "mag-sample; sampling"],
+          ["檢查", "jiǎnchá", "v", "inspect, check", "kiểm tra", "memeriksa", "suriin"],
+          ["件", "jiàn", "mw", "piece", "cái", "buah", "piraso"]
+        ],
+        "這件合格。": [
+          ["件", "jiàn", "mw", "piece", "cái", "buah", "piraso"],
+          ["合格", "hégé", "adj", "pass, qualified", "đạt", "lulus", "pasado"]
+        ],
+        "這件不合格。": [
+          ["件", "jiàn", "mw", "piece", "cái", "buah", "piraso"],
+          ["不合格", "bù hégé", "adj", "fail, not qualified", "không đạt", "tidak lulus", "bagsak"]
+        ],
+        "顏色和樣品不一樣。": [
+          ["顏色", "yánsè", "n", "color", "màu sắc", "warna", "kulay"],
+          ["樣品", "yàngpǐn", "n", "sample", "mẫu", "sampel", "sample"],
+          ["不一樣", "bù yíyàng", "phrase", "different", "khác", "berbeda", "iba"]
+        ],
+        "請用卡尺量。": [
+          ["用", "yòng", "v", "use", "dùng", "memakai, menggunakan", "gamitin"],
+          ["卡尺", "kǎchǐ", "n", "calipers", "thước cặp", "jangka sorong", "caliper"],
+          ["量", "liáng", "v", "measure", "đo", "mengukur", "sukatin"]
+        ],
+        "檢驗結果要記錄。": [
+          ["檢驗", "jiǎnyàn", "n", "inspection", "kiểm tra", "pemeriksaan", "pagsusuri"],
+          ["結果", "jiéguǒ", "n", "result", "kết quả", "hasil", "resulta"],
+          ["記錄", "jìlù", "v", "record", "ghi lại", "mencatat", "itala"]
+        ],
+        "全檢還是抽檢？": [
+          ["全檢", "quánjiǎn", "n", "full inspection", "kiểm tra toàn bộ", "pemeriksaan penuh", "buong pagsusuri"],
+          ["還是", "háishì", "conj", "or (in a question)", "hay là", "atau", "o"],
+          ["抽檢", "chōujiǎn", "n", "sampling inspection", "kiểm tra mẫu", "pemeriksaan sampling", "sampling na pagsusuri"]
+        ],
+        "不良品請貼紅色標籤。": [
+          ["不良品", "bùliángpǐn", "n", "defective product", "hàng lỗi", "produk cacat", "depektibong produkto"],
+          ["貼", "tiē", "v", "stick, paste", "dán", "menempel", "idikit, lagyan"],
+          ["紅色", "hóngsè", "n", "red", "màu đỏ", "merah", "pula"],
+          ["標籤", "biāoqiān", "n", "label", "nhãn", "label", "label"]
+        ],
+        "不良品放隔離區。": [
+          ["不良品", "bùliángpǐn", "n", "defective product", "hàng lỗi", "produk cacat", "depektibong produkto"],
+          ["放", "fàng", "v", "put, place", "để, đặt", "meletakkan", "ilagay"],
+          ["隔離區", "gélí qū", "n", "quarantine area", "khu cách ly", "area karantina", "quarantine area"]
+        ],
+        "這批要退貨。": [
+          ["批", "pī", "mw", "batch, lot", "lô", "batch", "batch"],
+          ["退貨", "tuìhuò", "v", "return goods", "trả hàng", "mengembalikan barang", "ibalik ang kalakal"]
+        ],
+        "請拍照存證。": [
+          ["拍照", "pāizhào", "v", "take a photo", "chụp ảnh", "memfoto", "kumuha ng litrato"],
+          ["存證", "cúnzhèng", "v", "keep as evidence", "làm bằng chứng", "sebagai bukti", "bilang ebidensya"]
+        ],
+        "不良原因是什麼？": [
+          ["不良", "bùliáng", "adj", "defective", "lỗi", "cacat", "depektibo"],
+          ["原因", "yuányīn", "n", "cause, reason", "nguyên nhân", "penyebab", "sanhi"],
+          ["什麼", "shénme", "pron", "what", "gì", "apa", "ano"]
+        ],
+        "請回報主管。": [
+          ["回報", "huíbào", "v", "report back", "báo cáo", "melaporkan", "iuulat"],
+          ["主管", "zhǔguǎn", "n", "supervisor", "cấp trên", "atasan", "supervisor"]
+        ],
+        "可以重工嗎？": [
+          ["可以", "kěyǐ", "v", "can, may", "có thể", "bisa, dapat", "maaari"],
+          ["重工", "chónggōng", "v", "rework", "làm lại", "mengerjakan ulang", "i-rework"]
+        ],
+        "特採要主管簽名。": [
+          ["特採", "tècǎi", "n", "special acceptance", "chấp nhận đặc biệt", "penerimaan khusus", "special acceptance"],
+          ["主管", "zhǔguǎn", "n", "supervisor", "cấp trên", "atasan", "supervisor"],
+          ["簽名", "qiānmíng", "v", "sign (one's name)", "ký tên", "tanda tangan", "pumirma"]
+        ],
+        "不良率太高了。": [
+          ["不良率", "bùliánglǜ", "n", "defect rate", "tỷ lệ lỗi", "tingkat cacat", "defect rate"],
+          ["太", "tài", "adv", "too", "quá", "terlalu", "masyado"],
+          ["高", "gāo", "adj", "high", "cao", "tinggi", "mataas"]
+        ],
+        "請開異常單。": [
+          ["開", "kāi", "v", "issue (a form)", "lập", "membuat", "gumawa"],
+          ["異常單", "yìchángdān", "n", "abnormality form", "phiếu bất thường", "formulir abnormalitas", "abnormality report"]
+        ],
+        "廠商要改善。": [
+          ["廠商", "chǎngshāng", "n", "vendor", "nhà cung cấp", "vendor", "vendor"],
+          ["改善", "gǎishàn", "v", "improve", "cải thiện", "memperbaiki", "mag-improve"]
+        ],
+        "檢驗合格，可以入庫。": [
+          ["檢驗", "jiǎnyàn", "n", "inspection", "kiểm tra", "pemeriksaan", "pagsusuri"],
+          ["合格", "hégé", "adj", "pass, qualified", "đạt", "lulus", "pasado"],
+          ["可以", "kěyǐ", "v", "can, may", "có thể", "bisa, dapat", "maaari"],
+          ["入庫", "rùkù", "v", "put into storage", "nhập kho", "masuk gudang", "ipasok sa bodega"]
+        ],
+        "請填寫檢驗報告。": [
+          ["填寫", "tiánxiě", "v", "fill out", "điền", "mengisi", "sagutan"],
+          ["檢驗報告", "jiǎnyàn bàogào", "n", "inspection report", "báo cáo kiểm tra", "laporan pemeriksaan", "inspection report"]
+        ],
+        "請在這裡簽名。": [
+          ["這裡", "zhèlǐ", "pron", "here", "ở đây", "di sini", "dito"],
+          ["簽名", "qiānmíng", "v", "sign (one's name)", "ký tên", "tanda tangan", "pumirma"]
+        ],
+        "文件齊全嗎？": [
+          ["文件", "wénjiàn", "n", "documents", "chứng từ", "dokumen", "dokumento"],
+          ["齊全", "qíquán", "adj", "complete", "đầy đủ", "lengkap", "kumpleto"]
+        ],
+        "少了出貨單。": [
+          ["少", "shǎo", "v", "to be short, less", "thiếu", "kurang", "kulang"],
+          ["出貨單", "chūhuòdān", "n", "shipping note", "phiếu xuất hàng", "surat pengiriman", "shipping note"]
+        ],
+        "請上架到 B 區。": [
+          ["上架", "shàngjià", "v", "shelve", "xếp lên kệ", "meletakkan di rak", "ilagay sa estante"],
+          ["區", "qū", "n", "area, zone", "khu", "area", "area"]
+        ],
+        "庫存數量更新了嗎？": [
+          ["庫存", "kùcún", "n", "inventory", "tồn kho", "stok", "stock"],
+          ["數量", "shùliàng", "n", "quantity", "số lượng", "jumlah", "bilang"],
+          ["更新", "gēngxīn", "v", "update", "cập nhật", "memperbarui", "i-update"]
+        ],
+        "請登錄系統。": [
+          ["登錄", "dēnglù", "v", "log into the system", "nhập vào hệ thống", "memasukkan ke sistem", "itala sa sistema"],
+          ["系統", "xìtǒng", "n", "system", "hệ thống", "sistem", "sistema"]
+        ],
+        "單據交給採購。": [
+          ["單據", "dānjù", "n", "documents", "chứng từ", "dokumen", "dokumento"],
+          ["交給", "jiāo gěi", "v", "give to, hand over", "giao cho", "menyerahkan", "ibigay"],
+          ["採購", "cǎigòu", "n", "purchasing (department)", "bộ phận mua hàng", "bagian pembelian", "Purchasing"]
+        ],
+        "這批結案了。": [
+          ["批", "pī", "mw", "batch, lot", "lô", "batch", "batch"],
+          ["結案", "jié'àn", "v", "close a case", "kết thúc", "selesai", "tapos na"]
+        ],
+        "下次交期請準時。": [
+          ["下次", "xià cì", "phrase", "next time", "lần sau", "lain kali", "sa susunod"],
+          ["交期", "jiāoqī", "n", "delivery date", "thời gian giao hàng", "jadwal pengiriman", "petsa ng paghahatid"],
+          ["準時", "zhǔnshí", "adj", "on time", "đúng hẹn", "tepat waktu", "sa tamang oras"]
         ]
       };
       /* Part of speech for words on the vocabulary / numbers cards. */
@@ -1171,14 +1567,20 @@
         "箱": "mw", "公斤": "unit", "安全帽": "n", "手套": "n", "口罩": "n",
         "護目鏡": "n", "滅火器": "n", "警示標誌": "n",
         "百": "num", "千": "num", "萬": "num", "點": "n",
-        "公分": "unit", "公尺": "unit", "毫米": "unit"
+        "公分": "unit", "公尺": "unit", "毫米": "unit",
+        "託工單": "n", "進料": "n", "待檢區": "n", "核對": "v", "加工廠": "n", "登記": "v",
+        "檢驗": "n", "外觀": "n", "公差": "n", "抽樣": "n", "合格": "adj", "不合格": "adj",
+        "樣品": "n", "卡尺": "n", "不良品": "n", "隔離區": "n", "退貨": "v", "重工": "v",
+        "特採": "n", "異常單": "n", "不良率": "n", "入庫": "v", "檢驗報告": "n", "簽核": "n",
+        "上架": "v", "登錄": "v", "單據": "n", "結案": "v"
       };
 
-      /* filter is the current page: "home" (scenario directory + own
-         sentences) or a scenario key ("s1".."s4", that scenario's own
-         page). A non-empty query turns the page into search results:
-         from home it searches all 48 cards, from a scenario page only
-         that scenario. */
+      /* filter is the current page: "home" (directory + course + own
+         sentences), "course" (course overview), or a scenario/week
+         key ("s1".."s4" / "c1".."c4", that page). A non-empty query
+         turns the page into search results: from home it searches all
+         96 cards, from the course overview the 48 course cards, from a
+         scenario/week page only that page. */
       var state = { lang: "en", filter: "home", query: "" };
       var LANG_IDX = { en: 2, vi: 3, id: 4, fil: 5 };
       var SPEAKER = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
@@ -1303,13 +1705,18 @@
 
       function renderTabs() {
         var ui = UI[state.lang];
+        var inCourse = state.filter === "course" ||
+          COURSE_WEEKS.some(function (sc) { return sc.key === state.filter; });
         var html = '<button type="button" class="tab" data-filter="home" aria-pressed="' + (state.filter === "home") + '">' +
-          '<span class="tab-zh">主畫面</span><span class="tab-sub">' + esc(ui.home) + " · " + esc(ui.directory) + "</span></button>";
-        SCENARIOS.forEach(function (sc, i) {
+          '<span class="tab-zh">主畫面</span><span class="tab-sub">' + esc(ui.home) + " \u00b7 " + esc(ui.directory) + "</span></button>";
+        SCENARIOS.forEach(function (sc) {
           html += '<button type="button" class="tab" data-filter="' + sc.key + '" aria-pressed="' + (state.filter === sc.key) + '">' +
             '<span class="tab-zh"><span class="dot" style="background:var(--' + sc.key + ')"></span>' + esc(sc.zh) + "</span>" +
             '<span class="tab-sub">' + esc(sc.name[state.lang]) + "</span></button>";
         });
+        html += '<button type="button" class="tab" data-filter="course" aria-pressed="' + inCourse + '">' +
+          '<span class="tab-zh"><span class="dot" style="background:var(--c1)"></span>託工檢驗課程</span>' +
+          '<span class="tab-sub">' + esc(ui.course) + " \u00b7 48 " + esc(ui.cards) + "</span></button>";
         tabsEl.innerHTML = html;
       }
 
@@ -1322,7 +1729,7 @@
             esc(w[0]) + "</button>";
         }).join("");
         return '<article class="card" data-speak="' + esc(card.zh) + '" tabindex="0" role="button" aria-label="' + esc(card.zh) + '">' +
-          '<div class="card-top"><span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + esc(sc.zh) + '</span>' +
+          '<div class="card-top"><span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + esc(sc.chip || sc.zh) + '</span>' +
           '<span class="card-no">' + no + " / 12</span></div>" +
           '<p class="zh" lang="zh-Hant">' + charButtons(card.zh, card.zh, card.py) + "</p>" +
           '<p class="pinyin">' + esc(card.py) + "</p>" +
@@ -1356,63 +1763,125 @@
               '" aria-label="學習新詞彙：' + esc(w[0]) + " · " + esc(vui.learn) + '">' + BOOK + "</button></li>";
         }).join("");
         return '<article class="card list-card">' +
-          '<div class="card-top"><span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + esc(sc.zh) + '</span>' +
+          '<div class="card-top"><span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + esc(sc.chip || sc.zh) + '</span>' +
           '<span class="card-no">' + no + " / 12</span></div>" +
           '<p class="list-title" lang="zh-Hant">' + titleZh + "</p>" +
           '<p class="list-sub">' + esc(titleSub) + "</p>" +
           '<ul class="word-list">' + rows + "</ul></article>";
       }
 
-      /* Home page directory: one large tappable entry per scenario. */
+      /* One large tappable directory entry (scenario or course week). */
+      function dirCardHtml(sc, numLabel) {
+        var ui = UI[state.lang];
+        return '<button type="button" class="dir-card" data-open-scenario="' + sc.key + '"' +
+          ' style="--dir:var(--' + sc.key + ');--dir-bg:var(--' + sc.key + '-bg)"' +
+          ' aria-label="' + esc((sc.chip ? sc.chip + " " : "") + sc.zh) + " \u00b7 " + esc(sc.name[state.lang]) + '">' +
+          '<span class="dir-top"><span class="dir-num">' + esc(numLabel) + "</span>" +
+          '<span class="dir-count">12 張 \u00b7 12 ' + esc(ui.cards) + "</span></span>" +
+          '<span class="dir-zh" lang="zh-Hant">' + esc(sc.zh) + "</span>" +
+          '<span class="dir-name">' + esc(sc.name[state.lang]) + "</span>" +
+          '<span class="dir-desc">' + esc(sc.desc[state.lang]) + "</span>" +
+          '<span class="dir-open">開始學習 \u00b7 ' + esc(ui.start) + " \u2192</span></button>";
+      }
+
+      /* Course series section: distinct from the scenario directory,
+         with the week progression 第1週 \u2192 第4週 up front. Used on the
+         home page and as the course overview page. */
+      function courseSectionHtml() {
+        var ui = UI[state.lang];
+        return '<section class="course-section" aria-label="託工進料檢驗 4 週課程">' +
+          '<div class="directory-head"><span class="course-badge">課程系列 \u00b7 ' + esc(ui.course) + "</span>" +
+          "<h2>託工進料檢驗 4 週課程</h2>" +
+          '<span class="directory-sub">' + esc(ui.courseName) + "</span></div>" +
+          '<p class="directory-hint">依實務流程分 4 個學習分項，共 48 張 \u00b7 ' + esc(ui.courseHint) + "</p>" +
+          '<div class="progression" aria-label="課程進度">' +
+          COURSE_WEEKS.map(function (sc, wi) {
+            return (wi ? '<span class="prog-arrow" aria-hidden="true">\u2192</span>' : "") +
+              '<button type="button" data-open-scenario="' + sc.key + '">第' + sc.week + "週</button>";
+          }).join("") + "</div>" +
+          '<div class="dir-grid">' +
+          COURSE_WEEKS.map(function (sc) { return dirCardHtml(sc, "第" + sc.week + "週 / 4"); }).join("") +
+          "</div>" +
+          (state.filter === "course" ? "" :
+            '<button type="button" class="course-overview-btn" data-open-scenario="course">' +
+            "課程總覽 \u00b7 " + esc(ui.courseHome) + " \u2192</button>") +
+          "</section>";
+      }
+
+      /* Home page directory: scenario entries, then the course series. */
       function directoryHtml() {
         var ui = UI[state.lang];
         return '<section class="directory" aria-label="情境目錄">' +
           '<div class="directory-head"><h2>情境目錄</h2>' +
           '<span class="directory-sub">' + esc(ui.directory) + "</span></div>" +
-          '<p class="directory-hint">選一個情境開始學習 · ' + esc(ui.directoryHint) + "</p>" +
+          '<p class="directory-hint">選一個情境開始學習 \u00b7 ' + esc(ui.directoryHint) + "</p>" +
           '<div class="dir-grid">' +
-          SCENARIOS.map(function (sc, si) {
-            return '<button type="button" class="dir-card" data-open-scenario="' + sc.key + '"' +
-              ' style="--dir:var(--' + sc.key + ');--dir-bg:var(--' + sc.key + '-bg)"' +
-              ' aria-label="' + esc(sc.zh) + " · " + esc(sc.name[state.lang]) + '">' +
-              '<span class="dir-top"><span class="dir-num">' + (si + 1) + " / 4</span>" +
-              '<span class="dir-count">12 張 · 12 ' + esc(ui.cards) + "</span></span>" +
-              '<span class="dir-zh" lang="zh-Hant">' + esc(sc.zh) + "</span>" +
-              '<span class="dir-name">' + esc(sc.name[state.lang]) + "</span>" +
-              '<span class="dir-desc">' + esc(sc.desc[state.lang]) + "</span>" +
-              '<span class="dir-open">開始學習 · ' + esc(ui.start) + " →</span></button>";
-          }).join("") +
-          "</div></section>";
+          SCENARIOS.map(function (sc, si) { return dirCardHtml(sc, (si + 1) + " / 4"); }).join("") +
+          "</div></section>" + courseSectionHtml();
       }
 
-      /* Prev / next scenario links at the foot of a scenario page. */
+      /* Prev / next links at the foot of a scenario or course-week page.
+         Scenarios cycle among themselves; course weeks step 第1週\u2192第4週
+         and end at the course overview. */
       function scenarioNavHtml(si) {
         var ui = UI[state.lang];
-        var prev = SCENARIOS[(si + SCENARIOS.length - 1) % SCENARIOS.length];
-        var next = SCENARIOS[(si + 1) % SCENARIOS.length];
-        function btn(sc, dir, labelZh, label) {
+        var sc = ALL_SCENARIOS[si];
+        function btn(key, zh, nameSub, dir, labelZh, label) {
           return '<button type="button" class="scenario-nav-btn' + (dir === "next" ? " next" : "") +
-            '" data-open-scenario="' + sc.key + '" aria-label="' + labelZh + "：" + esc(sc.zh) + " · " + esc(label) + '">' +
-            '<span class="nav-dir">' + (dir === "prev" ? "← " : "") + labelZh + " · " + esc(label) + (dir === "next" ? " →" : "") + "</span>" +
-            '<span class="nav-name" lang="zh-Hant">' + esc(sc.zh) + "</span>" +
-            '<span class="nav-name-sub">' + esc(sc.name[state.lang]) + "</span></button>";
+            '" data-open-scenario="' + key + '" aria-label="' + labelZh + "：" + esc(zh) + " \u00b7 " + esc(label) + '">' +
+            '<span class="nav-dir">' + (dir === "prev" ? "\u2190 " : "") + labelZh + " \u00b7 " + esc(label) + (dir === "next" ? " \u2192" : "") + "</span>" +
+            '<span class="nav-name" lang="zh-Hant">' + esc(zh) + "</span>" +
+            '<span class="nav-name-sub">' + esc(nameSub) + "</span></button>";
         }
-        return '<nav class="scenario-nav" aria-label="切換情境">' +
-          btn(prev, "prev", "上一個情境", ui.prevScenario) +
-          btn(next, "next", "下一個情境", ui.nextScenario) + "</nav>";
+        var prevHtml, nextHtml;
+        if (sc.course) {
+          var wi = sc.week - 1;
+          prevHtml = wi > 0
+            ? btn(COURSE_WEEKS[wi - 1].key, "第" + wi + "週 " + COURSE_WEEKS[wi - 1].zh,
+                  COURSE_WEEKS[wi - 1].name[state.lang], "prev", "上一週", ui.prevWeek)
+            : btn("course", "課程總覽", ui.courseHome, "prev", "課程", ui.course);
+          nextHtml = wi < COURSE_WEEKS.length - 1
+            ? btn(COURSE_WEEKS[wi + 1].key, "第" + (wi + 2) + "週 " + COURSE_WEEKS[wi + 1].zh,
+                  COURSE_WEEKS[wi + 1].name[state.lang], "next", "下一週", ui.nextWeek)
+            : btn("course", "課程總覽", ui.courseHome, "next", "課程", ui.course);
+        } else {
+          var prev = SCENARIOS[(si + SCENARIOS.length - 1) % SCENARIOS.length];
+          var next = SCENARIOS[(si + 1) % SCENARIOS.length];
+          prevHtml = btn(prev.key, prev.zh, prev.name[state.lang], "prev", "上一個情境", ui.prevScenario);
+          nextHtml = btn(next.key, next.zh, next.name[state.lang], "next", "下一個情境", ui.nextScenario);
+        }
+        return '<nav class="scenario-nav" aria-label="切換頁面">' + prevHtml + nextHtml + "</nav>";
+      }
+
+      /* Breadcrumb + week switcher on a course-week page:
+         課程 > 第X週, with the four 學習分項 as chips. */
+      function courseCrumbHtml(sc) {
+        var ui = UI[state.lang];
+        return '<nav class="breadcrumb" aria-label="課程路徑">' +
+          '<button type="button" data-open-scenario="course">託工進料檢驗 4 週課程</button>' +
+          '<span aria-hidden="true">\u203a</span>' +
+          '<span class="crumb-cur">第' + sc.week + "週 " + esc(sc.zh) + "</span>" +
+          '<span>' + esc(ui.course) + " \u203a " + esc(sc.name[state.lang]) + "</span></nav>" +
+          '<div class="week-chips" role="group" aria-label="學習分項">' +
+          COURSE_WEEKS.map(function (w) {
+            return '<button type="button" data-open-scenario="' + w.key +
+              '" aria-pressed="' + (w.key === sc.key) + '">第' + w.week + "週 " + esc(w.zh) + "</button>";
+          }).join("") + "</div>";
       }
 
       function render() {
         var ui = UI[state.lang];
         var isHome = state.filter === "home";
+        var isCourse = state.filter === "course";
         var searching = !!state.query;
-        document.getElementById("hint").textContent = "點卡聽中文，點詞彙學新詞，點漢字練筆順 · " + ui.hint;
-        document.getElementById("lang-label").textContent = "說明語言 · " + ui.langLabel;
+        document.getElementById("hint").textContent = "點卡聽中文，點詞彙學新詞，點漢字練筆順 \u00b7 " + ui.hint;
+        document.getElementById("lang-label").textContent = "說明語言 \u00b7 " + ui.langLabel;
         document.getElementById("foot").textContent = ui.foot + " " + ui.tapChar;
-        var authorCredit = "作者：Octaviawu · " + ui.author + ": Octaviawu";
+        var authorCredit = "作者：Octaviawu \u00b7 " + ui.author + ": Octaviawu";
         document.getElementById("author-credit").textContent = authorCredit;
         document.getElementById("author-foot").textContent = authorCredit;
-        searchEl.placeholder = (isHome ? "搜尋全部 48 張 · " : "搜尋本情境 · ") + ui.search;
+        searchEl.placeholder = (isHome ? "搜尋全部 96 張 \u00b7 "
+          : isCourse ? "搜尋課程 48 張 \u00b7 " : "搜尋本頁 \u00b7 ") + ui.search;
         document.querySelectorAll(".toolbar .segmented button[data-lang]").forEach(function (b) {
           b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
         });
@@ -1420,11 +1889,18 @@
         if (typeof renderMySentence === "function") renderMySentence();
 
         if (isHome && !searching) {
-          /* Home: scenario directory only; the own-sentence section
-             follows it in the DOM and the 48 cards live on their
-             scenario pages. */
+          /* Home: scenario directory + course series; the own-sentence
+             section follows it in the DOM and the cards live on their
+             scenario / week pages. */
           contentEl.innerHTML = directoryHtml();
-          countEl.innerHTML = "<strong>4</strong> 情境 · <strong>48</strong> " + esc(ui.cards);
+          countEl.innerHTML = "<strong>4</strong> 情境 \u00b7 <strong>4</strong> 週課程 \u00b7 <strong>96</strong> " + esc(ui.cards);
+          if (isVocabOpen()) renderVocab();
+          updateNav();
+          return;
+        }
+        if (isCourse && !searching) {
+          contentEl.innerHTML = courseSectionHtml();
+          countEl.innerHTML = "<strong>4</strong> 週 \u00b7 <strong>48</strong> " + esc(ui.cards);
           if (isVocabOpen()) renderVocab();
           updateNav();
           return;
@@ -1433,20 +1909,26 @@
         var shown = 0;
         var html = "";
         if (searching) {
-          html += '<div class="search-scope"><p class="scope-title">搜尋結果「' + esc(state.query) + "」· " +
+          html += '<div class="search-scope"><p class="scope-title">搜尋結果「' + esc(state.query) + "」\u00b7 " +
             esc(ui.searchResults) + '</p><p class="scope-sub">' +
-            (isHome ? "搜尋全部 48 張卡 · " + esc(ui.searchAll)
-                    : "只搜尋本情境 · " + esc(ui.searchHere)) + "</p></div>";
+            (isHome ? "搜尋全部 96 張卡 \u00b7 " + esc(ui.searchAll)
+              : isCourse ? "搜尋課程 48 張卡 \u00b7 " + esc(ui.searchCourse)
+              : "只搜尋本頁 \u00b7 " + esc(ui.searchHere)) + "</p></div>";
         }
-        SCENARIOS.forEach(function (sc, si) {
-          if (!isHome && state.filter !== sc.key) return;
+        ALL_SCENARIOS.forEach(function (sc, si) {
+          if (isCourse && !sc.course) return;
+          if (!isHome && !isCourse && state.filter !== sc.key) return;
           var cards = sc.cards
             .map(function (card, ci) { return { card: card, no: ci + 1, ci: ci }; })
             .filter(function (x) { return cardMatches(x.card, state.query); });
           if (!cards.length) return;
           shown += cards.length;
-          html += '<section class="scenario"><div class="scenario-head">' +
-            '<span class="num" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' + (si + 1) + " / 4</span>" +
+          var onOwnPage = state.filter === sc.key;
+          html += '<section class="scenario">' +
+            (sc.course && onOwnPage ? courseCrumbHtml(sc) : "") +
+            '<div class="scenario-head">' +
+            '<span class="num" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' +
+              (sc.course ? "第" + sc.week + "週 / 4" : (si + 1) + " / 4") + "</span>" +
             "<h2>" + esc(sc.zh) + '</h2><span class="scenario-sub">' + esc(sc.name[state.lang]) + "</span></div>" +
             '<p class="scenario-desc">' + esc(sc.desc[state.lang]) + "</p>" +
             '<div class="grid">' +
@@ -1454,12 +1936,13 @@
               return x.card.words ? listCard(sc, x.card, x.no, si, x.ci) : sentenceCard(sc, x.card, x.no, si, x.ci);
             }).join("") +
             "</div>" +
-            (!isHome && !searching ? scenarioNavHtml(si) : "") +
+            (onOwnPage && !searching ? scenarioNavHtml(si) : "") +
             "</section>";
         });
         contentEl.innerHTML = (shown ? html
-          : html + '<p class="empty">找不到符合的卡片 · ' + esc(ui.empty) + "</p>");
-        countEl.innerHTML = "<strong>" + shown + "</strong> / " + (isHome ? 48 : 12) + " " + esc(ui.cards);
+          : html + '<p class="empty">找不到符合的卡片 \u00b7 ' + esc(ui.empty) + "</p>");
+        countEl.innerHTML = "<strong>" + shown + "</strong> / " +
+          (isHome ? 96 : isCourse ? 48 : 12) + " " + esc(ui.cards);
         if (isVocabOpen()) renderVocab();
         updateNav();
       }
@@ -1675,7 +2158,7 @@
       var vocabOverlay = document.getElementById("vocab-overlay");
       var vocabState = { sc: 0, card: 0, word: null, focus: null, myId: null };
 
-      /* Common workplace / everyday words that are not on the 48 built-in
+      /* Common workplace / everyday words that are not on the 96 built-in
          cards, with translations, so custom sentences using them (e.g.
          我們公司進行年終物料盤點，將停止進貨及出貨) get correct vocabulary
          entries instead of an auto-translate round trip.
@@ -1737,7 +2220,7 @@
         "放假": ["fàngjià", "v", "have a holiday / day off", "nghỉ lễ, được nghỉ", "libur", "walang pasok, holiday"]
       };
 
-      /* Bundled dictionary from the 48 built-in cards (key words plus the
+      /* Bundled dictionary from the 96 built-in cards (key words plus the
          vocabulary/numbers lists), reused for custom-card words that
          already appear there so they need no Google Translate round trip. */
       var builtinDictCache = null;
@@ -1752,7 +2235,7 @@
             }
           });
         });
-        SCENARIOS.forEach(function (sc) {
+        ALL_SCENARIOS.forEach(function (sc) {
           sc.cards.forEach(function (card) {
             (card.words || []).forEach(function (w) {
               if (!dict[w[0]]) {
@@ -1782,7 +2265,7 @@
         return "";
       }
       /* Key words of a custom sentence, by dictionary-based longest-match
-         segmentation. The dictionary is every bundled word (48 cards +
+         segmentation. The dictionary is every bundled word (96 cards +
          EXTRA_WORDS) plus SEG_WORDS below. Intl.Segmenter tokens only add
          a small bonus when they already are dictionary words, so a browser
          segmentation that splits 我們公司 or keeps 12/21 date fragments can
@@ -1975,15 +2458,16 @@
                      custom: true, example: example };
           });
         }
-        var sc = SCENARIOS[vocabState.sc];
+        var sc = ALL_SCENARIOS[vocabState.sc];
         var card = sc.cards[vocabState.card];
         if (vocabState.word != null && card.words) {
           var w = card.words[vocabState.word];
           /* Example: the first sentence card that uses this word, if any. */
           var example = null;
-          for (var i = 0; i < SCENARIOS.length && !example; i++) {
-            for (var j = 0; j < SCENARIOS[i].cards.length; j++) {
-              var c = SCENARIOS[i].cards[j];
+          for (var n = 0; n < ALL_SCENARIOS.length && !example; n++) {
+            var i = (vocabState.sc + n) % ALL_SCENARIOS.length;
+            for (var j = 0; j < ALL_SCENARIOS[i].cards.length; j++) {
+              var c = ALL_SCENARIOS[i].cards[j];
               if (!c.words && c.zh.indexOf(w[0]) !== -1) { example = c; break; }
             }
           }
@@ -2005,7 +2489,7 @@
         var ui = UI[state.lang];
         var vui = VOCAB_UI[state.lang];
         var myCard = vocabState.myId != null ? findMyCard(vocabState.myId) : null;
-        var sc = myCard ? null : SCENARIOS[vocabState.sc];
+        var sc = myCard ? null : ALL_SCENARIOS[vocabState.sc];
         var card = myCard ? null : sc.cards[vocabState.card];
         document.getElementById("vocab-title-sub").textContent = "· " + vui.title;
         var contextHtml;
@@ -2016,7 +2500,8 @@
             (myCard.trans ? " · " + esc(myCard.trans) : "");
         } else {
           contextHtml = '<span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' +
-            esc(sc.zh) + "</span> " + esc(sc.name[state.lang]) + " · " + (vocabState.card + 1) + " / 12";
+            esc(sc.chip || sc.zh) + "</span> " +
+            (sc.course ? esc(sc.zh) + " · " : "") + esc(sc.name[state.lang]) + " · " + (vocabState.card + 1) + " / 12";
           if (!card.words) {
             contextHtml += '<br><span class="ctx-zh" lang="zh-Hant">' + esc(card.zh) + "</span> · " + esc(card[state.lang]);
           }
@@ -2081,7 +2566,7 @@
         updateNav();
       }
       function openVocab(scIdx, cardIdx, wordIdx, focus, options) {
-        if (!SCENARIOS[scIdx] || !SCENARIOS[scIdx].cards[cardIdx]) return;
+        if (!ALL_SCENARIOS[scIdx] || !ALL_SCENARIOS[scIdx].cards[cardIdx]) return;
         if (!(options && options.skipHistory)) pushHistory();
         vocabState.sc = scIdx;
         vocabState.card = cardIdx;
