@@ -789,8 +789,7 @@
               loading: "Loading stroke data\u2026",
               loadFail: "Stroke data couldn't load. Check your connection and try again.",
               tapChar: "Tap any Chinese character to practice its stroke order.",
-              noVoice: "This device may not have a voice for that language, so the reading may sound off.",
-              soundFail: "沒有聲音？No sound? Check the silent switch and volume, then tap again." },
+              soundFail: "沒有聲音？No sound? Check volume, the silent switch and your internet connection, then tap again." },
         vi: { author: "Tác giả", home: "Trang chủ", back: "Quay lại", all: "Tất cả", listen: "Nghe", slow: "Chậm", vocab: "Từ vựng", numbers: "Số & đơn vị",
               directory: "Nhóm học tập", directoryHint: "Chọn một nhóm và đơn vị theo tuần để bắt đầu học.", start: "Bắt đầu học", week: "Tuần", catOverview: "Tổng quan nhóm",
               searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 76 thẻ", searchCat1: "Tìm trong Nhóm 1 (48 thẻ)", searchCat2: "Tìm trong Nhóm 2 (28 thẻ)", searchHere: "Chỉ tìm trong trang này",
@@ -809,8 +808,7 @@
               loading: "Đang tải dữ liệu nét\u2026",
               loadFail: "Không tải được dữ liệu nét. Kiểm tra kết nối rồi thử lại.",
               tapChar: "Chạm vào bất kỳ chữ Hán nào để luyện thứ tự nét.",
-              noVoice: "Thiết bị này có thể không có giọng đọc cho ngôn ngữ đó, nên phát âm có thể không đúng.",
-              soundFail: "沒有聲音？Không có tiếng? Kiểm tra nút im lặng và âm lượng, rồi chạm lại." },
+              soundFail: "沒有聲音？Không có tiếng? Kiểm tra âm lượng, nút im lặng và kết nối internet, rồi chạm lại." },
         id: { author: "Penulis", home: "Beranda", back: "Kembali", all: "Semua", listen: "Dengar", slow: "Lambat", vocab: "Kosakata", numbers: "Angka & satuan",
               directory: "Kategori belajar", directoryHint: "Pilih kategori dan unit mingguan untuk mulai belajar.", start: "Mulai belajar", week: "Minggu", catOverview: "Ringkasan kategori",
               searchResults: "Hasil pencarian", searchAll: "Mencari di semua 76 kartu", searchCat1: "Mencari di Kategori 1 (48 kartu)", searchCat2: "Mencari di Kategori 2 (28 kartu)", searchHere: "Hanya mencari di halaman ini",
@@ -829,8 +827,7 @@
               loading: "Memuat data goresan\u2026",
               loadFail: "Data goresan gagal dimuat. Periksa koneksi lalu coba lagi.",
               tapChar: "Ketuk karakter Mandarin mana pun untuk melatih urutan goresannya.",
-              noVoice: "Perangkat ini mungkin tidak memiliki suara untuk bahasa tersebut, jadi bacaannya bisa terdengar kurang tepat.",
-              soundFail: "沒有聲音？Tidak ada suara? Periksa tombol senyap dan volume, lalu ketuk lagi." },
+              soundFail: "沒有聲音？Tidak ada suara? Periksa volume, tombol senyap, dan koneksi internet, lalu ketuk lagi." },
         fil: { author: "May-akda", home: "Home", back: "Bumalik", all: "Lahat", listen: "Pakinggan", slow: "Mabagal", vocab: "Bokabularyo", numbers: "Mga numero at yunit",
               directory: "Mga kategorya ng pag-aaral", directoryHint: "Pumili ng kategorya at lingguhang unit para magsimulang matuto.", start: "Simulang matuto", week: "Linggo", catOverview: "Pangkalahatang-ideya ng kategorya",
               searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 76 card", searchCat1: "Naghahanap sa Kategorya 1 (48 card)", searchCat2: "Naghahanap sa Kategorya 2 (28 card)", searchHere: "Sa pahinang ito lang naghahanap",
@@ -849,8 +846,7 @@
               loading: "Nilo-load ang datos ng guhit\u2026",
               loadFail: "Hindi ma-load ang datos ng guhit. Suriin ang koneksyon at subukang muli.",
               tapChar: "I-tap ang anumang karakter na Tsino para magsanay ng ayos ng guhit.",
-              noVoice: "Maaaring walang boses para sa wikang iyon ang device na ito, kaya maaaring hindi tama ang tunog ng pagbasa.",
-              soundFail: "沒有聲音？Walang tunog? Suriin ang silent switch at volume, pagkatapos ay i-tap ulit." }
+              soundFail: "沒有聲音？Walang tunog? Suriin ang volume, silent switch, at internet connection, pagkatapos ay i-tap ulit." }
       };
 
       /* Labels for the learn-new-vocabulary view, per explanation language.
@@ -1541,13 +1537,25 @@
         fil: { utter: "fil-PH", prefixes: ["fil-ph", "tl-ph", "fil", "tl"] }
       };
       var playingEl = null;
-      var notedLangs = {};
       var noteTimer = null;
       var voiceCache = [];
       var currentUtterance = null; /* retained so Chrome GC can't cut speech off */
       var speakToken = 0;
       var keepAliveTimer = null;
       var lastSoundFailAt = 0;
+      var ttsAudio = null; /* single reused element: once it has played in a
+                              tap gesture, later programmatic play() calls
+                              (fallbacks, next chunks) stay allowed on iOS */
+      var audioPrimed = false;
+      var SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+      /* Online TTS (Google Translate read-aloud) language codes. Playing
+         this MP3 through an <audio> element works cross-origin from the
+         published page (no CORS fetch needed) and does not depend on the
+         phone having a matching system voice installed — the usual reason
+         other phones stay silent. FIL falls back to tl if fil fails. */
+      var ONLINE_TTS_LANG = {
+        zh: ["zh-TW"], en: ["en"], vi: ["vi"], id: ["id"], fil: ["fil", "tl"]
+      };
       function refreshVoices() {
         if (!("speechSynthesis" in window)) return voiceCache;
         var v = window.speechSynthesis.getVoices() || [];
@@ -1587,22 +1595,249 @@
         if (noteTimer) clearTimeout(noteTimer);
         noteTimer = setTimeout(function () { note.classList.remove("show"); }, ms || 4500);
       }
-      function showVoiceNote(langKey) {
-        if (notedLangs[langKey]) return;
-        notedLangs[langKey] = true;
-        showToast(UI[state.lang].noVoice, 4500);
-      }
       function showSoundFail() {
         var now = Date.now();
         if (now - lastSoundFailAt < 8000) return;
         lastSoundFailAt = now;
         showToast(UI[state.lang].soundFail, 6000);
       }
-      function speak(text, rate, el, langKey) {
-        if (!("speechSynthesis" in window)) { showSoundFail(); return; }
-        langKey = LANG_VOICE[langKey] ? langKey : "zh";
+      /* Split into <=180-char chunks (online TTS rejects long requests;
+         short utterances also avoid Chrome's long-utterance cutoff).
+         Prefer breaking at punctuation or spaces. */
+      function chunkText(text) {
+        var max = 180;
+        var rest = String(text).trim();
+        var chunks = [];
+        while (rest.length > max) {
+          var slice = rest.slice(0, max);
+          var cut = -1;
+          var marks = ["。", "！", "？", ".", "!", "?", "；", ";", "，", ",", "、", " "];
+          for (var i = 0; i < marks.length; i++) {
+            cut = Math.max(cut, slice.lastIndexOf(marks[i]));
+          }
+          cut = cut >= 60 ? cut + 1 : max;
+          chunks.push(rest.slice(0, cut).trim());
+          rest = rest.slice(cut).trim();
+        }
+        if (rest) chunks.push(rest);
+        return chunks.length ? chunks : [String(text)];
+      }
+      function getAudio() {
+        if (!ttsAudio) {
+          ttsAudio = new Audio();
+          ttsAudio.preload = "auto";
+        }
+        return ttsAudio;
+      }
+      function stopAudio() {
+        if (!ttsAudio) return;
+        ttsAudio.onended = ttsAudio.onerror = ttsAudio.onplaying = ttsAudio.ontimeupdate = null;
+        try { ttsAudio.pause(); } catch (err) {}
+      }
+      /* When device speech goes first, silently play a blank clip on the
+         shared audio element inside the same tap gesture. That unlocks
+         the element on iOS, so if speech then fails and we fall back to
+         online audio a moment later, play() is not rejected for lacking
+         a user gesture. */
+      function primeAudio() {
+        if (audioPrimed) return;
+        var audio = getAudio();
+        try {
+          audio.muted = true;
+          audio.src = SILENT_WAV;
+          var p = audio.play();
+          var settle = function (ok) {
+            if (String(audio.src).indexOf("data:audio") !== 0) return; /* real audio took over */
+            if (ok) audioPrimed = true;
+            try { audio.pause(); } catch (err) {}
+            audio.muted = false;
+          };
+          if (p && p.then) p.then(function () { settle(true); }, function () { settle(false); });
+          else settle(true);
+        } catch (err) { audio.muted = false; }
+      }
+      function stopSpeech() {
+        speakToken += 1;
+        if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+        stopAudio();
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (err) {}
+        }
+        if (playingEl) playingEl.classList.remove("playing");
+        playingEl = null;
+        currentUtterance = null;
+      }
+      /* Online TTS via <audio>: set src directly (cross-origin playback is
+         allowed; no fetch/CORS involved). Slow mode uses playbackRate. */
+      function playOnline(text, rate, langKey, token, onFail, onDone) {
+        var chunks = chunkText(text);
+        var langs = ONLINE_TTS_LANG[langKey] || ONLINE_TTS_LANG.zh;
+        var li = 0; /* sticky: once fil falls back to tl, stay on tl */
+        var ci = 0;
+        var settled = false;
+        var watchdog = null;
+        function clearWatch() {
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+        }
+        function fail() {
+          if (settled || token !== speakToken) return;
+          settled = true;
+          clearWatch();
+          stopAudio();
+          onFail();
+        }
+        function playChunk() {
+          if (settled || token !== speakToken) return;
+          if (ci >= chunks.length) { settled = true; clearWatch(); onDone(); return; }
+          var audio = getAudio();
+          var attemptDone = false;
+          function applyRate() {
+            try { audio.playbackRate = rate < 0.8 ? 0.75 : 1; } catch (err) {}
+          }
+          function chunkFail() {
+            if (attemptDone || settled || token !== speakToken) return;
+            attemptDone = true;
+            clearWatch();
+            if (li < langs.length - 1) { li += 1; playChunk(); }
+            else fail();
+          }
+          audio.onended = function () {
+            if (attemptDone || token !== speakToken) return;
+            attemptDone = true;
+            clearWatch();
+            ci += 1;
+            playChunk();
+          };
+          audio.onerror = chunkFail;
+          audio.onplaying = function () { clearWatch(); audioPrimed = true; applyRate(); };
+          audio.ontimeupdate = function () { clearWatch(); };
+          audio.muted = false;
+          audio.volume = 1;
+          try { audio.defaultPlaybackRate = rate < 0.8 ? 0.75 : 1; } catch (err) {}
+          audio.src = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" +
+            encodeURIComponent(langs[li]) + "&q=" + encodeURIComponent(chunks[ci]);
+          applyRate(); /* some browsers reset playbackRate when src loads */
+          clearWatch();
+          /* Nothing started within 6s = network blocked or hung; fall
+             through to device speech instead of waiting in silence. */
+          watchdog = setTimeout(chunkFail, 6000);
+          var p = null;
+          try { p = audio.play(); } catch (err) { chunkFail(); return; }
+          if (p && p.then) {
+            p.then(function () { clearWatch(); audioPrimed = true; applyRate(); },
+                   function () { chunkFail(); });
+          }
+        }
+        playChunk();
+      }
+      /* Device speechSynthesis. Fails over (onFail) when it errors, ends
+         instantly without starting (swallowed utterance, classic iOS), or
+         has not started within ~800ms — the caller then tries online TTS. */
+      function speakSynth(text, rate, langKey, token, onFail, onDone) {
+        if (!("speechSynthesis" in window)) { onFail(); return; }
         var synth = window.speechSynthesis;
+        var chunks = chunkText(text);
+        var ci = 0;
+        var settled = false;
+        var watchdog = null;
+        function clearWatch() {
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+        }
+        function clearKeepAlive() {
+          if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+        }
+        function fail() {
+          if (settled || token !== speakToken) return;
+          settled = true;
+          clearWatch();
+          clearKeepAlive();
+          try { synth.cancel(); } catch (err) {}
+          currentUtterance = null;
+          onFail();
+        }
+        function succeed() {
+          if (settled || token !== speakToken) return;
+          settled = true;
+          clearWatch();
+          clearKeepAlive();
+          currentUtterance = null;
+          onDone();
+        }
+        function speakChunk() {
+          if (settled || token !== speakToken) return;
+          if (ci >= chunks.length) { succeed(); return; }
+          var u = new SpeechSynthesisUtterance(chunks[ci]);
+          u.lang = LANG_VOICE[langKey].utter;
+          u.rate = rate;
+          u.volume = 1;
+          u.pitch = 1;
+          var v = pickVoice(langKey);
+          if (v) {
+            u.voice = v;
+            u.lang = v.lang || u.lang;
+          }
+          var started = false;
+          var chunkSettled = false;
+          var t0 = Date.now();
+          function chunkFail() {
+            if (chunkSettled) return;
+            chunkSettled = true;
+            fail();
+          }
+          function chunkDone() {
+            if (chunkSettled || token !== speakToken) return;
+            chunkSettled = true;
+            clearWatch();
+            ci += 1;
+            speakChunk();
+          }
+          u.onstart = function () { started = true; clearWatch(); };
+          u.onend = function () {
+            /* Ended instantly without ever starting = swallowed. */
+            if (!started && Date.now() - t0 < 300) { chunkFail(); return; }
+            chunkDone();
+          };
+          u.onerror = function () {
+            /* interrupted/canceled reaching here is not our own stop
+               (that bumps the token), so treat any error as failure. */
+            if (token !== speakToken) return;
+            chunkFail();
+          };
+          currentUtterance = u;
+          /* iOS can leave the synth paused after interruptions; a paused
+             synth queues speech that never plays. */
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+          clearWatch();
+          watchdog = setTimeout(function () { if (!started) chunkFail(); }, 800);
+          clearKeepAlive();
+          keepAliveTimer = setInterval(function () {
+            if (token !== speakToken || settled) { clearKeepAlive(); return; }
+            if (synth.paused) synth.resume();
+            else if (started && !synth.speaking && !synth.pending) {
+              /* Some Android engines drop onend; don't hang the card. */
+              chunkDone();
+            }
+          }, 600);
+        }
+        if (synth.speaking || synth.pending) {
+          /* Something is already playing: cancel it, then wait a beat.
+             cancel() immediately followed by speak() makes iOS Safari
+             swallow the new utterance, so never do both back-to-back. */
+          synth.cancel();
+          setTimeout(speakChunk, 90);
+        } else {
+          /* Idle (including the very first tap): speak synchronously in
+             the tap gesture, with NO preceding cancel() — that cancel
+             was silencing the first utterance on iOS. */
+          speakChunk();
+        }
+      }
+      function speak(text, rate, el, langKey) {
+        langKey = LANG_VOICE[langKey] ? langKey : "zh";
+        if (!String(text || "").trim()) return;
         var token = ++speakToken;
+        stopAudio(); /* stop any online audio from the previous tap */
         if (playingEl && playingEl !== el) playingEl.classList.remove("playing");
         playingEl = el || null;
         if (playingEl) playingEl.classList.add("playing");
@@ -1613,74 +1848,41 @@
           if (playingEl === el) playingEl = null;
           currentUtterance = null;
         }
-        function attempt(retried) {
-          if (token !== speakToken) return;
-          var u = new SpeechSynthesisUtterance(text);
-          u.lang = LANG_VOICE[langKey].utter;
-          u.rate = rate;
-          u.volume = 1;
-          u.pitch = 1;
-          var v = pickVoice(langKey);
-          if (v) {
-            u.voice = v;
-            u.lang = v.lang || u.lang;
-          } else if (voiceCache.length) {
-            /* Voices loaded but none match: still speak with lang set
-               (the OS may pick one anyway) and warn once per language.
-               If the voice list is still empty, stay silent — iOS picks
-               by lang and the list usually arrives a moment later. */
-            showVoiceNote(langKey);
+        /* Which path goes first, for maximum cross-phone success:
+           - VI/ID/FIL always online first: many phones (esp. Filipino
+             colleagues' Androids) have no matching system voice, so
+             device speech is silent or reads with the wrong voice.
+           - ZH/EN use device speech first only when a matching voice is
+             actually installed (works offline, proven on iOS); with no
+             matching voice — or a still-empty voice list, where the OS
+             choice is a coin flip — online audio goes first.
+           Either way the other path is the fallback, and device speech
+           gets one retry at the end (a swallowed first utterance usually
+           succeeds on the second attempt). The failure notice shows only
+           when every attempt has failed. */
+        var hasSynth = "speechSynthesis" in window;
+        var voice = hasSynth ? pickVoice(langKey) : null;
+        var onlineFirst = !((langKey === "zh" || langKey === "en") && voice);
+        var queue;
+        if (onlineFirst) {
+          /* Stop previous device speech now; no synth speak() follows
+             immediately, so cancel() cannot swallow anything. */
+          if (hasSynth) {
+            try { window.speechSynthesis.cancel(); } catch (err) {}
           }
-          var started = false;
-          var t0 = Date.now();
-          u.onstart = function () { started = true; };
-          u.onend = function () {
-            /* Ended instantly without ever starting = the utterance was
-               swallowed (classic iOS Safari failure). Retry once, then
-               tell the learner instead of failing silently. */
-            if (token === speakToken && !started && Date.now() - t0 < 250) {
-              if (!retried) { setTimeout(function () { attempt(true); }, 150); return; }
-              done();
-              showSoundFail();
-              return;
-            }
-            done();
-          };
-          u.onerror = function (e) {
-            var err = e && e.error;
-            if (err === "interrupted" || err === "canceled") { done(); return; }
-            if (token === speakToken && !retried) {
-              setTimeout(function () { attempt(true); }, 150);
-              return;
-            }
-            done();
-            if (token === speakToken) showSoundFail();
-          };
-          currentUtterance = u;
-          /* iOS can leave the synth paused after interruptions; a paused
-             synth queues speech that never plays. */
-          if (synth.paused) synth.resume();
-          synth.speak(u);
-          if (keepAliveTimer) clearInterval(keepAliveTimer);
-          keepAliveTimer = setInterval(function () {
-            if (token !== speakToken || !synth.speaking) {
-              clearInterval(keepAliveTimer); keepAliveTimer = null; return;
-            }
-            if (synth.paused) synth.resume();
-          }, 4000);
-        }
-        if (synth.speaking || synth.pending) {
-          /* Something is already playing: cancel it, then wait a beat.
-             cancel() immediately followed by speak() makes iOS Safari
-             swallow the new utterance, so never do both back-to-back. */
-          synth.cancel();
-          setTimeout(function () { attempt(false); }, 90);
+          queue = hasSynth ? ["online", "synth", "synth"] : ["online"];
         } else {
-          /* Idle (including the very first tap): speak synchronously in
-             the tap gesture, with NO preceding cancel() — that cancel
-             was silencing the first utterance on iOS. */
-          attempt(false);
+          primeAudio(); /* unlock <audio> in this gesture for the fallback */
+          queue = ["synth", "online", "synth"];
         }
+        function next() {
+          if (token !== speakToken) return;
+          var kind = queue.shift();
+          if (!kind) { done(); showSoundFail(); return; }
+          if (kind === "online") playOnline(text, rate, langKey, token, next, done);
+          else speakSynth(text, rate, langKey, token, next, done);
+        }
+        next();
       }
 
       /* ---------- rendering ---------- */
@@ -2612,7 +2814,7 @@
         var wasOpen = vocabOverlay.classList.contains("open");
         vocabOverlay.classList.remove("open");
         if (!isStrokeOpen()) document.body.style.overflow = "";
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopSpeech();
         /* Like closeStroke: closing with ✕ / backdrop / Esc returns to the
            list underneath, so consume that history step. Back/Home pass
            skipHistoryPop because they manage the stack themselves. */
@@ -2940,7 +3142,7 @@
         strokeState.writer = null;
         strokeOverlay.classList.remove("open");
         if (!isVocabOpen()) document.body.style.overflow = "";
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopSpeech();
         /* Closing with ✕ / backdrop / Esc already returns to the list
            underneath, so consume that history step instead of leaving
            a 返回上一頁 tap that appears to do nothing. Back/Home pass
