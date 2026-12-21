@@ -693,7 +693,7 @@
       <div id="content"></div>
       <p class="foot" id="foot"></p>
       <p class="foot author-foot" id="author-foot">作者：Octaviawu</p>
-      <p class="foot visit-foot" id="visit-count" hidden title="每次開啟頁面計 1 次 · Counts each page load"></p>
+      <p class="foot visit-foot" id="visit-count" title="每次開啟頁面計 1 次 · Counts each page load"><span lang="zh-Hant">累積瀏覽人次</span><span aria-hidden="true">·</span><span>Total visits</span><span class="visit-num">…</span></p>
     </main>
     <div class="vocab-overlay" id="vocab-overlay">
       <div class="vocab-panel" role="dialog" aria-modal="true" aria-labelledby="vocab-title">
@@ -3945,43 +3945,84 @@
          does not recount). Uses the free no-signup Abacus counter
          API (CounterAPI v1 is deprecated and v2 needs an account):
          GET /hit/{namespace}/{key} increments and returns
-         {"value": n}. If the API is unreachable the counter simply
-         stays hidden — no error is shown. */
+         {"value": n}. The API can be slow (observed ~10s), so the
+         label is always shown: "…" while loading, the last known
+         count from localStorage when available, and "—" only if
+         every retry fails with nothing cached. The cached value is
+         display-only; the displayed number never goes backwards. */
       var VISIT_LABELS = {
         en: "Total visits",
         vi: "Lượt xem",
         id: "Total kunjungan",
         fil: "Kabuuang pagbisita"
       };
-      var visitTotal = null;
+      var VISIT_CACHE_KEY = "workplace-mandarin-visit-count";
+      var visitTotal = null;   /* number to display, once known */
+      var visitFailed = false; /* all retries failed, nothing cached */
       var visitCounted = false;
+      function readVisitCache() {
+        try {
+          var n = parseInt(window.localStorage.getItem(VISIT_CACHE_KEY), 10);
+          return (isFinite(n) && n >= 0) ? n : null;
+        } catch (e) { return null; }
+      }
+      function writeVisitCache(n) {
+        try { window.localStorage.setItem(VISIT_CACHE_KEY, String(n)); } catch (e) { /* display-only cache */ }
+      }
       function renderVisitCount() {
         var el = document.getElementById("visit-count");
         if (!el) return;
-        if (visitTotal === null) { el.hidden = true; return; }
+        var labels = (typeof VISIT_LABELS !== "undefined" && VISIT_LABELS) ? VISIT_LABELS : { en: "Total visits" };
+        var shown = (visitTotal !== null)
+          ? visitTotal.toLocaleString("en-US")
+          : (visitFailed ? "—" : "…");
         el.innerHTML =
           '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>' +
           '<span lang="zh-Hant">累積瀏覽人次</span><span aria-hidden="true">·</span>' +
-          "<span>" + esc(VISIT_LABELS[state.lang] || VISIT_LABELS.en) + "</span>" +
-          '<span class="visit-num">' + visitTotal.toLocaleString("en-US") + "</span>";
+          "<span>" + esc(labels[state.lang] || labels.en) + "</span>" +
+          '<span class="visit-num">' + shown + "</span>";
         el.hidden = false;
       }
       function countVisit() {
         if (visitCounted) return;
         visitCounted = true;
-        var ctrl = ("AbortController" in window) ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
-        fetch("https://abacus.jasoncameron.dev/hit/octaviawu-workplace-mandarin/visits",
-              ctrl ? { signal: ctrl.signal } : undefined)
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) {
-            if (timer) clearTimeout(timer);
-            if (data && typeof data.value === "number" && isFinite(data.value) && data.value >= 0) {
-              visitTotal = data.value;
+        /* Show the last known count immediately while the fresh
+           value is on its way. */
+        var cached = readVisitCache();
+        if (cached !== null) visitTotal = cached;
+        renderVisitCount();
+        var attempt = 0;
+        function tryHit() {
+          attempt += 1;
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+          fetch("https://abacus.jasoncameron.dev/hit/octaviawu-workplace-mandarin/visits",
+                ctrl ? { signal: ctrl.signal } : undefined)
+            .then(function (r) {
+              if (!r.ok) throw new Error("counter HTTP " + r.status);
+              return r.json();
+            })
+            .then(function (data) {
+              if (timer) clearTimeout(timer);
+              if (!data || typeof data.value !== "number" || !isFinite(data.value) || data.value < 0) {
+                throw new Error("counter bad response");
+              }
+              visitTotal = (visitTotal !== null) ? Math.max(visitTotal, data.value) : data.value;
+              writeVisitCache(visitTotal);
               renderVisitCount();
-            }
-          })
-          .catch(function () { if (timer) clearTimeout(timer); /* stay hidden */ });
+            })
+            .catch(function () {
+              if (timer) clearTimeout(timer);
+              if (attempt < 3) {
+                setTimeout(tryHit, attempt * 1500);
+              } else if (visitTotal === null) {
+                visitFailed = true;
+                renderVisitCount();
+              }
+              /* With a cached count on screen, keep showing it. */
+            });
+        }
+        tryHit();
       }
 
       render();
