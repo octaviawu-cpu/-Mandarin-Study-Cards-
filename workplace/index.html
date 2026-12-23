@@ -29,6 +29,8 @@
         --s1-bg: #e0f0ea; --s2-bg: #e1ecf7; --s3-bg: #f3e4ef; --s4-bg: #f9e6df;
         --c1: #2f4b9f; --c2: #0f6f8f; --c3: #8a4b0f; --c4: #3f6b2f;
         --c1-bg: #e2e8f8; --c2-bg: #def0f5; --c3-bg: #f6ead9; --c4-bg: #e6f0dd;
+        --f1: #155e75; --f2: #b91c1c;
+        --f1-bg: #e0f0f5; --f2-bg: #fbe7e4;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -46,6 +48,8 @@
           --s1-bg: #17332b; --s2-bg: #1a2c3f; --s3-bg: #36222f; --s4-bg: #3a231b;
           --c1: #93a9e8; --c2: #63c3dd; --c3: #e0aa63; --c4: #9cc47e;
           --c1-bg: #232c47; --c2-bg: #17333d; --c3-bg: #3a2c17; --c4-bg: #27351d;
+          --f1: #7cc4dd; --f2: #f19a8f;
+          --f1-bg: #17333d; --f2-bg: #3d201c;
         }
       }
       * { box-sizing: border-box; }
@@ -146,7 +150,7 @@
       .scenario-nav-btn .nav-name-sub { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); }
       @media (prefers-reduced-motion: reduce) { .dir-card { transition: none; } }
 
-      /* ---------- learning categories (分類一 工廠基礎 / 分類二 託工進料檢驗) ---------- */
+      /* ---------- learning categories (分類一 工廠基礎 / 分類二 託工進料檢驗 / 分類三 節慶主題) ---------- */
       .directory + .course-section { margin-top: 20px; }
       .course-section {
         margin-top: 34px; border: 1.5px solid var(--cat, var(--c1)); border-radius: 20px;
@@ -587,7 +591,7 @@
       <div class="toolbar-inner">
         <div class="toolbar-row">
           <div class="lede">
-            <h1>職場華語學習卡 · 工廠基礎＋託工進料檢驗</h1>
+            <h1>職場華語學習卡 · 工廠基礎＋託工進料檢驗＋節慶主題</h1>
             <p class="author-credit" id="author-credit">作者：Octaviawu</p>
             <p id="hint">點卡聽中文，點語言鈕聽說明</p>
           </div>
@@ -781,9 +785,9 @@
       "use strict";
       var UI = {
         en: { author: "Author", home: "Home", back: "Back", all: "All", listen: "Listen", slow: "Slow", vocab: "Vocabulary", numbers: "Numbers & units",
-              directory: "Learning categories", directoryHint: "Choose a category and a weekly unit to start learning.", start: "Start learning", week: "Week", catOverview: "Category overview",
-              searchResults: "Search results", searchAll: "Searching all 76 cards", searchCat1: "Searching Category 1 (48 cards)", searchCat2: "Searching Category 2 (28 cards)", searchHere: "Searching this page only",
-              prevWeek: "Previous week", nextWeek: "Next week",
+              directory: "Learning categories", directoryHint: "Choose a category and a unit to start learning.", start: "Start learning", week: "Week", catOverview: "Category overview",
+              searchResults: "Search results", searchAll: "Searching all 88 cards", searchCat1: "Searching Category 1 (48 cards)", searchCat2: "Searching Category 2 (28 cards)", searchCat3: "Searching Category 3 (12 cards)", searchHere: "Searching this page only",
+              prevWeek: "Previous week", nextWeek: "Next week", prevUnit: "Previous unit", nextUnit: "Next unit", topicUnit: "Topic unit",
               
               hint: "Tap a card for Mandarin; tap EN to hear the translation", langLabel: "Explanation",
               search: "Search Chinese, pinyin, or translation…", cards: "cards",
@@ -800,9 +804,9 @@
               tapChar: "Tap any Chinese character to practice its stroke order.",
               soundFail: "沒有聲音？No sound? Check volume, the silent switch and your internet connection, then tap again." },
         vi: { author: "Tác giả", home: "Trang chủ", back: "Quay lại", all: "Tất cả", listen: "Nghe", slow: "Chậm", vocab: "Từ vựng", numbers: "Số & đơn vị",
-              directory: "Nhóm học tập", directoryHint: "Chọn một nhóm và đơn vị theo tuần để bắt đầu học.", start: "Bắt đầu học", week: "Tuần", catOverview: "Tổng quan nhóm",
-              searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 76 thẻ", searchCat1: "Tìm trong Nhóm 1 (48 thẻ)", searchCat2: "Tìm trong Nhóm 2 (28 thẻ)", searchHere: "Chỉ tìm trong trang này",
-              prevWeek: "Tuần trước", nextWeek: "Tuần tiếp theo",
+              directory: "Nhóm học tập", directoryHint: "Chọn một nhóm và một đơn vị để bắt đầu học.", start: "Bắt đầu học", week: "Tuần", catOverview: "Tổng quan nhóm",
+              searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 88 thẻ", searchCat1: "Tìm trong Nhóm 1 (48 thẻ)", searchCat2: "Tìm trong Nhóm 2 (28 thẻ)", searchCat3: "Tìm trong Nhóm 3 (12 thẻ)", searchHere: "Chỉ tìm trong trang này",
+              prevWeek: "Tuần trước", nextWeek: "Tuần tiếp theo", prevUnit: "Đơn vị trước", nextUnit: "Đơn vị tiếp theo", topicUnit: "Đơn vị chủ đề",
               
               hint: "Chạm vào thẻ để nghe tiếng Trung; chạm VI để nghe bản dịch", langLabel: "Giải thích",
               search: "Tìm chữ Hán, pinyin hoặc bản dịch…", cards: "thẻ",
@@ -819,9 +823,9 @@
               tapChar: "Chạm vào bất kỳ chữ Hán nào để luyện thứ tự nét.",
               soundFail: "沒有聲音？Không có tiếng? Kiểm tra âm lượng, nút im lặng và kết nối internet, rồi chạm lại." },
         id: { author: "Penulis", home: "Beranda", back: "Kembali", all: "Semua", listen: "Dengar", slow: "Lambat", vocab: "Kosakata", numbers: "Angka & satuan",
-              directory: "Kategori belajar", directoryHint: "Pilih kategori dan unit mingguan untuk mulai belajar.", start: "Mulai belajar", week: "Minggu", catOverview: "Ringkasan kategori",
-              searchResults: "Hasil pencarian", searchAll: "Mencari di semua 76 kartu", searchCat1: "Mencari di Kategori 1 (48 kartu)", searchCat2: "Mencari di Kategori 2 (28 kartu)", searchHere: "Hanya mencari di halaman ini",
-              prevWeek: "Minggu sebelumnya", nextWeek: "Minggu berikutnya",
+              directory: "Kategori belajar", directoryHint: "Pilih kategori dan unit untuk mulai belajar.", start: "Mulai belajar", week: "Minggu", catOverview: "Ringkasan kategori",
+              searchResults: "Hasil pencarian", searchAll: "Mencari di semua 88 kartu", searchCat1: "Mencari di Kategori 1 (48 kartu)", searchCat2: "Mencari di Kategori 2 (28 kartu)", searchCat3: "Mencari di Kategori 3 (12 kartu)", searchHere: "Hanya mencari di halaman ini",
+              prevWeek: "Minggu sebelumnya", nextWeek: "Minggu berikutnya", prevUnit: "Unit sebelumnya", nextUnit: "Unit berikutnya", topicUnit: "Unit tema",
               
               hint: "Ketuk kartu untuk bahasa Mandarin; ketuk ID untuk mendengar terjemahannya", langLabel: "Penjelasan",
               search: "Cari hanzi, pinyin, atau terjemahan…", cards: "kartu",
@@ -838,9 +842,9 @@
               tapChar: "Ketuk karakter Mandarin mana pun untuk melatih urutan goresannya.",
               soundFail: "沒有聲音？Tidak ada suara? Periksa volume, tombol senyap, dan koneksi internet, lalu ketuk lagi." },
         fil: { author: "May-akda", home: "Home", back: "Bumalik", all: "Lahat", listen: "Pakinggan", slow: "Mabagal", vocab: "Bokabularyo", numbers: "Mga numero at yunit",
-              directory: "Mga kategorya ng pag-aaral", directoryHint: "Pumili ng kategorya at lingguhang unit para magsimulang matuto.", start: "Simulang matuto", week: "Linggo", catOverview: "Pangkalahatang-ideya ng kategorya",
-              searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 76 card", searchCat1: "Naghahanap sa Kategorya 1 (48 card)", searchCat2: "Naghahanap sa Kategorya 2 (28 card)", searchHere: "Sa pahinang ito lang naghahanap",
-              prevWeek: "Nakaraang linggo", nextWeek: "Susunod na linggo",
+              directory: "Mga kategorya ng pag-aaral", directoryHint: "Pumili ng kategorya at unit para magsimulang matuto.", start: "Simulang matuto", week: "Linggo", catOverview: "Pangkalahatang-ideya ng kategorya",
+              searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 88 card", searchCat1: "Naghahanap sa Kategorya 1 (48 card)", searchCat2: "Naghahanap sa Kategorya 2 (28 card)", searchCat3: "Naghahanap sa Kategorya 3 (12 card)", searchHere: "Sa pahinang ito lang naghahanap",
+              prevWeek: "Nakaraang linggo", nextWeek: "Susunod na linggo", prevUnit: "Nakaraang unit", nextUnit: "Susunod na unit", topicUnit: "Unit ng tema",
               
               hint: "I-tap ang card para sa Mandarin; i-tap ang FIL para marinig ang salin", langLabel: "Paliwanag",
               search: "Hanapin ang hanzi, pinyin, o salin…", cards: "card",
@@ -1109,16 +1113,62 @@
           ]
         }
       ];
+      /* Category 3 units: 節慶主題. Each festival is one topic unit
+         (no week number): 5 scenario sentences + 1 vocabulary card
+         (6 cards), same card shape as SCENARIOS. Future festival
+         units are added here and to CATEGORIES cat3. */
+      var FESTIVAL_UNITS = [
+        {
+          key: "f1", cat: "cat3", chip: "冬至", zh: "冬至",
+          name: { en: "Winter Solstice", vi: "Đông chí", id: "Dongzhi (Titik Balik Matahari Musim Dingin)", fil: "Winter Solstice" },
+          desc: { en: "Eat tangyuan and wish everyone safety and health \u2014 Winter Solstice greetings.", vi: "Ăn bánh trôi, chúc mọi người bình an và khỏe mạnh \u2014 lời chúc ngày Đông chí.", id: "Makan tangyuan, semoga semua aman dan sehat \u2014 ucapan Dongzhi.", fil: "Kumain ng tangyuan, hangad ang kaligtasan at kalusugan \u2014 pagbati sa Winter Solstice." },
+          cards: [
+            { zh: "今天是冬至。", py: "Jīntiān shì Dōngzhì.", en: "Today is the Winter Solstice.", vi: "Hôm nay là ngày Đông chí.", id: "Hari ini adalah Dongzhi (titik balik matahari musim dingin).", fil: "Ngayon ay Winter Solstice." },
+            { zh: "冬至要吃湯圓。", py: "Dōngzhì yào chī tāngyuán.", en: "On the Winter Solstice, we eat tangyuan (glutinous rice balls).", vi: "Vào ngày Đông chí, chúng ta ăn bánh trôi nước (tangyuan).", id: "Pada Dongzhi, kita makan tangyuan (bola ketan).", fil: "Sa Winter Solstice, kumakain tayo ng tangyuan (malagkit na bolang bigas)." },
+            { zh: "湯圓圓圓的，象徵團圓。", py: "Tāngyuán yuányuán de, xiàngzhēng tuányuán.", en: "Tangyuan are round, symbolizing togetherness.", vi: "Bánh trôi tròn, tượng trưng cho sự sum họp.", id: "Tangyuan berbentuk bulat, melambangkan kebersamaan.", fil: "Bilog ang tangyuan, sumisimbolo ito ng pagsasama-sama." },
+            { zh: "吃了湯圓，又長一歲。", py: "Chīle tāngyuán, yòu zhǎng yí suì.", en: "After eating tangyuan, we grow a year older. (a traditional saying)", vi: "Ăn bánh trôi rồi, lại thêm một tuổi. (câu nói truyền thống)", id: "Setelah makan tangyuan, kita bertambah usia satu tahun. (pepatah tradisional)", fil: "Pagkatapos kumain ng tangyuan, tumanda tayo ng isang taon. (tradisyonal na kasabihan)" },
+            { zh: "祝大家平安健康！", py: "Zhù dàjiā píng'ān jiànkāng!", en: "Wishing everyone safety and good health!", vi: "Chúc mọi người bình an và khỏe mạnh!", id: "Semoga semua orang aman dan sehat!", fil: "Hangad ko ang kaligtasan at mabuting kalusugan para sa lahat!" },
+            { type: "vocab", words: [
+              ["冬至", "Dōngzhì", "Winter Solstice", "Đông chí", "Dongzhi", "Winter Solstice"],
+              ["湯圓", "tāngyuán", "tangyuan", "bánh trôi nước", "tangyuan (bola ketan)", "tangyuan"],
+              ["團圓", "tuányuán", "togetherness, reunion", "sum họp", "kebersamaan", "pagsasama-sama"],
+              ["平安", "píng'ān", "safe and well", "bình an", "aman dan sejahtera", "kapayapaan"],
+              ["健康", "jiànkāng", "healthy", "khỏe mạnh", "sehat", "kalusugan"]
+            ] }
+          ]
+        },
+        {
+          key: "f2", cat: "cat3", chip: "聖誕節", zh: "聖誕節",
+          name: { en: "Christmas", vi: "Giáng sinh", id: "Natal", fil: "Pasko" },
+          desc: { en: "Merry Christmas and Happy New Year \u2014 thank-you and holiday greetings.", vi: "Giáng sinh vui vẻ và chúc mừng năm mới \u2014 lời cảm ơn và lời chúc ngày lễ.", id: "Selamat Natal dan Tahun Baru \u2014 ucapan terima kasih dan selamat hari raya.", fil: "Maligayang Pasko at Manigong Bagong Taon \u2014 pasasalamat at pagbati sa kapaskuhan." },
+          cards: [
+            { zh: "聖誕快樂！", py: "Shèngdàn kuàilè!", en: "Merry Christmas!", vi: "Giáng sinh vui vẻ!", id: "Selamat Natal!", fil: "Maligayang Pasko!" },
+            { zh: "祝你平安健康。", py: "Zhù nǐ píng'ān jiànkāng.", en: "Wishing you peace and good health.", vi: "Chúc bạn bình an và khỏe mạnh.", id: "Semoga Anda aman dan sehat.", fil: "Hangad ko ang kapayapaan at mabuting kalusugan para sa iyo." },
+            { zh: "謝謝你一整年的努力。", py: "Xièxie nǐ yì zhěng nián de nǔlì.", en: "Thank you for your hard work all year.", vi: "Cảm ơn bạn đã nỗ lực suốt cả năm.", id: "Terima kasih atas kerja keras Anda sepanjang tahun.", fil: "Salamat sa iyong pagsisikap sa buong taon." },
+            { zh: "聖誕節快到了，我們一起慶祝。", py: "Shèngdànjié kuài dào le, wǒmen yìqǐ qìngzhù.", en: "Christmas is almost here. Let's celebrate together.", vi: "Giáng sinh sắp đến rồi, chúng ta hãy cùng nhau ăn mừng.", id: "Natal hampir tiba. Mari kita rayakan bersama.", fil: "Malapit na ang Pasko. Magdiwang tayo nang magkasama." },
+            { zh: "新年快樂，萬事如意！", py: "Xīnnián kuàilè, wànshì rúyì!", en: "Happy New Year! May everything go well for you.", vi: "Chúc mừng năm mới, vạn sự như ý!", id: "Selamat Tahun Baru! Semoga semuanya berjalan sesuai harapan.", fil: "Manigong Bagong Taon! Nawa'y maging maayos ang lahat para sa iyo." },
+            { type: "vocab", words: [
+              ["聖誕節", "Shèngdànjié", "Christmas", "Giáng sinh", "Natal", "Pasko"],
+              ["平安", "píng'ān", "peace, safe", "bình an", "damai dan aman", "kapayapaan"],
+              ["健康", "jiànkāng", "health", "sức khỏe", "kesehatan", "kalusugan"],
+              ["謝謝", "xièxie", "thank you", "cảm ơn", "terima kasih", "salamat"],
+              ["努力", "nǔlì", "hard work, effort", "nỗ lực", "kerja keras", "pagsisikap"]
+            ] }
+          ]
+        }
+      ];
       /* Every built-in unit page in order: Category 1's 4 weekly units,
-         then Category 2's 4 weekly units. Card/vocabulary indexes
-         (data-sc) address this list. */
-      var ALL_SCENARIOS = SCENARIOS.concat(COURSE_WEEKS);
+         Category 2's 4 weekly units, then Category 3's festival topic
+         units. Card/vocabulary indexes (data-sc) address this list. */
+      var ALL_SCENARIOS = SCENARIOS.concat(COURSE_WEEKS, FESTIVAL_UNITS);
 
-      /* Two top-level learning categories. Category 1 工廠基礎 holds the
-         original four scenarios as weekly units (12 cards each, 48 in
-         all); Category 2 託工進料檢驗 holds four weekly units of
-         6 scenario sentences + 1 vocabulary card (7 each, 28 in all).
-         76 built-in cards in total. */
+      /* Three top-level learning categories. Category 1 工廠基礎 holds
+         the original four scenarios as weekly units (12 cards each, 48
+         in all); Category 2 託工進料檢驗 holds four weekly units of
+         6 scenario sentences + 1 vocabulary card (7 each, 28 in all);
+         Category 3 節慶主題 holds one topic unit per festival
+         (5 sentences + 1 vocabulary card, 6 each, 12 in all).
+         88 built-in cards in total. */
       var CATEGORIES = [
         { key: "cat1", accent: "s1", labelZh: "分類一", zh: "工廠基礎",
           label: { en: "Category 1", vi: "Nhóm 1", id: "Kategori 1", fil: "Kategorya 1" },
@@ -1137,7 +1187,16 @@
                   vi: "Bốn đơn vị theo tuần, mỗi đơn vị 6 câu tình huống + 1 thẻ từ vựng. 28 thẻ.",
                   id: "Empat unit mingguan, masing-masing 6 kalimat situasi + 1 kartu kosakata. 28 kartu.",
                   fil: "Apat na lingguhang unit, bawat isa ay 6 na pangungusap + 1 bokabularyo card. 28 card." },
-          units: COURSE_WEEKS }
+          units: COURSE_WEEKS },
+        { key: "cat3", accent: "f2", labelZh: "分類三", zh: "節慶主題",
+          label: { en: "Category 3", vi: "Nhóm 3", id: "Kategori 3", fil: "Kategorya 3" },
+          name: { en: "Festival Themes", vi: "Chủ đề lễ hội", id: "Tema Perayaan", fil: "Mga Tema ng Pagdiriwang" },
+          descZh: "主題單元：冬至、聖誕節，每單元 5 句情境語＋1 張詞彙卡，共 12 張；未來節慶單元也收錄於此",
+          desc: { en: "Topic units: Winter Solstice and Christmas, 5 scenario sentences + 1 vocabulary card each. 12 cards. Future festival units will be added here.",
+                  vi: "Đơn vị chủ đề: Đông chí và Giáng sinh, mỗi đơn vị 5 câu tình huống + 1 thẻ từ vựng. 12 thẻ. Các đơn vị lễ hội sau này cũng sẽ ở đây.",
+                  id: "Unit tema: Dongzhi dan Natal, masing-masing 5 kalimat situasi + 1 kartu kosakata. 12 kartu. Unit perayaan berikutnya juga akan ditambahkan di sini.",
+                  fil: "Mga unit ng tema: Winter Solstice at Pasko, bawat isa ay 5 pangungusap + 1 bokabularyo card. 12 card. Dito rin idaragdag ang mga susunod na unit ng pagdiriwang." },
+          units: FESTIVAL_UNITS }
       ];
 
       /* Key vocabulary for every sentence card, keyed by the card's sentence.
@@ -1468,6 +1527,54 @@
         "這批結案了。": [
           ["批", "pī", "mw", "batch, lot", "lô", "batch", "batch"],
           ["結案", "jié'àn", "v", "close a case", "kết thúc", "selesai", "tapos na"]
+        ],
+        "今天是冬至。": [
+          ["今天", "jīntiān", "n", "today", "hôm nay", "hari ini", "ngayon"],
+          ["冬至", "dōngzhì", "n", "Winter Solstice", "Đông chí", "Dongzhi", "Winter Solstice"]
+        ],
+        "冬至要吃湯圓。": [
+          ["湯圓", "tāngyuán", "n", "tangyuan", "bánh trôi nước", "tangyuan (bola ketan)", "tangyuan"],
+          ["吃", "chī", "v", "eat", "ăn", "makan", "kumain"]
+        ],
+        "湯圓圓圓的，象徵團圓。": [
+          ["圓", "yuán", "adj", "round", "tròn", "bulat", "bilog"],
+          ["象徵", "xiàngzhēng", "v", "symbolize", "tượng trưng", "melambangkan", "sumisimbolo"],
+          ["團圓", "tuányuán", "n", "togetherness, reunion", "sum họp", "kebersamaan", "pagsasama-sama"]
+        ],
+        "吃了湯圓，又長一歲。": [
+          ["長", "zhǎng", "v", "grow older", "thêm tuổi", "bertambah usia", "tumanda"],
+          ["歲", "suì", "mw", "years of age", "tuổi", "tahun (usia)", "taon (edad)"]
+        ],
+        "祝大家平安健康！": [
+          ["祝", "zhù", "v", "wish", "chúc", "semoga", "hangad"],
+          ["大家", "dàjiā", "pron", "everyone", "mọi người", "semua orang", "ang lahat"],
+          ["平安", "píng'ān", "adj", "safe and well", "bình an", "aman dan sejahtera", "kapayapaan"],
+          ["健康", "jiànkāng", "adj", "healthy", "khỏe mạnh", "sehat", "kalusugan"]
+        ],
+        "聖誕快樂！": [
+          ["聖誕", "shèngdàn", "n", "Christmas", "Giáng sinh", "Natal", "Pasko"],
+          ["快樂", "kuàilè", "adj", "happy", "vui vẻ", "selamat", "maligaya"]
+        ],
+        "祝你平安健康。": [
+          ["祝", "zhù", "v", "wish", "chúc", "semoga", "hangad"],
+          ["平安", "píng'ān", "adj", "peace, safe", "bình an", "damai dan aman", "kapayapaan"],
+          ["健康", "jiànkāng", "n", "health", "sức khỏe", "kesehatan", "kalusugan"]
+        ],
+        "謝謝你一整年的努力。": [
+          ["謝謝", "xièxie", "phrase", "thank you", "cảm ơn", "terima kasih", "salamat"],
+          ["整年", "zhěng nián", "n", "whole year", "cả năm", "sepanjang tahun", "buong taon"],
+          ["努力", "nǔlì", "n", "hard work, effort", "nỗ lực", "kerja keras", "pagsisikap"]
+        ],
+        "聖誕節快到了，我們一起慶祝。": [
+          ["聖誕節", "shèngdànjié", "n", "Christmas", "Giáng sinh", "Natal", "Pasko"],
+          ["快到了", "kuài dào le", "phrase", "almost here", "sắp đến", "hampir tiba", "malapit na"],
+          ["一起", "yìqǐ", "adv", "together", "cùng nhau", "bersama", "nang magkasama"],
+          ["慶祝", "qìngzhù", "v", "celebrate", "ăn mừng", "merayakan", "magdiwang"]
+        ],
+        "新年快樂，萬事如意！": [
+          ["新年", "xīnnián", "n", "New Year", "năm mới", "Tahun Baru", "Bagong Taon"],
+          ["快樂", "kuàilè", "adj", "happy", "vui vẻ", "selamat", "maligaya"],
+          ["萬事如意", "wànshì rúyì", "phrase", "may everything go well", "vạn sự như ý", "semoga semuanya berjalan sesuai harapan", "maayos ang lahat"]
         ]
       };
       /* Part of speech for words on the vocabulary / numbers cards. */
@@ -1483,15 +1590,18 @@
         "檢驗": "n", "外觀": "n", "公差": "n", "抽樣": "n", "合格": "adj", "不合格": "adj",
         "樣品": "n", "卡尺": "n", "不良品": "n", "隔離區": "n", "退貨": "v", "重工": "v",
         "特採": "n", "異常單": "n", "不良率": "n", "入庫": "v", "檢驗報告": "n", "簽核": "n",
-        "上架": "v", "登錄": "v", "單據": "n", "結案": "v"
+        "上架": "v", "登錄": "v", "單據": "n", "結案": "v",
+        "冬至": "n", "湯圓": "n", "團圓": "n", "平安": "adj", "健康": "adj",
+        "聖誕節": "n", "謝謝": "phrase", "努力": "n"
       };
 
       /* filter is the current page: "home" (category directory + own
-         sentences), a category key ("cat1" / "cat2", that category's
-         overview), or a unit key ("s1".."s4" / "c1".."c4", that weekly
-         unit). A non-empty query turns the page into search results:
-         from home it searches all 76 cards, from a category overview
-         that category's cards (48 / 28), from a unit page only that
+         sentences), a category key ("cat1".."cat3", that category's
+         overview), or a unit key ("s1".."s4" / "c1".."c4" weekly units,
+         "f1".."f2" festival topic units). A non-empty query turns the
+         page into search results: from home it searches all 88 cards,
+         from a category overview that category's cards (48 / 28 / 12),
+         from a unit page only that
          unit. */
       var state = { lang: "en", filter: "home", query: "" };
       var LANG_IDX = { en: 2, vi: 3, id: 4, fil: 5 };
@@ -1912,6 +2022,15 @@
       function catTotal(cat) {
         return cat.units.reduce(function (n, sc) { return n + sc.cards.length; }, 0);
       }
+      function totalCards() {
+        return CATEGORIES.reduce(function (n, cat) { return n + catTotal(cat); }, 0);
+      }
+      /* Festival units are topic units with no week number; weekly
+         units carry sc.week. Labels never call a topic unit 第X週. */
+      function isTopic(sc) { return sc.week == null; }
+      function unitLabelZh(sc) {
+        return isTopic(sc) ? sc.zh : "第" + sc.week + "週 " + sc.zh;
+      }
       /* Unit title in the explanation language, with its week. Category 2
          names already carry the week; Category 1 names get it prepended. */
       function unitName(sc) {
@@ -1990,10 +2109,10 @@
         var ui = UI[state.lang];
         return '<button type="button" class="dir-card" data-open-scenario="' + sc.key + '"' +
           ' style="--dir:var(--' + sc.key + ');--dir-bg:var(--' + sc.key + '-bg)"' +
-          ' aria-label="第' + sc.week + "週 " + esc(sc.zh) + " \u00b7 " + esc(unitName(sc)) + '">' +
-          '<span class="dir-top"><span class="dir-num">第' + sc.week + "週 / 4</span>" +
+          ' aria-label="' + esc(unitLabelZh(sc)) + " \u00b7 " + esc(unitName(sc)) + '">' +
+          '<span class="dir-top"><span class="dir-num">' + (isTopic(sc) ? "主題單元 \u00b7 " + esc(ui.topicUnit) : "第" + sc.week + "週 / 4") + "</span>" +
           '<span class="dir-count">' + sc.cards.length + " 張 \u00b7 " + sc.cards.length + " " + esc(ui.cards) + "</span></span>" +
-          '<span class="dir-zh" lang="zh-Hant">第' + sc.week + "週 " + esc(sc.zh) + "</span>" +
+          '<span class="dir-zh" lang="zh-Hant">' + esc(unitLabelZh(sc)) + "</span>" +
           '<span class="dir-name">' + esc(unitName(sc)) + "</span>" +
           '<span class="dir-desc">' + esc(sc.desc[state.lang]) + "</span>" +
           '<span class="dir-open">開始學習 \u00b7 ' + esc(ui.start) + " \u2192</span></button>";
@@ -2010,10 +2129,10 @@
           "<h2>" + esc(cat.zh) + "</h2>" +
           '<span class="directory-sub">' + esc(cat.name[state.lang]) + "</span></div>" +
           '<p class="directory-hint">' + esc(cat.descZh) + " \u00b7 " + esc(cat.desc[state.lang]) + "</p>" +
-          '<div class="progression" aria-label="週次進度">' +
+          '<div class="progression" aria-label="單元進度">' +
           cat.units.map(function (sc, wi) {
             return (wi ? '<span class="prog-arrow" aria-hidden="true">\u2192</span>' : "") +
-              '<button type="button" data-open-scenario="' + sc.key + '">第' + sc.week + "週</button>";
+              '<button type="button" data-open-scenario="' + sc.key + '">' + (isTopic(sc) ? esc(sc.zh) : "第" + sc.week + "週") + "</button>";
           }).join("") + "</div>" +
           '<div class="dir-grid">' +
           cat.units.map(function (sc) { return dirCardHtml(sc); }).join("") +
@@ -2031,7 +2150,7 @@
         return '<section class="directory" aria-label="學習分類目錄">' +
           '<div class="directory-head"><h2>學習分類</h2>' +
           '<span class="directory-sub">' + esc(ui.directory) + "</span></div>" +
-          '<p class="directory-hint">先選分類，再選週次單元開始學習 \u00b7 ' + esc(ui.directoryHint) + "</p>" +
+          '<p class="directory-hint">先選分類，再選單元開始學習 \u00b7 ' + esc(ui.directoryHint) + "</p>" +
           "</section>" +
           CATEGORIES.map(function (cat) { return categorySectionHtml(cat); }).join("");
       }
@@ -2049,18 +2168,20 @@
             '<span class="nav-name" lang="zh-Hant">' + esc(zh) + "</span>" +
             '<span class="nav-name-sub">' + esc(nameSub) + "</span></button>";
         }
-        var wi = sc.week - 1;
+        var wi = cat.units.indexOf(sc);
         var prevHtml = wi > 0
-          ? btn(cat.units[wi - 1].key, "第" + wi + "週 " + cat.units[wi - 1].zh,
-                unitName(cat.units[wi - 1]), "prev", "上一週", ui.prevWeek)
+          ? btn(cat.units[wi - 1].key, unitLabelZh(cat.units[wi - 1]),
+                unitName(cat.units[wi - 1]), "prev",
+                isTopic(sc) ? "上一單元" : "上一週", isTopic(sc) ? ui.prevUnit : ui.prevWeek)
           : btn(cat.key, cat.labelZh + " " + cat.zh + "總覽",
                 cat.label[state.lang] + " \u00b7 " + cat.name[state.lang], "prev", "分類總覽", ui.catOverview);
         var nextHtml = wi < cat.units.length - 1
-          ? btn(cat.units[wi + 1].key, "第" + (wi + 2) + "週 " + cat.units[wi + 1].zh,
-                unitName(cat.units[wi + 1]), "next", "下一週", ui.nextWeek)
+          ? btn(cat.units[wi + 1].key, unitLabelZh(cat.units[wi + 1]),
+                unitName(cat.units[wi + 1]), "next",
+                isTopic(sc) ? "下一單元" : "下一週", isTopic(sc) ? ui.nextUnit : ui.nextWeek)
           : btn(cat.key, cat.labelZh + " " + cat.zh + "總覽",
                 cat.label[state.lang] + " \u00b7 " + cat.name[state.lang], "next", "分類總覽", ui.catOverview);
-        return '<nav class="scenario-nav" aria-label="切換週次">' + prevHtml + nextHtml + "</nav>";
+        return '<nav class="scenario-nav" aria-label="切換單元">' + prevHtml + nextHtml + "</nav>";
       }
 
       /* Breadcrumb + week switcher on a weekly-unit page:
@@ -2073,13 +2194,13 @@
           '<button type="button" data-open-scenario="' + cat.key + '">' +
             esc(cat.labelZh) + " " + esc(cat.zh) + "</button>" +
           '<span aria-hidden="true">\u203a</span>' +
-          '<span class="crumb-cur">第' + sc.week + "週 " + esc(sc.zh) + "</span>" +
+          '<span class="crumb-cur">' + esc(unitLabelZh(sc)) + "</span>" +
           '<span>' + esc(cat.label[state.lang]) + " \u00b7 " + esc(cat.name[state.lang]) +
             " \u203a " + esc(unitName(sc)) + "</span></nav>" +
-          '<div class="week-chips" role="group" aria-label="同分類週次單元">' +
+          '<div class="week-chips" role="group" aria-label="同分類單元">' +
           cat.units.map(function (w) {
             return '<button type="button" data-open-scenario="' + w.key +
-              '" aria-pressed="' + (w.key === sc.key) + '">第' + w.week + "週 " + esc(w.zh) + "</button>";
+              '" aria-pressed="' + (w.key === sc.key) + '">' + esc(unitLabelZh(w)) + "</button>";
           }).join("") + "</div></div>";
       }
 
@@ -2095,7 +2216,7 @@
         document.getElementById("author-credit").textContent = authorCredit;
         document.getElementById("author-foot").textContent = authorCredit;
         renderVisitCount();
-        searchEl.placeholder = (isHome ? "搜尋全部 76 張 \u00b7 "
+        searchEl.placeholder = (isHome ? "搜尋全部 " + totalCards() + " 張 \u00b7 "
           : cat ? "搜尋" + cat.labelZh + " " + catTotal(cat) + " 張 \u00b7 "
           : "搜尋本頁 \u00b7 ") + ui.search;
         document.querySelectorAll(".toolbar .segmented button[data-lang]").forEach(function (b) {
@@ -2109,14 +2230,20 @@
              follows them in the DOM and the cards live on their weekly
              unit pages. */
           contentEl.innerHTML = directoryHtml();
-          countEl.innerHTML = "<strong>2</strong> 分類 \u00b7 <strong>8</strong> 週單元 \u00b7 <strong>76</strong> " + esc(ui.cards);
+          var weeklyUnits = ALL_SCENARIOS.filter(function (sc) { return !isTopic(sc); }).length;
+          var topicUnits = ALL_SCENARIOS.length - weeklyUnits;
+          countEl.innerHTML = "<strong>" + CATEGORIES.length + "</strong> 分類 \u00b7 <strong>" + weeklyUnits +
+            "</strong> 週單元＋<strong>" + topicUnits + "</strong> 主題單元 \u00b7 <strong>" + totalCards() +
+            "</strong> " + esc(ui.cards);
           if (isVocabOpen()) renderVocab();
           updateNav();
           return;
         }
         if (cat && !searching) {
           contentEl.innerHTML = categorySectionHtml(cat);
-          countEl.innerHTML = "<strong>4</strong> 週單元 \u00b7 <strong>" + catTotal(cat) + "</strong> " + esc(ui.cards);
+          countEl.innerHTML = "<strong>" + cat.units.length + "</strong> " +
+            (cat.units.some(isTopic) ? "主題單元" : "週單元") +
+            " \u00b7 <strong>" + catTotal(cat) + "</strong> " + esc(ui.cards);
           if (isVocabOpen()) renderVocab();
           updateNav();
           return;
@@ -2127,9 +2254,9 @@
         if (searching) {
           html += '<div class="search-scope"><p class="scope-title">搜尋結果「' + esc(state.query) + "」\u00b7 " +
             esc(ui.searchResults) + '</p><p class="scope-sub">' +
-            (isHome ? "搜尋全部 76 張卡（分類一 48＋分類二 28）\u00b7 " + esc(ui.searchAll)
+            (isHome ? "搜尋全部 " + totalCards() + " 張卡（分類一 48＋分類二 28＋分類三 12）\u00b7 " + esc(ui.searchAll)
               : cat ? "只搜尋" + cat.labelZh + " " + cat.zh + " " + catTotal(cat) + " 張卡 \u00b7 " +
-                      esc(cat.key === "cat1" ? ui.searchCat1 : ui.searchCat2)
+                      esc(cat.key === "cat1" ? ui.searchCat1 : cat.key === "cat2" ? ui.searchCat2 : ui.searchCat3)
               : "只搜尋本頁 \u00b7 " + esc(ui.searchHere)) + "</p></div>";
         }
         ALL_SCENARIOS.forEach(function (sc, si) {
@@ -2146,8 +2273,8 @@
             (onOwnPage ? unitCrumbHtml(sc) : "") +
             '<div class="scenario-head">' +
             '<span class="num" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' +
-              esc(scCat.labelZh) + " \u00b7 第" + sc.week + "週 / 4</span>" +
-            "<h2>第" + sc.week + "週 " + esc(sc.zh) + '</h2><span class="scenario-sub">' + esc(unitName(sc)) + "</span></div>" +
+              esc(scCat.labelZh) + (isTopic(sc) ? " \u00b7 主題單元" : " \u00b7 第" + sc.week + "週 / 4") + "</span>" +
+            "<h2>" + esc(unitLabelZh(sc)) + '</h2><span class="scenario-sub">' + esc(unitName(sc)) + "</span></div>" +
             '<p class="scenario-desc">' + esc(sc.desc[state.lang]) + "</p>" +
             '<div class="grid">' +
             cards.map(function (x) {
@@ -2159,7 +2286,7 @@
         });
         contentEl.innerHTML = (shown ? html
           : html + '<p class="empty">找不到符合的卡片 \u00b7 ' + esc(ui.empty) + "</p>");
-        var total = isHome ? 76 : cat ? catTotal(cat)
+        var total = isHome ? totalCards() : cat ? catTotal(cat)
           : ALL_SCENARIOS.filter(function (sc) { return sc.key === state.filter; })[0].cards.length;
         countEl.innerHTML = "<strong>" + shown + "</strong> / " + total + " " + esc(ui.cards);
         if (isVocabOpen()) renderVocab();
@@ -2377,7 +2504,7 @@
       var vocabOverlay = document.getElementById("vocab-overlay");
       var vocabState = { sc: 0, card: 0, word: null, focus: null, myId: null };
 
-      /* Common workplace / everyday words that are not on the 76 built-in
+      /* Common workplace / everyday words that are not on the 88 built-in
          cards, with translations, so custom sentences using them (e.g.
          我們公司進行年終物料盤點，將停止進貨及出貨) get correct vocabulary
          entries instead of an auto-translate round trip.
@@ -2439,7 +2566,7 @@
         "放假": ["fàngjià", "v", "have a holiday / day off", "nghỉ lễ, được nghỉ", "libur", "walang pasok, holiday"]
       };
 
-      /* Bundled dictionary from the 76 built-in cards (key words plus the
+      /* Bundled dictionary from the 88 built-in cards (key words plus the
          vocabulary/numbers lists), reused for custom-card words that
          already appear there so they need no Google Translate round trip. */
       var builtinDictCache = null;
@@ -2484,7 +2611,7 @@
         return "";
       }
       /* Key words of a custom sentence, by dictionary-based longest-match
-         segmentation. The dictionary is every bundled word (76 cards +
+         segmentation. The dictionary is every bundled word (88 cards +
          EXTRA_WORDS) plus SEG_WORDS below. Intl.Segmenter tokens only add
          a small bonus when they already are dictionary words, so a browser
          segmentation that splits 我們公司 or keeps 12/21 date fragments can
@@ -2720,7 +2847,7 @@
         } else {
           contextHtml = '<span class="chip" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' +
             esc(sc.chip || sc.zh) + "</span> " +
-            esc(catOf(sc).labelZh) + " " + esc(catOf(sc).zh) + " \u203a 第" + sc.week + "週 " + esc(sc.zh) +
+            esc(catOf(sc).labelZh) + " " + esc(catOf(sc).zh) + " \u203a " + esc(unitLabelZh(sc)) +
             " \u00b7 " + esc(unitName(sc)) + " \u00b7 " + (vocabState.card + 1) + " / " + sc.cards.length;
           if (!card.words) {
             contextHtml += '<br><span class="ctx-zh" lang="zh-Hant">' + esc(card.zh) + "</span> · " + esc(card[state.lang]);
