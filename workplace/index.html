@@ -25,8 +25,8 @@
         --teal-ink: #ffffff;
         --amber: #b45309;
         --shadow: 0 1px 2px rgba(22,33,28,.06), 0 8px 24px -18px rgba(22,33,28,.35);
-        --s1: #0d6e5f; --s2: #1d5fa8; --s3: #7c3a6e; --s4: #b3381e;
-        --s1-bg: #e0f0ea; --s2-bg: #e1ecf7; --s3-bg: #f3e4ef; --s4-bg: #f9e6df;
+        --s1: #0d6e5f; --s2: #1d5fa8; --s3: #7c3a6e; --s4: #b3381e; --s5: #3f6212; --s6: #5b4a8a;
+        --s1-bg: #e0f0ea; --s2-bg: #e1ecf7; --s3-bg: #f3e4ef; --s4-bg: #f9e6df; --s5-bg: #ecf3dc; --s6-bg: #e9e4f6;
         --c1: #2f4b9f; --c2: #0f6f8f; --c3: #8a4b0f; --c4: #3f6b2f;
         --c1-bg: #e2e8f8; --c2-bg: #def0f5; --c3-bg: #f6ead9; --c4-bg: #e6f0dd;
         --f1: #155e75; --f2: #b91c1c;
@@ -44,8 +44,8 @@
           --teal-ink: #0b1512;
           --amber: #e8a34c;
           --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
-          --s1: #45c2a4; --s2: #6aa9e0; --s3: #cf8fc0; --s4: #ef8a6b;
-          --s1-bg: #17332b; --s2-bg: #1a2c3f; --s3-bg: #36222f; --s4-bg: #3a231b;
+          --s1: #45c2a4; --s2: #6aa9e0; --s3: #cf8fc0; --s4: #ef8a6b; --s5: #a8cc7a; --s6: #b3a6e0;
+          --s1-bg: #17332b; --s2-bg: #1a2c3f; --s3-bg: #36222f; --s4-bg: #3a231b; --s5-bg: #2a3517; --s6-bg: #2b2545;
           --c1: #93a9e8; --c2: #63c3dd; --c3: #e0aa63; --c4: #9cc47e;
           --c1-bg: #232c47; --c2-bg: #17333d; --c3-bg: #3a2c17; --c4-bg: #27351d;
           --f1: #7cc4dd; --f2: #f19a8f;
@@ -786,7 +786,7 @@
       var UI = {
         en: { author: "Author", home: "Home", back: "Back", all: "All", listen: "Listen", slow: "Slow", vocab: "Vocabulary", numbers: "Numbers & units",
               directory: "Learning categories", directoryHint: "Choose a category and a unit to start learning.", start: "Start learning", week: "Week", catOverview: "Category overview",
-              searchResults: "Search results", searchAll: "Searching all 88 cards", searchCat1: "Searching Category 1 (48 cards)", searchCat2: "Searching Category 2 (28 cards)", searchCat3: "Searching Category 3 (12 cards)", searchHere: "Searching this page only",
+              searchResults: "Search results", searchAll: "Searching all 102 cards", searchCat1: "Searching Category 1 (62 cards)", searchCat2: "Searching Category 2 (28 cards)", searchCat3: "Searching Category 3 (12 cards)", searchHere: "Searching this page only",
               prevWeek: "Previous week", nextWeek: "Next week", prevUnit: "Previous unit", nextUnit: "Next unit", topicUnit: "Topic unit",
               
               hint: "Tap a card for Mandarin; tap EN to hear the translation", langLabel: "Explanation",
@@ -805,7 +805,7 @@
               soundFail: "沒有聲音？No sound? Check volume, the silent switch and your internet connection, then tap again." },
         vi: { author: "Tác giả", home: "Trang chủ", back: "Quay lại", all: "Tất cả", listen: "Nghe", slow: "Chậm", vocab: "Từ vựng", numbers: "Số & đơn vị",
               directory: "Nhóm học tập", directoryHint: "Chọn một nhóm và một đơn vị để bắt đầu học.", start: "Bắt đầu học", week: "Tuần", catOverview: "Tổng quan nhóm",
-              searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 88 thẻ", searchCat1: "Tìm trong Nhóm 1 (48 thẻ)", searchCat2: "Tìm trong Nhóm 2 (28 thẻ)", searchCat3: "Tìm trong Nhóm 3 (12 thẻ)", searchHere: "Chỉ tìm trong trang này",
+              searchResults: "Kết quả tìm kiếm", searchAll: "Tìm trong tất cả 102 thẻ", searchCat1: "Tìm trong Nhóm 1 (62 thẻ)", searchCat2: "Tìm trong Nhóm 2 (28 thẻ)", searchCat3: "Tìm trong Nhóm 3 (12 thẻ)", searchHere: "Chỉ tìm trong trang này",
               prevWeek: "Tuần trước", nextWeek: "Tuần tiếp theo", prevUnit: "Đơn vị trước", nextUnit: "Đơn vị tiếp theo", topicUnit: "Đơn vị chủ đề",
               
               hint: "Chạm vào thẻ để nghe tiếng Trung; chạm VI để nghe bản dịch", langLabel: "Giải thích",
@@ -824,7 +824,7 @@
               soundFail: "沒有聲音？Không có tiếng? Kiểm tra âm lượng, nút im lặng và kết nối internet, rồi chạm lại." },
         id: { author: "Penulis", home: "Beranda", back: "Kembali", all: "Semua", listen: "Dengar", slow: "Lambat", vocab: "Kosakata", numbers: "Angka & satuan",
               directory: "Kategori belajar", directoryHint: "Pilih kategori dan unit untuk mulai belajar.", start: "Mulai belajar", week: "Minggu", catOverview: "Ringkasan kategori",
-              searchResults: "Hasil pencarian", searchAll: "Mencari di semua 88 kartu", searchCat1: "Mencari di Kategori 1 (48 kartu)", searchCat2: "Mencari di Kategori 2 (28 kartu)", searchCat3: "Mencari di Kategori 3 (12 kartu)", searchHere: "Hanya mencari di halaman ini",
+              searchResults: "Hasil pencarian", searchAll: "Mencari di semua 102 kartu", searchCat1: "Mencari di Kategori 1 (62 kartu)", searchCat2: "Mencari di Kategori 2 (28 kartu)", searchCat3: "Mencari di Kategori 3 (12 kartu)", searchHere: "Hanya mencari di halaman ini",
               prevWeek: "Minggu sebelumnya", nextWeek: "Minggu berikutnya", prevUnit: "Unit sebelumnya", nextUnit: "Unit berikutnya", topicUnit: "Unit tema",
               
               hint: "Ketuk kartu untuk bahasa Mandarin; ketuk ID untuk mendengar terjemahannya", langLabel: "Penjelasan",
@@ -843,7 +843,7 @@
               soundFail: "沒有聲音？Tidak ada suara? Periksa volume, tombol senyap, dan koneksi internet, lalu ketuk lagi." },
         fil: { author: "May-akda", home: "Home", back: "Bumalik", all: "Lahat", listen: "Pakinggan", slow: "Mabagal", vocab: "Bokabularyo", numbers: "Mga numero at yunit",
               directory: "Mga kategorya ng pag-aaral", directoryHint: "Pumili ng kategorya at unit para magsimulang matuto.", start: "Simulang matuto", week: "Linggo", catOverview: "Pangkalahatang-ideya ng kategorya",
-              searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 88 card", searchCat1: "Naghahanap sa Kategorya 1 (48 card)", searchCat2: "Naghahanap sa Kategorya 2 (28 card)", searchCat3: "Naghahanap sa Kategorya 3 (12 card)", searchHere: "Sa pahinang ito lang naghahanap",
+              searchResults: "Mga resulta ng paghahanap", searchAll: "Naghahanap sa lahat ng 102 card", searchCat1: "Naghahanap sa Kategorya 1 (62 card)", searchCat2: "Naghahanap sa Kategorya 2 (28 card)", searchCat3: "Naghahanap sa Kategorya 3 (12 card)", searchHere: "Sa pahinang ito lang naghahanap",
               prevWeek: "Nakaraang linggo", nextWeek: "Susunod na linggo", prevUnit: "Nakaraang unit", nextUnit: "Susunod na unit", topicUnit: "Unit ng tema",
               
               hint: "I-tap ang card para sa Mandarin; i-tap ang FIL para marinig ang salin", langLabel: "Paliwanag",
@@ -1017,6 +1017,48 @@
               ["警示標誌", "jǐngshì biāozhì", "warning sign", "biển cảnh báo", "tanda peringatan", "babalang karatula"]
             ] }
           ]
+        },
+        {
+          key: "s5", cat: "cat1", week: 5, chip: "第5週", zh: "機台設備",
+          name: { en: "Machines & Equipment", vi: "Máy móc và thiết bị", id: "Mesin dan Peralatan", fil: "Mga Makina at Kagamitan" },
+          desc: { en: "Six packaging machines in line order: bottle washer, filling, capping, labeling, shrink sleeve, and sealing.", vi: "Sáu loại máy đóng gói theo thứ tự dây chuyền: máy rửa chai, máy chiết rót, máy đóng nắp, máy dán nhãn, máy bọc nhãn và máy niêm phong.", id: "Enam mesin pengemasan sesuai urutan lini: mesin pencuci botol, mesin pengisi, mesin penutup, mesin pelabel, mesin sleeve, dan mesin penyegel.", fil: "Anim na packaging machine ayon sa ayos ng linya: bottle washer, filling machine, capping machine, labeling machine, shrink sleeve machine, at sealing machine." },
+          cards: [
+            { zh: "洗瓶機先把瓶子洗乾淨。", py: "Xǐpíngjī xiān bǎ píngzi xǐ gānjìng.", en: "The bottle washer cleans the bottles first.", vi: "Máy rửa chai rửa sạch chai trước.", id: "Mesin pencuci botol membersihkan botol terlebih dahulu.", fil: "Nililinis muna ng bottle washer ang mga bote." },
+            { zh: "充填機把產品裝進瓶子裡。", py: "Chōngtiánjī bǎ chǎnpǐn zhuāng jìn píngzi lǐ.", en: "The filling machine fills the bottles with the product.", vi: "Máy chiết rót đưa sản phẩm vào chai.", id: "Mesin pengisi memasukkan produk ke dalam botol.", fil: "Pinupuno ng filling machine ang mga bote ng produkto." },
+            { zh: "鎖蓋機把瓶蓋鎖緊。", py: "Suǒgàijī bǎ pínggài suǒ jǐn.", en: "The capping machine tightens the bottle caps.", vi: "Máy đóng nắp siết chặt nắp chai.", id: "Mesin penutup mengencangkan tutup botol.", fil: "Hinihigpitan ng capping machine ang mga takip ng bote." },
+            { zh: "貼標機把標籤貼在瓶子上。", py: "Tiēbiāojī bǎ biāoqiān tiē zài píngzi shàng.", en: "The labeling machine puts labels on the bottles.", vi: "Máy dán nhãn dán nhãn lên chai.", id: "Mesin pelabel menempelkan label pada botol.", fil: "Idinidikit ng labeling machine ang label sa bote." },
+            { zh: "套標機把標籤套在瓶子上，再加熱收縮。", py: "Tàobiāojī bǎ biāoqiān tào zài píngzi shàng, zài jiārè shōusuō.", en: "The shrink sleeve machine puts a sleeve label on the bottle, then heats it to shrink.", vi: "Máy bọc nhãn tròng nhãn lên chai rồi gia nhiệt để co lại.", id: "Mesin sleeve memasang label selongsong pada botol, lalu memanaskannya agar menyusut.", fil: "Inilalagay ng shrink sleeve machine ang sleeve label sa bote, pagkatapos ay pinaiinit ito para lumiit." },
+            { zh: "封口機把瓶口封好，保護產品。", py: "Fēngkǒujī bǎ píngkǒu fēng hǎo, bǎohù chǎnpǐn.", en: "The sealing machine seals the bottle opening to protect the product.", vi: "Máy niêm phong đóng kín miệng chai để bảo vệ sản phẩm.", id: "Mesin penyegel menyegel mulut botol untuk melindungi produk.", fil: "Sinasara ng sealing machine ang bibig ng bote para protektahan ang produkto." },
+            { type: "vocab", words: [
+              ["洗瓶機", "xǐpíngjī", "bottle washer", "máy rửa chai", "mesin pencuci botol", "bottle washer"],
+              ["充填機", "chōngtiánjī", "filling machine", "máy chiết rót", "mesin pengisi", "filling machine"],
+              ["鎖蓋機", "suǒgàijī", "capping machine", "máy đóng nắp", "mesin penutup", "capping machine"],
+              ["貼標機", "tiēbiāojī", "labeling machine", "máy dán nhãn", "mesin pelabel", "labeling machine"],
+              ["套標機", "tàobiāojī", "shrink sleeve machine", "máy bọc nhãn", "mesin sleeve", "shrink sleeve machine"],
+              ["封口機", "fēngkǒujī", "sealing machine", "máy niêm phong", "mesin penyegel", "sealing machine"]
+            ] }
+          ]
+        },
+        {
+          key: "s6", cat: "cat1", week: 6, chip: "第6週", zh: "產線流程",
+          name: { en: "Production Line Process", vi: "Quy trình dây chuyền", id: "Proses Lini Produksi", fil: "Proseso ng Production Line" },
+          desc: { en: "How a packaging line runs: conveyor belt, one step per machine, checking, boxing, and shipment.", vi: "Cách dây chuyền đóng gói vận hành: băng tải, mỗi máy một công đoạn, kiểm tra, đóng thùng và xuất hàng.", id: "Cara lini pengemasan berjalan: ban berjalan, satu tahap per mesin, pemeriksaan, pengemasan ke kotak, dan pengiriman.", fil: "Paano tumatakbo ang packaging line: conveyor belt, isang hakbang bawat makina, pagsusuri, paglalagay sa kahon, at pagpapadala." },
+          cards: [
+            { zh: "這是一條包裝產線。", py: "Zhè shì yì tiáo bāozhuāng chǎnxiàn.", en: "This is a packaging production line.", vi: "Đây là một dây chuyền đóng gói.", id: "Ini adalah lini produksi pengemasan.", fil: "Ito ay isang packaging production line." },
+            { zh: "瓶子在輸送帶上往前走。", py: "Píngzi zài shūsòngdài shàng wǎng qián zǒu.", en: "The bottles move forward on the conveyor belt.", vi: "Chai di chuyển về phía trước trên băng tải.", id: "Botol bergerak maju di atas ban berjalan.", fil: "Gumagalaw pasulong ang mga bote sa conveyor belt." },
+            { zh: "每一台機器做一個步驟。", py: "Měi yì tái jīqì zuò yí ge bùzhòu.", en: "Each machine does one step.", vi: "Mỗi máy thực hiện một công đoạn.", id: "Setiap mesin melakukan satu tahap.", fil: "Bawat makina ay gumagawa ng isang hakbang." },
+            { zh: "檢查產品有沒有問題。", py: "Jiǎnchá chǎnpǐn yǒu méiyǒu wèntí.", en: "Check whether the product has any problems.", vi: "Kiểm tra xem sản phẩm có vấn đề gì không.", id: "Periksa apakah produk bermasalah.", fil: "Suriin kung may problema ang produkto." },
+            { zh: "包裝好的產品裝進箱子裡。", py: "Bāozhuāng hǎo de chǎnpǐn zhuāng jìn xiāngzi lǐ.", en: "The packaged products are packed into boxes.", vi: "Sản phẩm đã đóng gói được xếp vào thùng.", id: "Produk yang sudah dikemas dimasukkan ke dalam kotak.", fil: "Inilalagay sa kahon ang mga nakabalot nang produkto." },
+            { zh: "箱子封好以後，準備出貨。", py: "Xiāngzi fēng hǎo yǐhòu, zhǔnbèi chūhuò.", en: "After the boxes are sealed, they are ready for shipment.", vi: "Sau khi đóng thùng xong, hàng sẵn sàng xuất đi.", id: "Setelah kotak disegel, barang siap dikirim.", fil: "Pagkatapos isara ang mga kahon, handa na itong ipadala." },
+            { type: "vocab", words: [
+              ["產線", "chǎnxiàn", "production line", "dây chuyền", "lini produksi", "production line"],
+              ["輸送帶", "shūsòngdài", "conveyor belt", "băng tải", "ban berjalan", "conveyor belt"],
+              ["步驟", "bùzhòu", "step", "công đoạn", "tahap", "hakbang"],
+              ["檢查", "jiǎnchá", "to check, inspect", "kiểm tra", "memeriksa", "suriin"],
+              ["包裝", "bāozhuāng", "packaging, to pack", "đóng gói", "pengemasan", "pagbabalot"],
+              ["出貨", "chūhuò", "shipment, to ship out", "xuất hàng", "pengiriman", "pagpapadala"]
+            ] }
+          ]
         }
       ];
 
@@ -1157,27 +1199,28 @@
           ]
         }
       ];
-      /* Every built-in unit page in order: Category 1's 4 weekly units,
+      /* Every built-in unit page in order: Category 1's 6 weekly units,
          Category 2's 4 weekly units, then Category 3's festival topic
          units. Card/vocabulary indexes (data-sc) address this list. */
       var ALL_SCENARIOS = SCENARIOS.concat(COURSE_WEEKS, FESTIVAL_UNITS);
 
       /* Three top-level learning categories. Category 1 工廠基礎 holds
-         the original four scenarios as weekly units (12 cards each, 48
-         in all); Category 2 託工進料檢驗 holds four weekly units of
-         6 scenario sentences + 1 vocabulary card (7 each, 28 in all);
-         Category 3 節慶主題 holds one topic unit per festival
-         (5 sentences + 1 vocabulary card, 6 each, 12 in all).
-         88 built-in cards in total. */
+         the original four scenarios as weekly units (12 cards each),
+         then 機台設備 and 產線流程 (6 scenario sentences + 1 vocabulary
+         card, 7 each), 62 in all; Category 2 託工進料檢驗 holds four
+         weekly units of 6 scenario sentences + 1 vocabulary card
+         (7 each, 28 in all); Category 3 節慶主題 holds one topic unit
+         per festival (5 sentences + 1 vocabulary card, 6 each, 12 in
+         all). 102 built-in cards in total. */
       var CATEGORIES = [
         { key: "cat1", accent: "s1", labelZh: "分類一", zh: "工廠基礎",
           label: { en: "Category 1", vi: "Nhóm 1", id: "Kategori 1", fil: "Kategorya 1" },
           name: { en: "Factory Basics", vi: "Cơ bản nhà máy", id: "Dasar Pabrik", fil: "Batayang Kaalaman sa Pabrika" },
-          descZh: "四週學習單元：倉庫收料、詢問交期、看懂料號與規格、安全用語，共 48 張",
-          desc: { en: "Four weekly units: warehouse receiving, delivery dates, part numbers & specs, and safety. 48 cards.",
-                  vi: "Bốn đơn vị theo tuần: nhận hàng tại kho, thời gian giao hàng, mã hàng & quy cách, an toàn. 48 thẻ.",
-                  id: "Empat unit mingguan: penerimaan gudang, jadwal pengiriman, nomor barang & spesifikasi, keselamatan. 48 kartu.",
-                  fil: "Apat na lingguhang unit: pagtanggap sa bodega, petsa ng paghahatid, part number at espesipikasyon, kaligtasan. 48 card." },
+          descZh: "六個學習單元：倉庫收料、詢問交期、看懂料號與規格、安全用語、機台設備、產線流程，共 62 張",
+          desc: { en: "Six units: warehouse receiving, delivery dates, part numbers & specs, safety, machines & equipment, and the production line process. 62 cards.",
+                  vi: "Sáu đơn vị: nhận hàng tại kho, thời gian giao hàng, mã hàng & quy cách, an toàn, máy móc và thiết bị, quy trình dây chuyền. 62 thẻ.",
+                  id: "Enam unit: penerimaan gudang, jadwal pengiriman, nomor barang & spesifikasi, keselamatan, mesin dan peralatan, proses lini produksi. 62 kartu.",
+                  fil: "Anim na unit: pagtanggap sa bodega, petsa ng paghahatid, part number at espesipikasyon, kaligtasan, mga makina at kagamitan, proseso ng production line. 62 card." },
           units: SCENARIOS },
         { key: "cat2", accent: "c1", labelZh: "分類二", zh: "託工進料檢驗",
           label: { en: "Category 2", vi: "Nhóm 2", id: "Kategori 2", fil: "Kategorya 2" },
@@ -1575,6 +1618,78 @@
           ["新年", "xīnnián", "n", "New Year", "năm mới", "Tahun Baru", "Bagong Taon"],
           ["快樂", "kuàilè", "adj", "happy", "vui vẻ", "selamat", "maligaya"],
           ["萬事如意", "wànshì rúyì", "phrase", "may everything go well", "vạn sự như ý", "semoga semuanya berjalan sesuai harapan", "maayos ang lahat"]
+        ],
+        "洗瓶機先把瓶子洗乾淨。": [
+          ["洗瓶機", "xǐpíngjī", "n", "bottle washer", "máy rửa chai", "mesin pencuci botol", "bottle washer"],
+          ["瓶子", "píngzi", "n", "bottle", "chai", "botol", "bote"],
+          ["洗", "xǐ", "v", "wash, clean", "rửa", "mencuci, membersihkan", "linisin, hugasan"],
+          ["乾淨", "gānjìng", "adj", "clean", "sạch", "bersih", "malinis"]
+        ],
+        "充填機把產品裝進瓶子裡。": [
+          ["充填機", "chōngtiánjī", "n", "filling machine", "máy chiết rót", "mesin pengisi", "filling machine"],
+          ["產品", "chǎnpǐn", "n", "product", "sản phẩm", "produk", "produkto"],
+          ["裝", "zhuāng", "v", "fill, put in", "đưa vào, cho vào", "memasukkan", "punuin, ilagay"],
+          ["瓶子", "píngzi", "n", "bottle", "chai", "botol", "bote"]
+        ],
+        "鎖蓋機把瓶蓋鎖緊。": [
+          ["鎖蓋機", "suǒgàijī", "n", "capping machine", "máy đóng nắp", "mesin penutup", "capping machine"],
+          ["瓶蓋", "pínggài", "n", "bottle cap", "nắp chai", "tutup botol", "takip ng bote"],
+          ["鎖緊", "suǒ jǐn", "v", "tighten", "siết chặt", "mengencangkan", "higpitan"]
+        ],
+        "貼標機把標籤貼在瓶子上。": [
+          ["貼標機", "tiēbiāojī", "n", "labeling machine", "máy dán nhãn", "mesin pelabel", "labeling machine"],
+          ["標籤", "biāoqiān", "n", "label", "nhãn", "label", "label"],
+          ["貼", "tiē", "v", "stick, paste", "dán", "menempel", "idikit"],
+          ["瓶子", "píngzi", "n", "bottle", "chai", "botol", "bote"]
+        ],
+        "套標機把標籤套在瓶子上，再加熱收縮。": [
+          ["套標機", "tàobiāojī", "n", "shrink sleeve machine", "máy bọc nhãn", "mesin sleeve", "shrink sleeve machine"],
+          ["標籤", "biāoqiān", "n", "label", "nhãn", "label", "label"],
+          ["套", "tào", "v", "slip on, put over", "tròng vào", "memasang (selongsong)", "ilagay, isuot"],
+          ["加熱", "jiārè", "v", "heat", "gia nhiệt", "memanaskan", "painitin"],
+          ["收縮", "shōusuō", "v", "shrink", "co lại", "menyusut", "lumiit"]
+        ],
+        "封口機把瓶口封好，保護產品。": [
+          ["封口機", "fēngkǒujī", "n", "sealing machine", "máy niêm phong", "mesin penyegel", "sealing machine"],
+          ["瓶口", "píngkǒu", "n", "bottle opening, mouth", "miệng chai", "mulut botol", "bibig ng bote"],
+          ["封", "fēng", "v", "seal", "đóng kín, niêm phong", "menyegel", "isara, selyuhan"],
+          ["保護", "bǎohù", "v", "protect", "bảo vệ", "melindungi", "protektahan"],
+          ["產品", "chǎnpǐn", "n", "product", "sản phẩm", "produk", "produkto"]
+        ],
+        "這是一條包裝產線。": [
+          ["包裝", "bāozhuāng", "n", "packaging; to pack", "đóng gói", "pengemasan; mengemas", "pagbabalot; ibalot"],
+          ["產線", "chǎnxiàn", "n", "production line", "dây chuyền", "lini produksi", "production line"],
+          ["條", "tiáo", "mw", "measure word for lines", "dây (lượng từ)", "jalur (kata penggolong)", "linya (panukat)"]
+        ],
+        "瓶子在輸送帶上往前走。": [
+          ["瓶子", "píngzi", "n", "bottle", "chai", "botol", "bote"],
+          ["輸送帶", "shūsòngdài", "n", "conveyor belt", "băng tải", "ban berjalan", "conveyor belt"],
+          ["往前", "wǎng qián", "adv", "forward", "về phía trước", "maju, ke depan", "pasulong"],
+          ["走", "zǒu", "v", "move, go", "di chuyển", "bergerak", "gumalaw"]
+        ],
+        "每一台機器做一個步驟。": [
+          ["每", "měi", "pron", "each, every", "mỗi", "setiap", "bawat"],
+          ["台", "tái", "mw", "measure word for machines", "máy (lượng từ)", "unit mesin (kata penggolong)", "makina (panukat)"],
+          ["機器", "jīqì", "n", "machine", "máy", "mesin", "makina"],
+          ["步驟", "bùzhòu", "n", "step", "công đoạn", "tahap", "hakbang"]
+        ],
+        "檢查產品有沒有問題。": [
+          ["檢查", "jiǎnchá", "v", "check, inspect", "kiểm tra", "memeriksa", "suriin"],
+          ["產品", "chǎnpǐn", "n", "product", "sản phẩm", "produk", "produkto"],
+          ["問題", "wèntí", "n", "problem", "vấn đề", "masalah", "problema"]
+        ],
+        "包裝好的產品裝進箱子裡。": [
+          ["包裝", "bāozhuāng", "v", "pack, package", "đóng gói", "mengemas", "ibalot"],
+          ["產品", "chǎnpǐn", "n", "product", "sản phẩm", "produk", "produkto"],
+          ["裝", "zhuāng", "v", "pack into, put in", "xếp vào", "memasukkan", "ilagay"],
+          ["箱子", "xiāngzi", "n", "box", "thùng", "kotak, kardus", "kahon"]
+        ],
+        "箱子封好以後，準備出貨。": [
+          ["箱子", "xiāngzi", "n", "box", "thùng", "kotak, kardus", "kahon"],
+          ["封", "fēng", "v", "seal", "đóng, niêm phong", "menyegel", "isara"],
+          ["以後", "yǐhòu", "n", "after, afterwards", "sau khi", "setelah", "pagkatapos"],
+          ["準備", "zhǔnbèi", "v", "prepare, be ready", "sẵn sàng, chuẩn bị", "siap, menyiapkan", "handa"],
+          ["出貨", "chūhuò", "v", "ship out; shipment", "xuất hàng", "mengirim; pengiriman", "ipadala; pagpapadala"]
         ]
       };
       /* Part of speech for words on the vocabulary / numbers cards. */
@@ -1592,15 +1707,17 @@
         "特採": "n", "異常單": "n", "不良率": "n", "入庫": "v", "檢驗報告": "n", "簽核": "n",
         "上架": "v", "登錄": "v", "單據": "n", "結案": "v",
         "冬至": "n", "湯圓": "n", "團圓": "n", "平安": "adj", "健康": "adj",
-        "聖誕節": "n", "謝謝": "phrase", "努力": "n"
+        "聖誕節": "n", "謝謝": "phrase", "努力": "n",
+        "洗瓶機": "n", "充填機": "n", "鎖蓋機": "n", "貼標機": "n", "套標機": "n", "封口機": "n",
+        "產線": "n", "輸送帶": "n", "步驟": "n", "檢查": "v", "包裝": "n"
       };
 
       /* filter is the current page: "home" (category directory + own
          sentences), a category key ("cat1".."cat3", that category's
-         overview), or a unit key ("s1".."s4" / "c1".."c4" weekly units,
+         overview), or a unit key ("s1".."s6" / "c1".."c4" weekly units,
          "f1".."f2" festival topic units). A non-empty query turns the
-         page into search results: from home it searches all 88 cards,
-         from a category overview that category's cards (48 / 28 / 12),
+         page into search results: from home it searches all 102 cards,
+         from a category overview that category's cards (62 / 28 / 12),
          from a unit page only that
          unit. */
       var state = { lang: "en", filter: "home", query: "" };
@@ -2110,7 +2227,7 @@
         return '<button type="button" class="dir-card" data-open-scenario="' + sc.key + '"' +
           ' style="--dir:var(--' + sc.key + ');--dir-bg:var(--' + sc.key + '-bg)"' +
           ' aria-label="' + esc(unitLabelZh(sc)) + " \u00b7 " + esc(unitName(sc)) + '">' +
-          '<span class="dir-top"><span class="dir-num">' + (isTopic(sc) ? "主題單元 \u00b7 " + esc(ui.topicUnit) : "第" + sc.week + "週 / 4") + "</span>" +
+          '<span class="dir-top"><span class="dir-num">' + (isTopic(sc) ? "主題單元 \u00b7 " + esc(ui.topicUnit) : "第" + sc.week + "週 / " + catOf(sc).units.length) + "</span>" +
           '<span class="dir-count">' + sc.cards.length + " 張 \u00b7 " + sc.cards.length + " " + esc(ui.cards) + "</span></span>" +
           '<span class="dir-zh" lang="zh-Hant">' + esc(unitLabelZh(sc)) + "</span>" +
           '<span class="dir-name">' + esc(unitName(sc)) + "</span>" +
@@ -2254,7 +2371,7 @@
         if (searching) {
           html += '<div class="search-scope"><p class="scope-title">搜尋結果「' + esc(state.query) + "」\u00b7 " +
             esc(ui.searchResults) + '</p><p class="scope-sub">' +
-            (isHome ? "搜尋全部 " + totalCards() + " 張卡（分類一 48＋分類二 28＋分類三 12）\u00b7 " + esc(ui.searchAll)
+            (isHome ? "搜尋全部 " + totalCards() + " 張卡（分類一 " + catTotal(CATEGORIES[0]) + "＋分類二 " + catTotal(CATEGORIES[1]) + "＋分類三 " + catTotal(CATEGORIES[2]) + "）\u00b7 " + esc(ui.searchAll)
               : cat ? "只搜尋" + cat.labelZh + " " + cat.zh + " " + catTotal(cat) + " 張卡 \u00b7 " +
                       esc(cat.key === "cat1" ? ui.searchCat1 : cat.key === "cat2" ? ui.searchCat2 : ui.searchCat3)
               : "只搜尋本頁 \u00b7 " + esc(ui.searchHere)) + "</p></div>";
@@ -2273,7 +2390,7 @@
             (onOwnPage ? unitCrumbHtml(sc) : "") +
             '<div class="scenario-head">' +
             '<span class="num" style="background:var(--' + sc.key + '-bg);color:var(--' + sc.key + ')">' +
-              esc(scCat.labelZh) + (isTopic(sc) ? " \u00b7 主題單元" : " \u00b7 第" + sc.week + "週 / 4") + "</span>" +
+              esc(scCat.labelZh) + (isTopic(sc) ? " \u00b7 主題單元" : " \u00b7 第" + sc.week + "週 / " + scCat.units.length) + "</span>" +
             "<h2>" + esc(unitLabelZh(sc)) + '</h2><span class="scenario-sub">' + esc(unitName(sc)) + "</span></div>" +
             '<p class="scenario-desc">' + esc(sc.desc[state.lang]) + "</p>" +
             '<div class="grid">' +
@@ -2504,7 +2621,7 @@
       var vocabOverlay = document.getElementById("vocab-overlay");
       var vocabState = { sc: 0, card: 0, word: null, focus: null, myId: null };
 
-      /* Common workplace / everyday words that are not on the 88 built-in
+      /* Common workplace / everyday words that are not on the 102 built-in
          cards, with translations, so custom sentences using them (e.g.
          我們公司進行年終物料盤點，將停止進貨及出貨) get correct vocabulary
          entries instead of an auto-translate round trip.
@@ -2566,7 +2683,7 @@
         "放假": ["fàngjià", "v", "have a holiday / day off", "nghỉ lễ, được nghỉ", "libur", "walang pasok, holiday"]
       };
 
-      /* Bundled dictionary from the 88 built-in cards (key words plus the
+      /* Bundled dictionary from the 102 built-in cards (key words plus the
          vocabulary/numbers lists), reused for custom-card words that
          already appear there so they need no Google Translate round trip. */
       var builtinDictCache = null;
@@ -2611,7 +2728,7 @@
         return "";
       }
       /* Key words of a custom sentence, by dictionary-based longest-match
-         segmentation. The dictionary is every bundled word (88 cards +
+         segmentation. The dictionary is every bundled word (102 cards +
          EXTRA_WORDS) plus SEG_WORDS below. Intl.Segmenter tokens only add
          a small bonus when they already are dictionary words, so a browser
          segmentation that splits 我們公司 or keeps 12/21 date fragments can
